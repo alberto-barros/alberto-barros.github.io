@@ -973,22 +973,31 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
 .inet-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:12px;align-items:start}
 .inet-body>*{min-width:0}
 #inet{display:block;width:100%;height:auto;overflow:visible}
-#inet .lk{stroke-width:2;opacity:.55}
+#inet .lk{stroke:var(--ink);stroke-width:2;opacity:.28}
+#inet .lk.acc{stroke-width:3.5;opacity:.9}
+#inet .lk.acc.a{stroke:var(--s1)}#inet .lk.acc.b{stroke:var(--s3)}
+#inet .zone{opacity:.07}
+#inet .zone-t{fill:var(--ink);opacity:.6;font:700 11.5px var(--f-mono);letter-spacing:.08em;text-anchor:middle}
+#inet .rtr.ea{stroke:var(--s1);stroke-width:3.2}#inet .rtr.eb{stroke:var(--s3);stroke-width:3.2}
+#inet .ep-name{fill:var(--ink);font:700 15px var(--f-display);text-anchor:middle}
+#inet .ep-city{fill:#fff;font:700 12.5px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+#inet .inet-leg text{fill:var(--ink);opacity:.75;font:600 12px var(--f-body);dominant-baseline:central}
+#inet .inet-leg .lk{opacity:.9}
 #inet .lk.dead{stroke:var(--red);stroke-dasharray:3 7;opacity:.5}
-#inet .trail{stroke:var(--s1);stroke-width:5;opacity:.45;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#inet .trail{stroke:var(--s2);stroke-width:6;opacity:.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #inet .rtr{stroke-width:2.4;transition:stroke .2s}
 #inet .rtr.on{stroke:var(--s2);stroke-width:3.4}
 #inet .rtr.down{stroke:var(--red);fill:#2a0b0c}
-#inet .inet-n{fill:#fff;font:700 10.5px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#inet .inet-n{fill:#fff;font:700 12.5px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #inet .inet-x{fill:var(--red);font:800 16px var(--f-display);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #inet .pulse{transform-box:fill-box;transform-origin:center;fill:none;stroke:var(--s2);stroke-width:3}
 #inet .ep-ring{fill:none;stroke:var(--green);stroke-width:3;opacity:0}
-#inet .pk circle{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+#inet .pk circle{fill:var(--s2);stroke:#fff;stroke-width:3}
 #inet .pk text{fill:var(--ink);font:700 11px var(--f-mono);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 #in-log{max-height:340px;overflow:auto}
 #in-log div.cur{color:var(--ink)}#in-log div.cur b{color:var(--s2)}
 @media (max-width:900px){.inet-body{grid-template-columns:1fr}}
-@media (max-width:560px){#inet{min-width:600px}}
+@media (max-width:560px){#inet{min-width:720px}}
 .chip.chip-ch:hover{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 .chip.chip-ch:hover svg{color:#fff!important}
 </style>
@@ -1129,7 +1138,7 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
         <button type="button" class="btn ghost" id="in-reset">Restaurar a rede</button>
       </div>
       <div class="inet-body">
-        <div class="stage"><div class="draw-scroll"><svg id="inet" class="nt" viewBox="0 0 920 460" role="img" aria-label="Rede com 30 roteadores entre o computador A, em Garopaba, e o computador B, em São Paulo"></svg></div></div>
+        <div class="stage"><div class="draw-scroll"><svg id="inet" class="nt" viewBox="0 0 1010 515" role="img" aria-label="Rede com 30 roteadores entre o computador A, em Garopaba, e o computador B, em São Paulo"></svg></div></div>
         <div class="dh-panel">
           <div class="dh-win rt-win">
             <div class="dh-win-top">Decisão de cada roteador</div>
@@ -2204,9 +2213,9 @@ copy running-config startup-config</pre></div>
   (function(){
     var svg = document.getElementById('inet'); if (!svg) return;
     var P = [], E = [], i, c, r;
-    P[0] = {x:66, y:395}; P[31] = {x:868, y:62};
+    P[0] = {x:62, y:420}; P[31] = {x:938, y:84};
     for (i=1; i<=30; i++){ c = (i-1)%6; r = Math.floor((i-1)/6);
-      P[i] = {x:150 + c*124 + ((i*37)%17-8)*1.8, y:62 + r*84 + ((i*53)%13-6)*1.6, c:c, r:r}; }
+      P[i] = {x:176 + c*126 + ((i*37)%11-5)*1.2, y:100 + r*80 + ((i*53)%9-4)*1.2, c:c, r:r}; }
     function id(c, r){ return r*6 + c + 1; }
     for (i=1; i<=30; i++){ c = P[i].c; r = P[i].r;
       if (c<5) E.push([i, id(c+1, r)]);
@@ -2215,24 +2224,38 @@ copy running-config startup-config</pre></div>
       if ((c+r)%4===3 && c<5 && r>0) E.push([i, id(c+1, r-1)]); }
     E.push([0, 19], [0, 25], [6, 31], [12, 31]);
     var down = {}, pathNow = null, busy = false, LK = [];
-    var gL = el('g', {}, svg), gT = el('g', {}, svg), gN = el('g', {}, svg), gP = el('g', {}, svg);
-    E.forEach(function(e){ LK.push(el('line', {class:'lk', x1:P[e[0]].x, y1:P[e[0]].y, x2:P[e[1]].x, y2:P[e[1]].y}, gL)); });
+    var gZ = el('g', {}, svg), gL = el('g', {}, svg), gT = el('g', {}, svg), gN = el('g', {}, svg), gP = el('g', {}, svg);
+    // faixas: provedor local SC, backbone, provedor local SP
+    [[122, 366, 'var(--s1)', 'PROVEDOR LOCAL · SC'], [366, 622, 'var(--ink)', 'BACKBONE'], [622, 862, 'var(--s3)', 'PROVEDOR LOCAL · SP']].forEach(function(z){
+      el('rect', {class:'zone', x:z[0]+3, y:58, width:z[1]-z[0]-6, height:392, rx:16, style:'fill:'+z[2]}, gZ);
+      el('text', {class:'zone-t', x:(z[0]+z[1])/2, y:80}, gZ, z[3]); });
+    E.forEach(function(e){ var acc = (e[0]===0 || e[1]===31);
+      LK.push(el('line', {class:'lk'+(acc ? (e[0]===0 ? ' acc a' : ' acc b') : ''), x1:P[e[0]].x, y1:P[e[0]].y, x2:P[e[1]].x, y2:P[e[1]].y}, gL)); });
     var trail = el('polyline', {class:'trail', points:''}, gT);
-    var RN = [];
+    var RN = [], EDGE = {19:'ea', 25:'ea', 6:'eb', 12:'eb'};
     for (i=1; i<=30; i++){ var g = el('g', {}, gN);
-      var ring = el('circle', {class:'pulse', cx:P[i].x, cy:P[i].y, r:13, opacity:0}, g);
-      var ci = el('circle', {class:'rtr', cx:P[i].x, cy:P[i].y, r:13}, g);
+      var ring = el('circle', {class:'pulse', cx:P[i].x, cy:P[i].y, r:16, opacity:0}, g);
+      var ci = el('circle', {class:'rtr'+(EDGE[i] ? ' '+EDGE[i] : ''), cx:P[i].x, cy:P[i].y, r:16}, g);
       var t = el('text', {class:'inet-n', x:P[i].x, y:P[i].y}, g, i);
       RN[i] = {ring:ring, c:ci, t:t, g:g}; }
     function pc(n, x, y, name, place, col){
       var g = el('g', {transform:'translate('+x+','+y+')'}, gN);
-      el('circle', {class:'ep-ring', r:36, id:'inet-ring'+n}, g);
-      el('rect', {class:'mon', x:-22, y:-17, width:44, height:30, rx:5, style:'stroke:'+col}, g);
-      el('rect', {x:-17, y:-12, width:34, height:19, rx:2, style:'fill:'+col, opacity:.25}, g);
-      el('rect', {class:'stand', x:-8, y:14, width:16, height:4, rx:2}, g);
-      el('text', {class:'t-name', y:36}, g, name); el('text', {class:'t-ip', y:50}, g, place); }
-    pc('A', P[0].x, P[0].y, 'Computador A', 'Garopaba · SC', 'var(--s1)');
-    pc('B', P[31].x, P[31].y, 'Computador B', 'São Paulo · SP', 'var(--s3)');
+      el('circle', {class:'ep-ring', r:48, id:'inet-ring'+n}, g);
+      el('rect', {class:'mon', x:-28, y:-21, width:56, height:38, rx:6, style:'stroke:'+col+';stroke-width:3'}, g);
+      el('rect', {x:-22, y:-15, width:44, height:26, rx:3, style:'fill:'+col, opacity:.25}, g);
+      el('rect', {class:'stand', x:-10, y:18, width:20, height:5, rx:2}, g);
+      el('text', {class:'ep-name', y:42}, g, name);
+      el('rect', {class:'ep-pill', x:-62, y:50, width:124, height:24, rx:12, style:'fill:'+col}, g);
+      el('text', {class:'ep-city', y:62}, g, place); }
+    pc('A', P[0].x, P[0].y - 6, 'Computador A', 'Garopaba · SC', 'var(--s1)');
+    pc('B', P[31].x, P[31].y - 6, 'Computador B', 'São Paulo · SP', 'var(--s3)');
+    // legenda
+    var lg = el('g', {class:'inet-leg', transform:'translate(150,496)'}, svg);
+    el('circle', {class:'rtr', cx:0, cy:0, r:7}, lg); el('text', {x:14, y:0}, lg, 'Roteador');
+    el('line', {class:'lk', x1:100, y1:0, x2:128, y2:0}, lg); el('text', {x:136, y:0}, lg, 'Enlace');
+    el('line', {class:'lk acc a', x1:206, y1:0, x2:234, y2:0}, lg); el('text', {x:242, y:0}, lg, 'Acesso do computador');
+    el('circle', {class:'rtr down', cx:430, cy:0, r:7}, lg); el('text', {x:444, y:0}, lg, 'Roteador fora do ar');
+    el('line', {class:'trail', x1:600, y1:0, x2:628, y2:0, style:'opacity:.7'}, lg); el('text', {x:636, y:0}, lg, 'Caminho do pacote');
     var logEl = document.getElementById('in-log'), pill = document.getElementById('in-pill'), desc = document.getElementById('in-desc');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2250,9 +2273,9 @@ copy running-config startup-config</pre></div>
     function row(txt, cur){ var d = document.createElement('div'); if (cur) d.className = 'cur';
       d.innerHTML = '<b>›</b><span>'+txt+'</span>'; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
     function clearLog(){ logEl.innerHTML = ''; }
-    function paintDown(){ for (var n=1; n<=30; n++){ RN[n].c.setAttribute('class', 'rtr'+(down[n]?' down':''));
+    function paintDown(){ for (var n=1; n<=30; n++){ RN[n].c.setAttribute('class', 'rtr'+(EDGE[n] ? ' '+EDGE[n] : '')+(down[n]?' down':''));
         var x = RN[n].g.querySelector('.inet-x'); if (down[n] && !x) el('text', {class:'inet-x', x:P[n].x, y:P[n].y}, RN[n].g, '✕'); if (!down[n] && x) x.remove(); RN[n].t.style.opacity = down[n] ? 0 : 1; }
-      E.forEach(function(e, k){ LK[k].setAttribute('class', 'lk'+((down[e[0]]||down[e[1]])?' dead':'')); }); }
+      E.forEach(function(e, k){ LK[k].setAttribute('class', LK[k].getAttribute('class').replace(' dead','')+((down[e[0]]||down[e[1]])?' dead':'')); }); }
     function ringEp(n, on){ var e = document.getElementById('inet-ring'+n); if (e) e.setAttribute('opacity', on ? 1 : 0); }
 
     function send(){
