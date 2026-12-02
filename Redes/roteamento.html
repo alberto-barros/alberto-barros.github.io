@@ -1989,6 +1989,9 @@ copy running-config startup-config</pre></div>
     if (!A) return;
     A.lk.forEach(function(l, i){ l.setAttribute('class', 'lk'+(i === cut ? ' cut' : '')); });
     A.over.innerHTML = ''; A.trail.innerHTML = '';
+    // pulso verde contínuo em cada roteador (igual ao da rede que você vai montar)
+    A.rt.forEach(function(c, i){ var g = A.g;
+      el('circle', {'class':'r-ring', cx:g.R[i].x, cy:g.R[i].y, r:24, fill:'none', 'stroke-width':3, style:'stroke:var(--green);animation-delay:'+(i*.6)+'s'}, A.trail); });
     if (cut >= 0){
       var a = A.g.R[cut], b = A.g.R[nx(cut)], x = (a.x+b.x)/2, y = (a.y+b.y)/2;
       el('circle', {cx:x, cy:y, r:13, style:'fill:var(--surface);stroke:var(--red);stroke-width:2'}, A.over);
