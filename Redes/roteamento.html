@@ -1101,21 +1101,21 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
     <div class="sec-head">
       <span class="sec-num">Parte 1 · Internet</span>
       <h2>Internet: roteadores encaminham pacotes</h2>
-      <p>A Internet é uma rede de redes. Veja como um pacote vai do computador A, em Garopaba, ao computador B, em São Paulo, passando por vários roteadores.</p>
+      <p>Acompanhe um pacote do computador A, em Garopaba, até o computador B, em São Paulo, atravessando 30 roteadores.</p>
     </div>
     <div class="def">
       <div>
-        <p class="big">A Internet é formada por milhares de redes ligadas por <strong>roteadores</strong>. Nenhum roteador conhece o caminho inteiro: cada um só decide o <strong>próximo salto</strong> <span class="cites">(<a class="cite" href="#ref-kurose">KUROSE; ROSS, 2013</a>)</span>.</p>
-        <p>Quando o pacote chega, o roteador lê o IP de destino, procura na sua tabela de roteamento a rota que combina e envia o pacote ao vizinho indicado. O vizinho repete o mesmo processo, até o pacote chegar à rede do destino <span class="cites">(<a class="cite" href="#ref-tanenbaum">TANENBAUM; WETHERALL, 2011</a>)</span>.</p>
-        <p>Cada passagem por um roteador é um <strong>salto</strong>. O campo <code>TTL</code> do cabeçalho IP diminui 1 a cada salto; se chegar a 0, o pacote é descartado. Isso impede que ele fique rodando para sempre em um laço <span class="cites">(<a class="cite" href="#ref-baker">BAKER, 1995</a>)</span>.</p>
-        <p>Por isso pacotes da mesma conversa podem seguir caminhos diferentes, e, se um roteador cai, os outros passam a usar outro caminho. Na animação são 30 roteadores para facilitar; na Internet real são muitos mais.</p>
+        <p class="big">A Internet é uma <strong>rede de redes</strong>: milhares de redes de provedores, empresas e universidades ligadas entre si por roteadores <span class="cites">(<a class="cite" href="#ref-kurose">KUROSE; ROSS, 2013</a>)</span>.</p>
+        <p>Entre Garopaba e São Paulo o pacote não vai direto: ele atravessa vários roteadores de provedores diferentes. Cada passagem por um roteador é um <b>salto</b>, e o roteador que recebe o pacote repete a decisão que você viu acima <span class="cites">(<a class="cite" href="#ref-tanenbaum">TANENBAUM; WETHERALL, 2011</a>)</span>.</p>
+        <p>O campo <code>TTL</code> do cabeçalho IP diminui 1 a cada salto. Se chegar a 0, o pacote é descartado, o que impede que ele rode para sempre em um laço <span class="cites">(<a class="cite" href="#ref-baker">BAKER, 1995</a>)</span>.</p>
+        <p>Pacotes da mesma conversa podem seguir caminhos diferentes, e, se um roteador cai, os demais passam a usar outro caminho. Na animação são 30 roteadores para facilitar; na Internet real são muito mais.</p>
       </div>
       <div class="ip-anatomy">
         <h3>Três ideias-chave</h3>
         <div class="anat-rows">
-          <div class="anat"><b><i style="background:var(--s1)"></i>Salto a salto</b><span>Cada roteador escolhe só o próximo vizinho. O caminho completo nasce da soma dessas escolhas.</span></div>
-          <div class="anat"><b><i style="background:var(--green-strong)"></i>Tabela de roteamento</b><span>Lista de redes de destino e do próximo salto de cada uma, consultada a cada pacote.</span></div>
-          <div class="anat"><b><i style="background:var(--s2)"></i>TTL</b><span>Contador que diminui a cada salto. Se chegar a zero, o pacote é descartado e não circula para sempre.</span></div>
+          <div class="anat"><b><i style="background:var(--s1)"></i>Rede de redes</b><span>Roteadores de vários provedores ligam milhares de redes e formam a Internet.</span></div>
+          <div class="anat"><b><i style="background:var(--green-strong)"></i>Vários caminhos</b><span>Há mais de um caminho entre A e B. Se um roteador cai, o tráfego segue por outro.</span></div>
+          <div class="anat"><b><i style="background:var(--s2)"></i>TTL</b><span>Contador que diminui a cada salto. Em 0, o pacote é descartado e não circula para sempre.</span></div>
         </div>
       </div>
     </div>
