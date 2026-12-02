@@ -2239,6 +2239,7 @@ copy running-config startup-config</pre></div>
     var trail = el('polyline', {class:'trail', points:''}, gT);
     var RN = [], EDGE = {19:"ea", 12:"eb"};
     for (i=1; i<=30; i++){ var g = el('g', {}, gN);
+      el('circle', {class:'r-ring', cx:P[i].x, cy:P[i].y, r:16, fill:'none', 'stroke-width':3, style:'stroke:var(--green);animation-delay:'+((i%10)*.45)+'s'}, g);
       var ring = el('circle', {class:'pulse', cx:P[i].x, cy:P[i].y, r:16, opacity:0}, g);
       var ci = el('circle', {class:'rtr'+(EDGE[i] ? ' '+EDGE[i] : ''), cx:P[i].x, cy:P[i].y, r:16}, g);
       var t = el('text', {class:'inet-n', x:P[i].x, y:P[i].y}, g, i);
@@ -2263,6 +2264,22 @@ copy running-config startup-config</pre></div>
     el('line', {class:'trail', x1:600, y1:0, x2:628, y2:0, style:'opacity:.7'}, lg); el('text', {x:636, y:0}, lg, 'Caminho do pacote');
     var logEl = document.getElementById('in-log'), pill = document.getElementById('in-pill'), desc = document.getElementById('in-desc');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // tráfego de fundo: bolinhas cinzas passando entre os roteadores
+    if (!reduce){
+      var gD = el('g', {class:'bg-traffic'}, svg); svg.insertBefore(gD, gN);
+      var dots = [], vis = true, last = 0, N = 16;
+      function spawn(d){ var k, tries = 0;
+        do { k = Math.floor(Math.random()*E.length); tries++; } while (tries < 20 && (down[E[k][0]] || down[E[k][1]]));
+        var fw = Math.random() < .5; d.a = P[E[k][fw?0:1]]; d.b = P[E[k][fw?1:0]];
+        d.len = Math.hypot(d.b.x-d.a.x, d.b.y-d.a.y); d.f = 0; d.v = 50 + Math.random()*60; d.k = k; }
+      for (var q=0; q<N; q++){ var d = {c: el('circle', {r:3.2, style:'fill:#8b958e;opacity:.85'}, gD)}; spawn(d); d.f = Math.random(); dots.push(d); }
+      new IntersectionObserver(function(es){ vis = es[0].isIntersecting; last = 0; }, {threshold:.1}).observe(svg);
+      requestAnimationFrame(function tick(ts){
+        requestAnimationFrame(tick); if (!vis) return; var dt = last ? Math.min(.05, (ts-last)/1000) : 0; last = ts;
+        dots.forEach(function(d){ d.f += d.v*dt/d.len; if (d.f >= 1 || down[E[d.k][0]] || down[E[d.k][1]]) spawn(d);
+          d.c.setAttribute('cx', (d.a.x+(d.b.x-d.a.x)*d.f).toFixed(1)); d.c.setAttribute('cy', (d.a.y+(d.b.y-d.a.y)*d.f).toFixed(1)); }); });
+    }
 
     function route(){ // Dijkstra com custo variável: o caminho pode mudar a cada pacote
       var w = E.map(function(e){ var a = P[e[0]], b = P[e[1]]; return Math.hypot(a.x-b.x, a.y-b.y) * (0.8 + Math.random()*0.5); });
