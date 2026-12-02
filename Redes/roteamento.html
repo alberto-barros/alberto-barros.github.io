@@ -1112,7 +1112,7 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
     <div class="sec-head">
       <span class="sec-num">Parte 1 · Internet</span>
       <h2>Internet: roteadores encaminham pacotes</h2>
-      <p>Acompanhe um pacote do computador A, em Garopaba, até o computador B, em São Paulo, atravessando 30 roteadores.</p>
+      <p>Acompanhe um pacote do computador A, em Garopaba, até o computador B, em São Paulo, atravessando 30 roteadores. Cada computador se liga a um único roteador, como na sua casa.</p>
     </div>
     <div class="def">
       <div>
@@ -2213,7 +2213,7 @@ copy running-config startup-config</pre></div>
   (function(){
     var svg = document.getElementById('inet'); if (!svg) return;
     var P = [], E = [], i, c, r;
-    P[0] = {x:62, y:420}; P[31] = {x:938, y:84};
+    P[0] = {x:62, y:318}; P[31] = {x:938, y:84};
     for (i=1; i<=30; i++){ c = (i-1)%6; r = Math.floor((i-1)/6);
       P[i] = {x:176 + c*126 + ((i*37)%11-5)*1.2, y:100 + r*80 + ((i*53)%9-4)*1.2, c:c, r:r}; }
     function id(c, r){ return r*6 + c + 1; }
@@ -2222,7 +2222,7 @@ copy running-config startup-config</pre></div>
       if (r<4) E.push([i, id(c, r+1)]);
       if ((c+r)%4===0 && c<5 && r<4) E.push([i, id(c+1, r+1)]);
       if ((c+r)%4===3 && c<5 && r>0) E.push([i, id(c+1, r-1)]); }
-    E.push([0, 19], [0, 25], [6, 31], [12, 31]);
+    E.push([0, 19], [12, 31]);
     var down = {}, pathNow = null, busy = false, LK = [];
     var gZ = el('g', {}, svg), gL = el('g', {}, svg), gT = el('g', {}, svg), gN = el('g', {}, svg), gP = el('g', {}, svg);
     // faixas: provedor local SC, backbone, provedor local SP
@@ -2232,7 +2232,7 @@ copy running-config startup-config</pre></div>
     E.forEach(function(e){ var acc = (e[0]===0 || e[1]===31);
       LK.push(el('line', {class:'lk'+(acc ? (e[0]===0 ? ' acc a' : ' acc b') : ''), x1:P[e[0]].x, y1:P[e[0]].y, x2:P[e[1]].x, y2:P[e[1]].y}, gL)); });
     var trail = el('polyline', {class:'trail', points:''}, gT);
-    var RN = [], EDGE = {19:'ea', 25:'ea', 6:'eb', 12:'eb'};
+    var RN = [], EDGE = {19:"ea", 12:"eb"};
     for (i=1; i<=30; i++){ var g = el('g', {}, gN);
       var ring = el('circle', {class:'pulse', cx:P[i].x, cy:P[i].y, r:16, opacity:0}, g);
       var ci = el('circle', {class:'rtr'+(EDGE[i] ? ' '+EDGE[i] : ''), cx:P[i].x, cy:P[i].y, r:16}, g);
@@ -2312,7 +2312,7 @@ copy running-config startup-config</pre></div>
     document.getElementById('in-send').addEventListener('click', send);
     document.getElementById('in-cut').addEventListener('click', function(){
       if (busy) return; var p = pathNow || route(); if (!p) return;
-      var mid = p.slice(1, -1).filter(function(n){ return !down[n]; }); if (!mid.length) return;
+      var mid = p.slice(2, -2).filter(function(n){ return !down[n]; }); if (!mid.length) return;
       var n = mid[Math.floor(mid.length/2)]; down[n] = true; paintDown(); trail.setAttribute('points', '');
       clearLog(); row('<b>R'+n+'</b> parou de responder. Os vizinhos o retiram das tabelas.'); pathNow = null;
       pill.className = 'pill bad'; pill.textContent = 'R'+n+' caiu'; desc.textContent = 'O roteador R'+n+' estava no caminho. Envie outro pacote: os roteadores vão usar outro caminho.'; });
