@@ -965,6 +965,10 @@ footer .accent{margin-top:0}
 img,svg,video{max-width:100%}
 pre,.code{overflow-x:auto;-webkit-overflow-scrolling:touch}
 h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
+/* cabeçalho igual à aula de VLANs: degradê branco no topo, fundo liso, sem pontinhos */
+.hero{background:linear-gradient(to bottom,var(--surface) 0,color-mix(in srgb,var(--surface) 70%,transparent) 8%,transparent 24%)!important}
+.topbar{box-shadow:none!important;border-bottom-color:transparent;transition:box-shadow .25s,border-color .25s}
+.topbar.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -22px rgba(15,36,23,.5)!important}
 </style>
 </head>
 <body>
