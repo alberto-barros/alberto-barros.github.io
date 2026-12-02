@@ -969,6 +969,26 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
 .hero{background:linear-gradient(to bottom,var(--surface) 0,color-mix(in srgb,var(--surface) 70%,transparent) 8%,transparent 24%)!important}
 .topbar{box-shadow:none!important;border-bottom-color:transparent;transition:box-shadow .25s,border-color .25s}
 .topbar.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -22px rgba(15,36,23,.5)!important}
+/* ---- seção Internet ---- */
+.inet-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:12px;align-items:start}
+.inet-body>*{min-width:0}
+#inet{display:block;width:100%;height:auto;overflow:visible}
+#inet .lk{stroke-width:2;opacity:.55}
+#inet .lk.dead{stroke:var(--red);stroke-dasharray:3 7;opacity:.5}
+#inet .trail{stroke:var(--s1);stroke-width:5;opacity:.45;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#inet .rtr{stroke-width:2.4;transition:stroke .2s}
+#inet .rtr.on{stroke:var(--s2);stroke-width:3.4}
+#inet .rtr.down{stroke:var(--red);fill:#2a0b0c}
+#inet .inet-n{fill:#fff;font:700 10.5px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#inet .inet-x{fill:var(--red);font:800 16px var(--f-display);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#inet .pulse{transform-box:fill-box;transform-origin:center;fill:none;stroke:var(--s2);stroke-width:3}
+#inet .ep-ring{fill:none;stroke:var(--green);stroke-width:3;opacity:0}
+#inet .pk circle{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+#inet .pk text{fill:var(--ink);font:700 11px var(--f-mono);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+#in-log{max-height:340px;overflow:auto}
+#in-log div.cur{color:var(--ink)}#in-log div.cur b{color:var(--s2)}
+@media (max-width:900px){.inet-body{grid-template-columns:1fr}}
+@media (max-width:560px){#inet{min-width:600px}}
 </style>
 </head>
 <body>
@@ -1025,7 +1045,7 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
       <a class="solid" href="#entrega"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg>Quiz</a>
       <a class="tb-back" href="https://alberto-barros.github.io/Redes/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
     </div>
-    <div class="tmenu" id="tmenu" hidden><a href="#conceito"><b>01</b>Conceito</a><a href="#beneficios"><b>02</b>Vantagens</a><a href="#tipos"><b>03</b>Estático × dinâmico</a><a href="#animacao"><b>04</b>Animação</a><a href="#passos"><b>05</b>Passo a passo</a><a href="#servidor"><b>06</b>Servidor web</a><a href="#checklist-sec"><b>07</b>Checklist</a><a href="#rip" class="tm-ch nav-ch"><b>08</b>Desafio RIP</a><a href="#erros"><b>09</b>Erros comuns</a><a href="#entrega"><b>10</b>Quiz</a><a href="#refs"><b>11</b>Referências</a></div>
+    <div class="tmenu" id="tmenu" hidden><a href="#conceito"><b>01</b>Conceito</a><a href="#beneficios"><b>02</b>Vantagens</a><a href="#tipos"><b>03</b>Estático × dinâmico</a><a href="#internet"><b>04</b>Internet</a><a href="#animacao"><b>05</b>Animação</a><a href="#passos"><b>06</b>Passo a passo</a><a href="#servidor"><b>07</b>Servidor web</a><a href="#checklist-sec"><b>08</b>Checklist</a><a href="#rip" class="tm-ch nav-ch"><b>09</b>Desafio RIP</a><a href="#erros"><b>10</b>Erros comuns</a><a href="#entrega"><b>11</b>Quiz</a><a href="#refs"><b>12</b>Referências</a></div>
   </div>
 </nav>
 
@@ -1140,6 +1160,54 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
     </div>
     <p class="cites" style="margin-top:10px;font-size:.85rem;color:var(--muted)">Fonte: adaptado de <a class="cite" href="#ref-kurose">KUROSE; ROSS, 2013</a> e <a class="cite" href="#ref-cisco-ad">CISCO SYSTEMS, 2026</a>.</p>
     <div class="note"><div class="ico"><svg><use href="#i-bulb"/></svg></div><p>A <b>distância administrativa</b> mede a confiança na origem da rota: conectada = 0, estática = 1, RIP = 120. Se o roteador conhece duas rotas para a mesma rede, entra na tabela a de <b>menor</b> distância. Por isso uma rota estática sempre vence uma rota RIP para o mesmo destino <span class="cites">(<a class="cite" href="#ref-cisco-ad">CISCO SYSTEMS, 2026</a>)</span>.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="internet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">Parte 1 · Internet</span>
+      <h2>Internet: roteadores encaminham pacotes</h2>
+      <p>A Internet é uma rede de redes. Veja como um pacote vai do computador A, em Garopaba, ao computador B, em São Paulo, passando por vários roteadores.</p>
+    </div>
+    <div class="def">
+      <div>
+        <p class="big">A Internet é formada por milhares de redes ligadas por <strong>roteadores</strong>. Nenhum roteador conhece o caminho inteiro: cada um só decide o <strong>próximo salto</strong> <span class="cites">(<a class="cite" href="#ref-kurose">KUROSE; ROSS, 2013</a>)</span>.</p>
+        <p>Quando o pacote chega, o roteador lê o IP de destino, procura na sua tabela de roteamento a rota que combina e envia o pacote ao vizinho indicado. O vizinho repete o mesmo processo, até o pacote chegar à rede do destino <span class="cites">(<a class="cite" href="#ref-tanenbaum">TANENBAUM; WETHERALL, 2011</a>)</span>.</p>
+        <p>Cada passagem por um roteador é um <strong>salto</strong>. O campo <code>TTL</code> do cabeçalho IP diminui 1 a cada salto; se chegar a 0, o pacote é descartado. Isso impede que ele fique rodando para sempre em um laço <span class="cites">(<a class="cite" href="#ref-baker">BAKER, 1995</a>)</span>.</p>
+        <p>Por isso pacotes da mesma conversa podem seguir caminhos diferentes, e, se um roteador cai, os outros passam a usar outro caminho. Na animação são 30 roteadores para facilitar; na Internet real são muitos mais.</p>
+      </div>
+      <div class="ip-anatomy">
+        <h3>Três ideias-chave</h3>
+        <div class="anat-rows">
+          <div class="anat"><b><i style="background:var(--s1)"></i>Salto a salto</b><span>Cada roteador escolhe só o próximo vizinho. O caminho completo nasce da soma dessas escolhas.</span></div>
+          <div class="anat"><b><i style="background:var(--green-strong)"></i>Tabela de roteamento</b><span>Lista de redes de destino e do próximo salto de cada uma, consultada a cada pacote.</span></div>
+          <div class="anat"><b><i style="background:var(--s2)"></i>TTL</b><span>Contador que diminui a cada salto. Se chegar a zero, o pacote é descartado e não circula para sempre.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anim" style="margin-top:36px">
+      <div class="anim-ctl">
+        <button type="button" class="btn" id="in-send"><svg><use href="#i-play"/></svg>Enviar pacote de A para B</button>
+        <button type="button" class="btn ghost" id="in-cut">Derrubar um roteador do caminho</button>
+        <button type="button" class="btn ghost" id="in-reset">Restaurar a rede</button>
+      </div>
+      <div class="inet-body">
+        <div class="stage"><div class="draw-scroll"><svg id="inet" class="nt" viewBox="0 0 920 460" role="img" aria-label="Rede com 30 roteadores entre o computador A, em Garopaba, e o computador B, em São Paulo"></svg></div></div>
+        <div class="dh-panel">
+          <div class="dh-win rt-win">
+            <div class="dh-win-top">Decisão de cada roteador</div>
+            <div class="rt-rows" id="in-log"><div><b>›</b><span>Clique em “Enviar pacote de A para B”.</span></div></div>
+            <div class="rt-leg">O pacote começa com TTL 64. Cada roteador diminui 1 e escolhe o próximo salto.</div>
+          </div>
+        </div>
+      </div>
+      <div class="status">
+        <span class="pill" id="in-pill">Pronto</span>
+        <div class="desc" id="in-desc">O caminho pode mudar a cada pacote. Derrube um roteador do caminho e envie de novo.</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2128,6 +2196,104 @@ copy running-config startup-config</pre></div>
       });
       requestAnimationFrame(f);
     });
+  })();
+
+  // ---------- Internet: 30 roteadores entre Garopaba (A) e São Paulo (B) ----------
+  (function(){
+    var svg = document.getElementById('inet'); if (!svg) return;
+    var P = [], E = [], i, c, r;
+    P[0] = {x:66, y:395}; P[31] = {x:868, y:62};
+    for (i=1; i<=30; i++){ c = (i-1)%6; r = Math.floor((i-1)/6);
+      P[i] = {x:150 + c*124 + ((i*37)%17-8)*1.8, y:62 + r*84 + ((i*53)%13-6)*1.6, c:c, r:r}; }
+    function id(c, r){ return r*6 + c + 1; }
+    for (i=1; i<=30; i++){ c = P[i].c; r = P[i].r;
+      if (c<5) E.push([i, id(c+1, r)]);
+      if (r<4) E.push([i, id(c, r+1)]);
+      if ((c+r)%4===0 && c<5 && r<4) E.push([i, id(c+1, r+1)]);
+      if ((c+r)%4===3 && c<5 && r>0) E.push([i, id(c+1, r-1)]); }
+    E.push([0, 19], [0, 25], [6, 31], [12, 31]);
+    var down = {}, pathNow = null, busy = false, LK = [];
+    var gL = el('g', {}, svg), gT = el('g', {}, svg), gN = el('g', {}, svg), gP = el('g', {}, svg);
+    E.forEach(function(e){ LK.push(el('line', {class:'lk', x1:P[e[0]].x, y1:P[e[0]].y, x2:P[e[1]].x, y2:P[e[1]].y}, gL)); });
+    var trail = el('polyline', {class:'trail', points:''}, gT);
+    var RN = [];
+    for (i=1; i<=30; i++){ var g = el('g', {}, gN);
+      var ring = el('circle', {class:'pulse', cx:P[i].x, cy:P[i].y, r:13, opacity:0}, g);
+      var ci = el('circle', {class:'rtr', cx:P[i].x, cy:P[i].y, r:13}, g);
+      var t = el('text', {class:'inet-n', x:P[i].x, y:P[i].y}, g, i);
+      RN[i] = {ring:ring, c:ci, t:t, g:g}; }
+    function pc(n, x, y, name, place, col){
+      var g = el('g', {transform:'translate('+x+','+y+')'}, gN);
+      el('circle', {class:'ep-ring', r:36, id:'inet-ring'+n}, g);
+      el('rect', {class:'mon', x:-22, y:-17, width:44, height:30, rx:5, style:'stroke:'+col}, g);
+      el('rect', {x:-17, y:-12, width:34, height:19, rx:2, style:'fill:'+col, opacity:.25}, g);
+      el('rect', {class:'stand', x:-8, y:14, width:16, height:4, rx:2}, g);
+      el('text', {class:'t-name', y:36}, g, name); el('text', {class:'t-ip', y:50}, g, place); }
+    pc('A', P[0].x, P[0].y, 'Computador A', 'Garopaba · SC', 'var(--s1)');
+    pc('B', P[31].x, P[31].y, 'Computador B', 'São Paulo · SP', 'var(--s3)');
+    var logEl = document.getElementById('in-log'), pill = document.getElementById('in-pill'), desc = document.getElementById('in-desc');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function route(){ // Dijkstra com custo variável: o caminho pode mudar a cada pacote
+      var w = E.map(function(e){ var a = P[e[0]], b = P[e[1]]; return Math.hypot(a.x-b.x, a.y-b.y) * (0.8 + Math.random()*0.5); });
+      var d = [], prev = [], done = [], n;
+      for (n=0; n<=31; n++) d[n] = Infinity; d[0] = 0;
+      for (;;){ var u = -1; for (n=0; n<=31; n++) if (!done[n] && d[n] < Infinity && (u<0 || d[n] < d[u])) u = n;
+        if (u<0) break; done[u] = true;
+        E.forEach(function(e, k){ var v = e[0]===u ? e[1] : (e[1]===u ? e[0] : -1);
+          if (v<0 || down[v] || done[v]) return; if (d[u]+w[k] < d[v]){ d[v] = d[u]+w[k]; prev[v] = u; } }); }
+      if (d[31] === Infinity) return null;
+      var p = [31]; while (p[0] !== 0) p.unshift(prev[p[0]]); return p;
+    }
+    function row(txt, cur){ var d = document.createElement('div'); if (cur) d.className = 'cur';
+      d.innerHTML = '<b>›</b><span>'+txt+'</span>'; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+    function clearLog(){ logEl.innerHTML = ''; }
+    function paintDown(){ for (var n=1; n<=30; n++){ RN[n].c.setAttribute('class', 'rtr'+(down[n]?' down':''));
+        var x = RN[n].g.querySelector('.inet-x'); if (down[n] && !x) el('text', {class:'inet-x', x:P[n].x, y:P[n].y}, RN[n].g, '✕'); if (!down[n] && x) x.remove(); RN[n].t.style.opacity = down[n] ? 0 : 1; }
+      E.forEach(function(e, k){ LK[k].setAttribute('class', 'lk'+((down[e[0]]||down[e[1]])?' dead':'')); }); }
+    function ringEp(n, on){ var e = document.getElementById('inet-ring'+n); if (e) e.setAttribute('opacity', on ? 1 : 0); }
+
+    function send(){
+      if (busy) return; var p = route();
+      clearLog(); trail.setAttribute('points', ''); ringEp('A', 0); ringEp('B', 0);
+      if (!p){ pill.className = 'pill bad'; pill.textContent = 'Sem rota'; desc.textContent = 'Não há caminho entre A e B. Restaure a rede.'; row('Nenhuma rota para B.'); return; }
+      busy = true; pathNow = p; pill.className = 'pill'; pill.textContent = 'Enviando';
+      desc.textContent = 'O pacote sai de A com TTL 64 e passa por '+(p.length-2)+' roteadores.';
+      row('<b>A</b> envia o pacote com destino a B · TTL 64', true);
+      var pk = el('g', {class:'pk'}, gP); el('circle', {r:7}, pk); var tx = el('text', {y:-14}, pk, 'TTL 64');
+      var pts = p.map(function(n){ return P[n]; }), seg = [], L = 0, k;
+      for (k=0; k<pts.length-1; k++){ var len = Math.hypot(pts[k+1].x-pts[k].x, pts[k+1].y-pts[k].y); seg.push({a:pts[k], b:pts[k+1], s:L, l:len}); L += len; }
+      var SP = 260, start = null, idx = 0, ttl = 64;
+      function arrive(k){ var n = p[k];
+        if (n === 31){ return; }
+        ttl--; RN[n].c.classList.add('on'); RN[n].ring.setAttribute('opacity', 1);
+        RN[n].ring.animate([{transform:'scale(1)', opacity:.8}, {transform:'scale(2.2)', opacity:0}], {duration:700}).onfinish = function(){ RN[n].ring.setAttribute('opacity', 0); RN[n].c.classList.remove('on'); };
+        tx.textContent = 'TTL '+ttl;
+        row('<b>R'+n+'</b> · TTL '+ttl+' · consulta a tabela → próximo salto '+(p[k+1]===31?'<b>B</b>':'R'+p[k+1]), true);
+        trail.setAttribute('points', pts.slice(0, k+1).map(function(q){ return q.x+','+q.y; }).join(' ')); }
+      function finish(){ pk.remove(); trail.setAttribute('points', pts.map(function(q){ return q.x+','+q.y; }).join(' '));
+        ringEp('B', 1); row('<b>B</b> recebe o pacote · TTL '+ttl+' · '+(p.length-2)+' saltos', true);
+        pill.className = 'pill ok'; pill.textContent = 'Entregue';
+        desc.textContent = 'Entregue em '+(p.length-2)+' saltos. Cada roteador decidiu sozinho o próximo salto; o TTL caiu de 64 para '+ttl+'.'; busy = false; }
+      if (reduce){ for (k=1; k<p.length-1; k++) arrive(k); finish(); return; }
+      function frame(ts){ if (!start) start = ts; var d = (ts-start)/1000*SP;
+        if (d >= L){ finish(); return; }
+        var s = seg[idx]; while (idx < seg.length-1 && d >= s.s+s.l){ idx++; s = seg[idx]; arrive(idx); }
+        var f = Math.min(1, (d-s.s)/s.l); pk.setAttribute('transform', 'translate('+(s.a.x+(s.b.x-s.a.x)*f).toFixed(1)+','+(s.a.y+(s.b.y-s.a.y)*f).toFixed(1)+')');
+        requestAnimationFrame(frame); }
+      pk.setAttribute('transform', 'translate('+pts[0].x+','+pts[0].y+')');
+      requestAnimationFrame(frame);
+    }
+    document.getElementById('in-send').addEventListener('click', send);
+    document.getElementById('in-cut').addEventListener('click', function(){
+      if (busy) return; var p = pathNow || route(); if (!p) return;
+      var mid = p.slice(1, -1).filter(function(n){ return !down[n]; }); if (!mid.length) return;
+      var n = mid[Math.floor(mid.length/2)]; down[n] = true; paintDown(); trail.setAttribute('points', '');
+      clearLog(); row('<b>R'+n+'</b> parou de responder. Os vizinhos o retiram das tabelas.'); pathNow = null;
+      pill.className = 'pill bad'; pill.textContent = 'R'+n+' caiu'; desc.textContent = 'O roteador R'+n+' estava no caminho. Envie outro pacote: os roteadores vão usar outro caminho.'; });
+    document.getElementById('in-reset').addEventListener('click', function(){
+      if (busy) return; down = {}; pathNow = null; paintDown(); trail.setAttribute('points', ''); ringEp('A', 0); ringEp('B', 0);
+      clearLog(); row('Rede restaurada. Envie um pacote.'); pill.className = 'pill'; pill.textContent = 'Pronto'; desc.textContent = 'O caminho pode mudar a cada pacote. Derrube um roteador do caminho e envie de novo.'; });
   })();
 
   // ---------- checklist ----------
