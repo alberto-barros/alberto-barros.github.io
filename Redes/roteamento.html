@@ -2131,7 +2131,8 @@ copy running-config startup-config</pre></div>
     var l12 = ln('R1','R2',{'class':'hl'}); ln('R2','R3',{'class':'hl'}); ln('R3','R4',{'class':'hl'}); ln('R4','R1',{'class':'hl'});
     el('text', {'class':'hs', x:200, y:62}, hs, '10.0.12.0/30');
     el('text', {'class':'hs', x:200, y:240}, hs, '10.0.34.0/30');
-    ['R1','R2','R3','R4'].forEach(function(k){
+    ['R1','R2','R3','R4'].forEach(function(k, ri){
+      el('circle', {'class':'r-ring', cx:RP[k][0], cy:RP[k][1], r:24, fill:'none', 'stroke-width':3, style:'stroke:var(--green);animation-delay:'+(ri*.6)+'s'}, hs);
       el('circle', {'class':'hn', cx:RP[k][0], cy:RP[k][1], r:24}, hs);
       el('text', {'class':'ht', x:RP[k][0], y:RP[k][1]+5}, hs, k);
     });
