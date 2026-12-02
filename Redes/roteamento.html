@@ -990,7 +990,7 @@ h1{font-size:clamp(2rem,7.5vw,3.4rem);overflow-wrap:anywhere}
 #inet .rtr.down{stroke:var(--red);fill:#2a0b0c}
 #inet .inet-n{fill:#fff;font:700 12.5px var(--f-mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #inet .inet-x{fill:var(--red);font:800 16px var(--f-display);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#inet .pulse{transform-box:fill-box;transform-origin:center;fill:none;stroke:var(--s2);stroke-width:3}
+#inet .pulse{transform-box:fill-box;transform-origin:center;fill:none;stroke:var(--green);stroke-width:4}
 #inet .ep-ring{fill:none;stroke:var(--green);stroke-width:3;opacity:0}
 #inet .pk circle{fill:var(--s2);stroke:#fff;stroke-width:3}
 #inet .pk text{fill:var(--ink);font:700 11px var(--f-mono);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
@@ -1733,6 +1733,13 @@ copy running-config startup-config</pre></div>
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqN = matchMedia('(max-width: 640px)');
 
+  // círculo verde que se amplia quando o pacote chega a um roteador (efeito da "rede que você vai montar")
+  function ripple(parent, x, y, r){
+    if (!parent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = el('circle', {cx:x, cy:y, r:r || 24, fill:'none', 'stroke-width':4, style:'stroke:var(--green);transform-box:fill-box;transform-origin:center;pointer-events:none'}, parent);
+    if (!c.animate){ c.remove(); return; }
+    c.animate([{transform:'scale(1)', opacity:.9}, {transform:'scale(2.4)', opacity:0}], {duration:900, easing:'ease-out'}).onfinish = function(){ c.remove(); };
+  }
   // ---------- plano de endereços ----------
   // roteador i (0..3) = R1..R4 em anel horário; enlace i liga R(i) G0/1 a R(i+1) G0/2
   var COL = ['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
@@ -2059,7 +2066,8 @@ copy running-config startup-config</pre></div>
   async function walk(p, from, to, color, back){
     var g = A.g, a = legs(from), b = legs(to).slice().reverse(), pk = packet(color, a[0]), j;
     for (j=1; j<a.length; j++) await hop(a[j-1], a[j], color, back, pk);
-    for (j=1; j<p.p.length; j++) await hop(g.R[p.p[j-1]], g.R[p.p[j]], color, back, pk);
+    ripple(A.over, a[a.length-1].x, a[a.length-1].y);
+    for (j=1; j<p.p.length; j++){ await hop(g.R[p.p[j-1]], g.R[p.p[j]], color, back, pk); ripple(A.over, g.R[p.p[j]].x, g.R[p.p[j]].y); }
     if (!p.ok){ showX(g.R[p.p[p.p.length-1]]); return false; }
     for (j=1; j<b.length; j++) await hop(b[j-1], b[j], color, back, pk);
     pk.remove(); return true;
@@ -2208,7 +2216,10 @@ copy running-config startup-config</pre></div>
       EV.forEach(function(e){
         var el_ = T - e.t, on = el_ >= 0 && el_ * SP <= e.r.L;
         e.g.setAttribute('visibility', on ? 'visible' : 'hidden');
-        if (on) place(e, el_ * SP);
+        if (on){ place(e, el_ * SP);
+          if (!e.fired) e.fired = {};
+          for (var q=1; q<e.r.segs.length; q++){ if (!e.fired[q] && el_ * SP >= e.r.segs[q].s){ e.fired[q] = 1; ripple(hs, e.r.segs[q].a[0], e.r.segs[q].a[1]); } }
+        } else e.fired = null;
       });
       requestAnimationFrame(f);
     });
@@ -2314,7 +2325,7 @@ copy running-config startup-config</pre></div>
       function arrive(k){ var n = p[k];
         if (n === 31){ return; }
         ttl--; RN[n].c.classList.add('on'); RN[n].ring.setAttribute('opacity', 1);
-        RN[n].ring.animate([{transform:'scale(1)', opacity:.8}, {transform:'scale(2.2)', opacity:0}], {duration:700}).onfinish = function(){ RN[n].ring.setAttribute('opacity', 0); RN[n].c.classList.remove('on'); };
+        RN[n].ring.animate([{transform:'scale(1)', opacity:.9}, {transform:'scale(2.4)', opacity:0}], {duration:900, easing:'ease-out'}).onfinish = function(){ RN[n].ring.setAttribute('opacity', 0); RN[n].c.classList.remove('on'); };
         tx.textContent = 'TTL '+ttl;
         row('<b>R'+n+'</b> · TTL '+ttl+' · consulta a tabela → próximo salto '+(p[k+1]===31?'<b>B</b>':'R'+p[k+1]), true);
         trail.setAttribute('points', pts.slice(0, k+1).map(function(q){ return q.x+','+q.y; }).join(' ')); }
