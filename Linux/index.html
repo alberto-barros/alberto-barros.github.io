@@ -62,7 +62,6 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0}
 .mesh i:nth-child(3){width:34vmax;height:34vmax;left:38%;bottom:-24vmax;background:var(--m3);animation:m1 32s ease-in-out infinite alternate-reverse}
 @keyframes m1{to{transform:translate(10%,8%) scale(1.1)}}
 @keyframes m2{to{transform:translate(-12%,10%) scale(.92)}}
-.dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--h-dot) 1.1px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 80% at 70% 40%,#000 20%,transparent 75%)}
 .hero .wrap{position:relative;padding-block:clamp(44px,7vw,88px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero-text{display:grid;gap:20px;justify-items:start;min-width:0}
 .hero h1{font-size:clamp(3.2rem,7vw,5.6rem);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--h-ink)}
@@ -268,7 +267,6 @@ footer .fb svg{height:26px;width:auto}
 
 <header class="hero">
   <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-text">
       <svg class="play" viewBox="0 0 140 152" role="img" aria-label="Pinguim pulando e batendo as asas">
