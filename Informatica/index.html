@@ -56,7 +56,6 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0}
 @keyframes m1{to{transform:translate(10%,8%) scale(1.1)}}
 @keyframes m2{to{transform:translate(-12%,10%) scale(.92)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--h-white) 0%,color-mix(in srgb,var(--h-white) 88%,transparent) 28%,color-mix(in srgb,var(--h-white) 35%,transparent) 52%,transparent 74%);pointer-events:none}
-.dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--h-dot) 1.1px,transparent 1.3px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 80% at 70% 40%,#000 20%,transparent 75%)}
 .hero .wrap{position:relative;padding-block:clamp(48px,8vw,96px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero-text{display:grid;gap:22px;justify-items:start;min-width:0}
 .hero h1{font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;color:var(--h-strong)}
@@ -218,7 +217,6 @@ footer .fb svg{height:26px;width:auto}
 
 <header class="hero">
   <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-text">
       <h1>Informática <span class="hl">para Internet</span></h1>
