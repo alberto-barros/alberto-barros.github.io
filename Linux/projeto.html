@@ -1497,12 +1497,11 @@ echo &quot;//IP_DO_SERVIDOR/arquivos $PASTA cifs credentials=/root/.smbcred,uid=
 sudo mount -a"><span class="pr">$ </span>printf &#x27;username=ifsc\npassword=ifsc\n&#x27; | sudo tee /root/.smbcred
 <span class="pr">$ </span>sudo chmod 600 /root/.smbcred
 <span class="pr">$ </span>echo &quot;//IP_DO_SERVIDOR/arquivos $PASTA cifs credentials=/root/.smbcred,uid=$(id -u),gid=$(id -g),_netdev,nofail,x-systemd.automount 0 0&quot; | sudo tee -a /etc/fstab
-<span class="pr">$ </span>sudo mount -a<button type="button" class="fz-cp">Copiar</button></div></div></div></article><article class="nx-card fz-card fz-wide" style="--vc:var(--red)"><div class="fz-top"><span class="fz-ic"><svg><use href="#i-shield"/></svg></span><h3>Limpeza da máquina a cada reinício</h3><button type="button" class="fz-st" data-i="16" aria-pressed="false">Falta fazer</button></div><p>Sempre que o computador reiniciar, os arquivos da <b>área de trabalho</b> e de outras pastas da conta do aluno são apagados e a máquina volta ao estado limpo. O aluno só pode gravar na pasta <b>Downloads</b> do computador ou na <b>pasta compartilhada do servidor</b> (<code>Servidor</code>, na área de trabalho). Os ajustes de aparência (papel de parede, ícones) ficam, porque as pastas ocultas da conta não são tocadas. A pasta do servidor é preservada e o <code>rm</code> nunca entra nela (<code>--one-file-system</code>). Execute em <b>cada computador</b>.</p><div class="fz-two"><div><div class="fz-step"><b>1</b>Criar o script de limpeza</div><p>A conta usada é a <code>ifsc</code> (mude em <code>USUARIO</code> se for outra).</p><div class="fz-cmd" data-cmd="sudo tee /usr/local/sbin/limpar-maquina.sh &lt;&lt;&#x27;EOF&#x27;
+<span class="pr">$ </span>sudo mount -a<button type="button" class="fz-cp">Copiar</button></div></div></div></article><article class="nx-card fz-card fz-wide" style="--vc:var(--red)"><div class="fz-top"><span class="fz-ic"><svg><use href="#i-shield"/></svg></span><h3>Limpeza da máquina a cada reinício</h3><button type="button" class="fz-st" data-i="16" aria-pressed="false">Falta fazer</button></div><p>Sempre que o computador reiniciar, os arquivos da <b>área de trabalho</b> e de outras pastas da conta do aluno são apagados e a máquina volta ao estado limpo. O aluno só pode gravar na pasta <b>Downloads</b> do computador ou na <b>pasta compartilhada do servidor</b> (<code>Servidor</code>, na área de trabalho). Os ajustes de aparência (papel de parede, ícones) ficam, porque as pastas ocultas da conta não são tocadas. A pasta do servidor é preservada e o <code>rm</code> nunca entra nela (<code>--one-file-system</code>). Execute em <b>cada computador</b>.</p><div class="fz-two"><div><div class="fz-step"><b>1</b>Criar o script de limpeza</div><p>O script limpa a pasta do usuário <code>ifsc</code> (<code>/home/ifsc</code>).</p><div class="fz-cmd" data-cmd="sudo tee /usr/local/sbin/limpar-maquina.sh &lt;&lt;&#x27;EOF&#x27;
 #!/bin/bash
 # Limpa a conta do aluno a cada início do computador.
 # Fica só: Downloads e a pasta do servidor (Servidor, na área de trabalho).
-USUARIO=ifsc
-CASA=$(getent passwd &quot;$USUARIO&quot; | cut -d: -f6)
+CASA=/home/ifsc
 [ -d &quot;$CASA&quot; ] || exit 0
 
 # Área de trabalho: apaga tudo, menos a pasta montada do servidor
@@ -1521,8 +1520,7 @@ sudo chmod +x /usr/local/sbin/limpar-maquina.sh"><span class="pr">$ </span>sudo 
 #!/bin/bash
 # Limpa a conta do aluno a cada início do computador.
 # Fica só: Downloads e a pasta do servidor (Servidor, na área de trabalho).
-USUARIO=ifsc
-CASA=$(getent passwd &quot;$USUARIO&quot; | cut -d: -f6)
+CASA=/home/ifsc
 [ -d &quot;$CASA&quot; ] || exit 0
 
 # Área de trabalho: apaga tudo, menos a pasta montada do servidor
