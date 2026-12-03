@@ -1502,15 +1502,14 @@ sudo mount -a"><span class="pr">$ </span>printf &#x27;username=ifsc\npassword=if
 # Limpa a conta do aluno a cada início do computador.
 # Fica só: Downloads e a pasta do servidor (Servidor, na área de trabalho).
 CASA=/home/ifsc
-[ -d &quot;$CASA&quot; ] || exit 0
+DESK=$(runuser -l ifsc -c &#x27;xdg-user-dir DESKTOP&#x27;)
+[ -d &quot;$CASA&quot; ] &amp;&amp; [ -d &quot;$DESK&quot; ] || exit 0
 
 # Área de trabalho: apaga tudo, menos a pasta montada do servidor
-for D in &quot;$CASA/Desktop&quot; &quot;$CASA/Área de Trabalho&quot;; do
-  [ -d &quot;$D&quot; ] &amp;&amp; find &quot;$D&quot; -mindepth 1 -maxdepth 1 ! -name Servidor -exec rm -rf --one-file-system {} +
-done
+find &quot;$DESK&quot; -mindepth 1 -maxdepth 1 ! -name Servidor -exec rm -rf --one-file-system {} +
 
 # Demais pastas e arquivos da conta, menos Downloads e a área de trabalho
-find &quot;$CASA&quot; -mindepth 1 -maxdepth 1 ! -name &#x27;.*&#x27; ! -name Downloads ! -name Desktop ! -name &#x27;Área de Trabalho&#x27; -exec rm -rf --one-file-system {} +
+find &quot;$CASA&quot; -mindepth 1 -maxdepth 1 ! -name &#x27;.*&#x27; ! -name Downloads ! -path &quot;$DESK&quot; -exec rm -rf --one-file-system {} +
 
 # Lixeira e cache
 rm -rf &quot;$CASA/.local/share/Trash/&quot;* &quot;$CASA/.cache/&quot;* 2&gt;/dev/null
@@ -1521,15 +1520,14 @@ sudo chmod +x /usr/local/sbin/limpar-maquina.sh"><span class="pr">$ </span>sudo 
 # Limpa a conta do aluno a cada início do computador.
 # Fica só: Downloads e a pasta do servidor (Servidor, na área de trabalho).
 CASA=/home/ifsc
-[ -d &quot;$CASA&quot; ] || exit 0
+DESK=$(runuser -l ifsc -c &#x27;xdg-user-dir DESKTOP&#x27;)
+[ -d &quot;$CASA&quot; ] &amp;&amp; [ -d &quot;$DESK&quot; ] || exit 0
 
 # Área de trabalho: apaga tudo, menos a pasta montada do servidor
-for D in &quot;$CASA/Desktop&quot; &quot;$CASA/Área de Trabalho&quot;; do
-  [ -d &quot;$D&quot; ] &amp;&amp; find &quot;$D&quot; -mindepth 1 -maxdepth 1 ! -name Servidor -exec rm -rf --one-file-system {} +
-done
+find &quot;$DESK&quot; -mindepth 1 -maxdepth 1 ! -name Servidor -exec rm -rf --one-file-system {} +
 
 # Demais pastas e arquivos da conta, menos Downloads e a área de trabalho
-find &quot;$CASA&quot; -mindepth 1 -maxdepth 1 ! -name &#x27;.*&#x27; ! -name Downloads ! -name Desktop ! -name &#x27;Área de Trabalho&#x27; -exec rm -rf --one-file-system {} +
+find &quot;$CASA&quot; -mindepth 1 -maxdepth 1 ! -name &#x27;.*&#x27; ! -name Downloads ! -path &quot;$DESK&quot; -exec rm -rf --one-file-system {} +
 
 # Lixeira e cache
 rm -rf &quot;$CASA/.local/share/Trash/&quot;* &quot;$CASA/.cache/&quot;* 2&gt;/dev/null
