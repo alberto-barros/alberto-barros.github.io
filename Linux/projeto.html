@@ -1212,7 +1212,9 @@ body{background:var(--bg);color:var(--ink)}
 .tmenu[hidden]{display:none}
 .tmenu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
 .tmenu a b{font:600 .75rem var(--f-mono);color:var(--green-strong);min-width:2ch}
-.tmenu a:hover,.tmenu a:focus-visible{background:var(--surface-2);color:var(--green-strong)}
+.tmenu a{transition:background .18s,color .18s}
+.tmenu a:hover,.tmenu a:focus-visible{background:var(--green);color:#fff}
+.tmenu a:hover b,.tmenu a:focus-visible b{color:#fff}
 @media (max-width:560px){.topnav .solid{display:none}.tb-brand .inst span{display:none}}
 @media (max-width:420px){.tb-brand .inst{display:none}.topnav a,.topnav button{padding:8px 11px}}
 html{scroll-padding-top:84px}
