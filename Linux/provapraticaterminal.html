@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avaliação prática · Terminal Linux · IFSC Garopaba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F9F4;--surface:#fff;--surface-2:#E7F5EA;--ink:#0F2417;--muted:#4A6353;--line:#D2E6D7;--green:#2F9E41;--green-strong:#1E7A30;--mint:#C6EECD;--red:#C8191E;--s1:#1C7EC0;--s2:#C98204;--s3:#8250C8;--s4:#D1407A;--ok:#1E8A3A;--bad:#C8191E;--warn:#C98204;--code-bg:#0B0F0C;--code-fg:#D7F5DD;--f-display:'Sora',system-ui,sans-serif;--f-body:'Figtree',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;--sh:0 1px 2px rgba(15,36,23,.06),0 10px 24px -16px rgba(15,36,23,.3)}
+@media (prefers-color-scheme:dark){:root{--bg:#09130C;--surface:#102016;--surface-2:#14291B;--ink:#E6F4E9;--muted:#9DB8A5;--line:#22402B;--green:#3DB351;--green-strong:#5BD070;--mint:#1B3B24;--ok:#4ADE80;--bad:#FF6B6F;--warn:#F5B820;--code-bg:#050806}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0}
+code,kbd{font-family:var(--f-mono);font-size:.88em;background:color-mix(in srgb,var(--green) 12%,var(--surface));padding:.1em .4em;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="accent" aria-hidden="true"></div>
+<style>
+.accent{height:4px;background:linear-gradient(90deg,#C8191E 0%,#32A041 32%,#32A041 100%)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.topbar.scrolled{border-color:var(--line);box-shadow:0 8px 30px -22px rgba(15,36,23,.5)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;position:relative}
+.tb-brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.tb-brand .mark{height:40px;width:auto;flex:none}
+.inst{display:grid;line-height:1.15}.inst b{font:700 .78rem 'Open Sans',var(--f-body);letter-spacing:.06em}.inst span{font:400 .78rem 'Inter',var(--f-body);color:var(--muted)}
+.topnav{display:flex;gap:8px;align-items:center;position:relative}
+.topnav a,.topnav button{display:inline-flex;align-items:center;gap:6px;font:700 .82rem 'Inter',var(--f-body);border-radius:10px;padding:8px 14px;border:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .2s}
+.topnav button:hover,.topnav button[aria-expanded="true"]{background:var(--surface-2)}
+.topnav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.topnav .solid{background:#32A041;color:#fff;box-shadow:0 4px 12px rgba(50,160,65,.28)}.topnav .solid:hover{background:#247A30}
+.topnav .tb-back{background:#C8191E;color:#fff;box-shadow:0 4px 12px rgba(200,25,30,.25)}.topnav .tb-back:hover{background:#A51418}
+.tmenu{position:absolute;top:calc(100% + 8px);right:0;width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:6px;display:grid}
+.tmenu[hidden]{display:none}
+.tmenu a{border:0;border-radius:9px;font-weight:500}.tmenu a b{font:700 .75rem var(--f-mono);color:var(--green-strong);margin-right:8px}
+.tmenu a:hover{background:#32A041;color:#fff}.tmenu a:hover b{color:#fff}
+@media (max-width:640px){.inst span{display:none}.tb-lbl{display:none}}
+</style>
+<nav class="topbar" aria-label="Navegação"><div class="wrap">
+  <a class="tb-brand" href="https://alberto-barros.github.io/" title="Página inicial"><svg class="mark" viewBox="0 0 34 46" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#C8191E"/><g fill="#32A041"><rect x="12" y="0" width="10" height="10" rx="2"/><rect x="24" y="0" width="10" height="10" rx="2"/><rect x="0" y="12" width="10" height="10" rx="2"/><rect x="12" y="12" width="10" height="10" rx="2"/><rect x="0" y="24" width="10" height="10" rx="2"/><rect x="12" y="24" width="10" height="10" rx="2"/><rect x="24" y="24" width="10" height="10" rx="2"/><rect x="0" y="36" width="10" height="10" rx="2"/><rect x="12" y="36" width="10" height="10" rx="2"/></g></svg><span class="inst"><b>INSTITUTO FEDERAL</b><span>Santa Catarina · Câmpus Garopaba</span></span></a>
+  <div class="topnav">
+    <button type="button" id="tb-topics" aria-expanded="false" aria-controls="tmenu"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="tb-lbl">Tópicos</span></button>
+    <a class="solid" href="#checklist-sec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Checklist</a>
+    <a class="tb-back" href="https://alberto-barros.github.io/Linux/"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
+    <div class="tmenu" id="tmenu" hidden><a href="#inicio"><b>01</b>Regras da prova</a><a href="#dicas"><b>02</b>Dicas da prova</a><a href="#questoes"><b>03</b>Questões</a><a href="#entrega"><b>04</b>Entrega</a><a href="#checklist-sec"><b>05</b>Checklist e acertos</a></div>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(46% 62% at 8% 22%,color-mix(in srgb,var(--green) 22%,transparent),transparent 70%),radial-gradient(38% 55% at 70% 10%,color-mix(in srgb,var(--s1) 16%,transparent),transparent 70%),radial-gradient(42% 60% at 94% 75%,color-mix(in srgb,var(--s3) 15%,transparent),transparent 72%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding-block:64px 56px}
+.eyebrow{display:inline-block;font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-strong);background:var(--mint);padding:5px 12px;border-radius:99px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.8rem);margin:16px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--green-strong),#4DC262 60%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.06rem;max-width:58ch}.lead b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 .84rem var(--f-body);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 13px;transition:transform .2s,background .2s,color .2s}
+.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip:hover{background:linear-gradient(145deg,#3DB351,var(--green) 55%,#25852F);color:#fff;transform:translateY(-2px)}
+.hero-term,.code{background:var(--code-bg);color:var(--code-fg);border-radius:16px;overflow:hidden;box-shadow:0 22px 44px -24px rgba(0,0,0,.6);border:1px solid #1d2b21}
+.bar,.code-top{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#141c16;font:500 .78rem var(--f-mono);color:#8fa896}
+.dots{display:flex;gap:6px}.dots i,.bar .dot{width:11px;height:11px;border-radius:50%;background:#ff5f56;display:inline-block}
+.dots i:nth-child(2),.bar .dot:nth-child(2){background:#ffbd2e}.dots i:nth-child(3),.bar .dot:nth-child(3){background:#27c93f}
+.bar .ttl{margin-left:8px}
+.hero-term pre,.code pre{margin:0;padding:16px 18px;font:400 .84rem/1.65 var(--f-mono);overflow-x:auto;white-space:pre}
+.pu{color:#7ee787;font-weight:700}.pc{color:#9aa}.pd{color:#79c0ff;font-weight:700}.dim{color:#7d9b88}.cm{color:#6b8a74}
+.cursor{display:inline-block;width:9px;height:1.05em;background:#7ee787;vertical-align:text-bottom;animation:bl 1.1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    
+    <h1>Prova prática de <em>terminal Linux</em></h1>
+    <p class="lead">Faça as tarefas na VM ZorinOS usando o terminal. <b>Cada comando é você que digita</b>. Ao final, entregue o histórico dos seus comandos.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>ZorinOS (VM)</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>10 questões</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Vale 10,0 pontos</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tempo: 2 aulas</span>
+    </div>
+  </div>
+  <div class="hero-term" aria-label="Terminal de início da prova"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="ttl">ifsc@zorin: ~ — bash</span></div>
+<pre><span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> clear  <span class="cm"># limpa a tela</span>
+<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> history -c  <span class="cm"># apaga o histórico da memória</span>
+<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> <span class="cm"># a prova começa aqui</span></pre></div>
+</div></header>
+
+<style>
+.sec{padding-block:56px}
+.sec-head{margin-bottom:28px}
+.sec-num{display:inline-block;font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-strong);margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);position:relative;padding-bottom:12px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--red))}
+.sec-head p{color:var(--muted);max-width:70ch;margin:12px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ben{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.ben .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--green-strong);margin-bottom:12px}
+.ben .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{font-size:1.05rem;margin-bottom:6px}.ben p{margin:0;color:var(--muted);font-size:.95rem}
+.req-ben{counter-reset:bn}
+.req-ben .ben{--vc:var(--green);position:relative;overflow:hidden;counter-increment:bn;border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:20px;padding:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 9%,var(--surface)),var(--surface) 62%);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 32px -26px color-mix(in srgb,var(--vc) 70%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.req-ben .ben:hover{transform:translateY(-5px);border-color:var(--vc);box-shadow:0 26px 40px -26px color-mix(in srgb,var(--vc) 80%,transparent)}
+.req-ben .ben::after{content:counter(bn,decimal-leading-zero);position:absolute;top:12px;right:16px;font:800 2.1rem/1 var(--f-display);color:color-mix(in srgb,var(--vc) 20%,transparent);pointer-events:none;transition:color .25s,transform .25s}
+.req-ben .ben:hover::after{color:color-mix(in srgb,var(--vc) 42%,transparent);transform:scale(1.08)}
+.req-ben .ben:nth-child(3n+1){--vc:var(--s1)}.req-ben .ben:nth-child(3n+2){--vc:var(--green)}.req-ben .ben:nth-child(3n+3){--vc:var(--s2)}
+.req-ben .ben .ico{width:50px;height:50px;border-radius:15px;background:var(--vc);color:#fff;position:relative;box-shadow:0 10px 20px -10px var(--vc);display:grid;place-items:center}
+.req-ben .ben .ico svg{width:26px;height:26px}
+.req-ben .ben .ico::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--vc);opacity:0;animation:icoRing 2.8s ease-out infinite;pointer-events:none}
+@keyframes icoRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+.note{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;margin-top:18px;background:linear-gradient(180deg,color-mix(in srgb,#F5C451 16%,var(--surface)),var(--surface) 62%);border:1px solid var(--line);border-top:4px solid #F5C451;border-radius:18px;padding:16px 18px}
+.note.red{border-top-color:var(--red);background:linear-gradient(180deg,color-mix(in srgb,var(--red) 9%,var(--surface)),var(--surface) 62%)}
+.note .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#FFE9A8,#F5C451);color:#7A4B00}
+.note.red .ico{background:var(--red);color:#fff}
+.note svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note p{margin:0}
+@keyframes icoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes icoPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ic,var(--green)) 45%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.observe.one{display:grid;grid-template-columns:1fr;margin-top:18px}
+.obs{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;font-size:.92rem;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--green) 9%,var(--surface)),var(--surface));box-shadow:0 1px 2px rgba(15,36,23,.05),0 8px 24px -12px rgba(15,36,23,.12);transition:transform .25s,box-shadow .25s}
+.obs:hover{transform:translateY(-3px)}
+.obs>div{min-width:0}
+.observe.one .obs{border-top:4px solid #F5C451;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,#F5C451 16%,var(--surface)),var(--surface) 62%);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 32px -26px color-mix(in srgb,#C98204 70%,transparent)}
+.observe.one .obs:hover{border-color:#F5C451;box-shadow:0 26px 40px -26px color-mix(in srgb,#C98204 80%,transparent)}
+.obs .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#FFE9A8,#F5C451);color:#7A4B00;box-shadow:0 8px 16px -8px #C98204;--ic:#F5C451;animation:icoFloat 3.4s ease-in-out infinite,icoPulse 2.8s ease-out infinite}
+.obs:hover .ico svg{transform:scale(1.22) rotate(-10deg)}
+@media (prefers-reduced-motion:reduce){.obs .ico{animation:none!important}}
+.obs .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.obs span{color:var(--muted)}
+.obs strong{color:var(--ink)}
+.obs code{color:#8A5A00;background:color-mix(in srgb,#F5C451 20%,var(--surface));padding:.1em .4em;border-radius:6px}
+.tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;overflow-x:auto;margin-top:18px;box-shadow:var(--sh)}
+.tbl-wrap table{border-collapse:collapse;width:100%}
+.tbl-wrap th{background:linear-gradient(180deg,#3DB351,var(--green) 70%);color:#fff;text-align:left;padding:10px 14px;font-weight:700}
+.tbl-wrap td{color:#000;padding:10px 14px;border-bottom:1px solid #E5E7EB;background:#fff}
+.tbl-wrap tr:last-child td{border-bottom:0}.tbl-wrap td:first-child{color:#15803D;font-weight:800}
+.tbl-wrap td code{background:none;color:#000;padding:0}
+@media (max-width:820px){.grid3{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="sec" id="inicio"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">Antes de começar</span><h2>Regras da prova</h2><p>Leia tudo antes de abrir o terminal. A prova é individual e feita na VM, com o usuário padrão. <b class="hl">Em caso de qualquer consulta à internet ou a I.A., a prova será interrompida e receberá nota zero.</b></p></div>
+  <div class="grid3 req-ben">
+    <article class="ben" style="--vc:var(--red)"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div><h3>Só o terminal</h3><p>Use os comandos das aulas. <b class="hl">Proibida a consulta a I.A. ou à internet</b>: somente o conteúdo das aulas anteriores. A prova será <b class="hl">monitorada pelo Veyon</b>.</p></article>
+    <article class="ben"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Tudo em ~/prova</h3><p>Todos os arquivos ficam dentro de <code>~/prova</code>. Cuidado com o <code>rm</code>: não há lixeira.</p></article>
+    <article class="ben"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div><h3>Pontuação</h3><p>São 10 questões de 1,0 ponto. Cada questão tem dois critérios de 0,5.</p></article>
+  </div>
+</div></section>
+
+<style>
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub-h{margin:34px 0 14px;font:700 .8rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--green-strong);display:flex;align-items:center;gap:10px}
+.sub-h::after{content:"";height:1px;flex:1;background:var(--line)}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kc{--vc:var(--green);position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--vc) 30%,var(--line));border-top:4px solid var(--vc);border-radius:18px;padding:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 9%,var(--surface)),var(--surface) 62%);display:grid;gap:8px;align-content:start;transition:transform .25s,box-shadow .25s}
+.kc:hover{transform:translateY(-4px);box-shadow:0 22px 34px -24px var(--vc)}
+.kc b{justify-self:start;min-width:48px;padding:9px 12px;border-radius:12px;color:#fff;text-align:center;font:800 .9rem/1 var(--f-display);background:linear-gradient(145deg,color-mix(in srgb,var(--vc) 62%,#fff),var(--vc) 52%,color-mix(in srgb,var(--vc) 74%,#000));box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.16),0 4px 0 color-mix(in srgb,var(--vc) 55%,#000)}
+.kc strong{font:700 1rem var(--f-display)}
+.kc span{color:var(--muted);font-size:.9rem}
+@media (max-width:1100px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.g4{grid-template-columns:1fr}}
+@media (max-width:480px){.kgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="dicas" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">Antes de começar</span><h2>Dicas da prova</h2><p>Use estas dicas durante toda a prova. Elas ajudam a descobrir como um comando funciona e a não errar a digitação.</p></div>
+  <div class="kgrid">
+    <div class="kc" style="--vc:var(--s1)"><b>--help</b><strong>Opções de um comando</strong><span>Para saber as opções de um comando, escreva o comando seguido de <code>--help</code>. Exemplo: <code>ls --help</code>.</span></div>
+    <div class="kc" style="--vc:var(--s3)"><b>man</b><strong>O que o comando faz</strong><span>Use o <code>man</code> para saber o que o comando faz. Exemplo: <code>man ls</code>. Aperte <code>q</code> para sair.</span></div>
+    <div class="kc" style="--vc:var(--red)"><b>a ≠ A</b><strong>Maiúsculas e minúsculas</strong><span>Cuidado: o Linux diferencia maiúsculas de minúsculas. Use sempre todos os comandos em minúsculo: <code>ls</code> funciona, <code>LS</code> não.</span></div>
+    <div class="kc" style="--vc:var(--green)"><b>Tab</b><strong>Autocompletar</strong><span>Digite o começo e aperte Tab: <code>cd Doc</code> vira <code>cd Documentos/</code>. Tab duas vezes mostra as opções.</span></div>
+    <div class="kc" style="--vc:var(--green)"><b>↑ ↓</b><strong>Comandos anteriores</strong><span>A seta para cima traz o último comando de volta.</span></div>
+    <div class="kc" style="--vc:var(--red)"><b>Ctrl+C</b><strong>Cancelar</strong><span>Interrompe o programa que está rodando. No terminal não é copiar.</span></div>
+    <div class="kc" style="--vc:var(--s3)"><b>Ctrl+L</b><strong>Limpar a tela</strong><span>Igual ao <code>clear</code>. O histórico continua guardado.</span></div>
+    <div class="kc" style="--vc:var(--s3)"><b>Ctrl+Shift+C/V</b><strong>Copiar e colar</strong><span>No terminal, copiar e colar levam o Shift.</span></div>
+    <div class="kc" style="--vc:var(--s4)"><b>q</b><strong>Sair de programas</strong><span><code>q</code> fecha o <code>man</code> e o <code>less</code>.</span></div>
+  </div>
+</div></section>
+
+<style>
+.exc{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin-bottom:20px;overflow:hidden}
+.exc-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:20px 22px 8px}
+.n{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;font:800 1rem var(--f-display);background:linear-gradient(160deg,#6EDB82 0%,#3DB351 40%,#1E7A30 100%);box-shadow:inset 0 2px 1px rgba(255,255,255,.5),inset 0 -3px 4px rgba(0,0,0,.25),0 4px 0 #14561F;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.exc-h h3{font-size:1.12rem}.exc-h .sub{font:600 .78rem var(--f-mono);color:var(--muted)}
+.pts{font:700 .8rem var(--f-mono);background:var(--mint);color:var(--green-strong);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.exc-b{padding:6px 22px 22px;display:grid;gap:14px}
+.exc-b p{margin:0}
+.tasks{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:t}
+.tasks li{counter-increment:t;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.96rem}
+.tasks li::before{content:counter(t);display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:#2B3A31;font:800 .82rem var(--f-display);background:linear-gradient(160deg,#FFFFFF,#F4F7F5 55%,#E2E9E4);border:1px solid #D5DED8;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 3px 0 #B7C4BB,0 6px 8px -5px rgba(15,36,23,.3)}
+.n:hover{transform:translateY(-2px)}
+.code-top .nm{margin-left:4px}
+.code pre .ok{color:#4ADE80}
+.code.out{margin-top:0}.code.out pre,.code.out pre *{color:#4ADE80}.code.out .dim{color:#7fb98f}
+@media (max-width:600px){.exc-h{grid-template-columns:auto minmax(0,1fr)}.pts{grid-column:2;width:fit-content}.exc-b{padding-inline:14px}.code pre{font-size:.76rem}}
+</style>
+<section class="sec" id="primeiro-passo" style="padding-top:8px;padding-bottom:48px"><div class="wrap">
+  <div class="observe one" style="margin-top:0"><div class="obs"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><div><span><strong>Antes de tudo, limpe o histórico.</strong> Seu histórico é a prova de que você digitou os comandos, então ele precisa começar vazio. Faça isso antes da questão 1.</span></div></div></div>
+  <div class="code" style="margin-top:16px"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span class="nm">terminal · primeiro passo</span></div><pre><span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> clear  <span class="cm"># limpa a tela</span>
+<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> history -c  <span class="cm"># apaga o histórico da memória</span>
+<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> history -w  <span class="cm"># grava o histórico vazio no arquivo</span></pre></div>
+</div></section>
+
+<section class="sec" id="questoes" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">Parte prática</span><h2>As 10 questões</h2><p>Execute as tarefas na ordem, pois uma questão usa o que foi feito na anterior.</p></div>
+  <div id="qlist"></div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#fff;font:800 .95rem var(--f-display);background:linear-gradient(160deg,#6EDB82,#3DB351 40%,#1E7A30);box-shadow:0 4px 0 #14561F}
+.steps h3{font-size:1.02rem;margin-bottom:6px}
+</style>
+<section class="sec" id="entrega" style="background:var(--surface-2)"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">Ao terminar</span><h2>Como entregar</h2><p>A entrega é o arquivo com o histórico da sua sessão, enviado pelo SIGAA.</p></div>
+  <ol class="steps">
+    <li><div><h3>Grave o histórico em um arquivo</h3>
+      <div class="code"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span class="nm">terminal</span></div><pre><span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> history &gt;&gt; ~/Downloads/prova.txt  <span class="cm"># acrescenta o histórico ao arquivo prova.txt</span></pre></div></div></li>
+    
+    <li><div><h3>Envie pelo SIGAA</h3><p>Na tarefa da prova, anexe o arquivo salvo no computador e envie.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+.ck-card{background:var(--surface);border:2px solid var(--green);border-radius:24px;padding:26px;box-shadow:0 22px 40px -28px color-mix(in srgb,var(--green) 60%,transparent)}
+.ck-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:20px}
+.aluno{display:flex;gap:10px;flex-wrap:wrap}
+.aluno input{font:500 .95rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;flex:1 1 200px}
+.btn{font:700 .9rem var(--f-body);border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.ck-group{margin-top:16px}
+.ck-group h4{margin:0 0 8px;font:700 .95rem var(--f-display);display:flex;gap:10px;align-items:center}
+.ck-group h4 b{font:800 .8rem var(--f-mono);color:#fff;background:var(--green);border-radius:7px;padding:2px 8px}
+.ck-group h4 small{margin-left:auto;font:600 .78rem var(--f-mono);color:var(--muted)}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.check label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;font-size:.93rem}
+.check label:hover{border-color:var(--green);transform:translateY(-2px)}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.check em{font:700 .78rem var(--f-mono);font-style:normal;background:var(--mint);color:var(--green-strong);border-radius:8px;padding:2px 8px}
+.check label:has(input:checked){background:color-mix(in srgb,var(--ok) 11%,var(--surface));border-color:var(--ok)}
+.check label:has(input:checked) em{background:var(--ok);color:#fff}
+#scorebox{margin-top:24px;border:2px solid var(--line);border-radius:20px;padding:20px;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+#scorebox[data-st=high]{border-color:var(--ok)}#scorebox[data-st=low]{border-color:var(--warn)}
+.sc-num{text-align:center;min-width:130px}
+.sc-num small{display:block;font:600 .78rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sc-num b{font:800 3.2rem/1 var(--f-display)}
+#scorebox[data-st=high] .sc-num b{color:var(--ok)}#scorebox[data-st=low] .sc-num b{color:var(--warn)}
+.sc-bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#4DC262);border-radius:99px;transition:width .35s}
+.sc-info p{margin:10px 0 0;color:var(--muted)}
+#hits{margin-top:22px;display:grid;gap:16px}
+.qz-chips{display:flex;gap:10px;flex-wrap:wrap}
+.qz-chip{font:700 .9rem var(--f-body);border-radius:99px;padding:6px 14px;border:1.5px solid}
+.qz-chip.ok{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.qz-chip.bad{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.hits-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.qz-ring{--gc:var(--ok);--p:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--gc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
+.qz-ring::before{content:"";position:absolute;inset:11px;background:var(--surface);border-radius:50%}
+.qz-ring>*{position:relative;text-align:center;line-height:1.1}.qz-ring b{display:block;font:800 1.9rem var(--f-display)}.qz-ring small{font:600 .7rem var(--f-mono);color:var(--muted)}
+.qz-hint{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.qz-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.qz-sum button{--sc:var(--bad);font:700 .95rem var(--f-body);color:var(--sc);background:color-mix(in srgb,var(--sc) 9%,var(--surface));border:1.5px solid var(--sc);border-radius:12px;padding:8px 6px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.qz-sum button small{font:500 .7rem var(--f-body);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qz-sum button[aria-pressed=true]{background:var(--sc);color:#fff}.qz-sum button[aria-pressed=true] small{color:#fff}
+.qz-review{border:1.5px solid var(--fc,var(--line));border-radius:16px;padding:16px;background:var(--surface);position:relative}
+.qz-review[hidden]{display:none}
+#review.qz-review{margin-top:22px}
+.qz-rq{font:700 1.05rem var(--f-display);margin:0 0 10px;padding-right:36px}
+.qz-rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qz-rl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+.qz-rl li.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.qz-rl li.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.qz-rl li .L{font-weight:800;text-align:center}.qz-rl li.right .L{color:var(--ok)}.qz-rl li.wrong .L{color:var(--bad)}
+.qz-rl li em{font:600 .74rem var(--f-mono);font-style:normal;color:var(--muted)}
+.qz-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:700 1.05rem/1 var(--f-body)}
+.qz-close:hover{border-color:var(--bad);color:var(--bad)}
+#party{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}#party[hidden]{display:none}
+#party .msg{position:absolute;left:50%;top:28%;transform:translateX(-50%) scale(.6);opacity:0;font:800 clamp(1.6rem,5vw,3rem) var(--f-display);color:var(--green-strong);background:var(--surface);border:3px solid var(--green);border-radius:20px;padding:14px 28px;box-shadow:var(--sh);white-space:nowrap}
+#party.go .msg{animation:pop 2.6s ease forwards}
+@keyframes pop{15%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.05)}}
+#confetti i{position:absolute;top:-20px;left:var(--x);width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);animation:fall var(--d) var(--dl) ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+@media (max-width:640px){.sec{padding-block:40px}.hero .wrap{padding-block:40px 36px}.ck-card{padding:16px;border-radius:18px}#scorebox{padding:16px}.sc-num b{font-size:2.6rem}.sc-num{min-width:0}.qz-rl li{grid-template-columns:28px minmax(0,1fr)}.qz-rl li em{grid-column:2}#party .msg{white-space:normal;width:84vw;text-align:center}.ck-group h4{flex-wrap:wrap}.ck-group h4 small{margin-left:0}.tmenu{width:min(260px,calc(100vw - 28px))}}
+body{overflow-x:clip}
+.tasks li span,.ben p,.obs span,.kc span,.sec-head p,.lead,.check label span,.qz-rl li span{overflow-wrap:anywhere}
+.tasks li code,.ben code,.kc code{white-space:normal;word-break:break-word}
+@media (max-width:900px){.hero-term{max-width:none;justify-self:stretch}.hero-term pre{height:260px}}
+@media (max-width:640px){.code pre{white-space:pre-wrap;word-break:break-word}.hero h1{font-size:clamp(1.9rem,9vw,2.6rem)}.chips{gap:6px}.chip{font-size:.78rem;padding:5px 10px}.observe.one .obs{grid-template-columns:34px minmax(0,1fr);padding:12px}.exc-h h3{font-size:1.02rem}.steps li{padding:14px;gap:10px}}
+@media (max-width:480px){.wrap{width:min(1120px,100% - 28px)}.topbar .wrap{gap:8px}.inst{display:none}.topnav{gap:4px}.topnav a,.topnav button{padding:8px 10px;font-size:.76rem}.exc-h{padding:16px 14px 6px}.tasks li{padding:9px 10px;gap:10px}.hero-term pre,.code pre{padding:12px 14px}.qz-ring{width:110px;height:110px}}
+@media (max-width:700px){.check{grid-template-columns:1fr}#scorebox,.hits-top,.ck-top{grid-template-columns:1fr}.qz-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="checklist-sec"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">Correção · professor</span><h2>Checklist e acertos</h2><p>Marque os critérios que você acertou. A nota aparece logo abaixo.</p></div>
+  <div class="ck-card">
+    <div class="ck-top"><button type="button" class="btn" id="scclear">Limpar marcações</button></div>
+    <div id="checklist"></div>
+    <div id="scorebox" data-st="low"><div class="sc-num"><small>Nota</small><b id="scv">0,0</b><small>de 10,0</small></div>
+      <div class="sc-info"><div class="sc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="scbar"></i></div><p id="scmsg">Marque os critérios que você acertou.</p></div></div>
+    <div id="hits" hidden>
+      <h3 style="font-size:1.2rem">Acertos da prova</h3>
+      <div class="hits-top"><div class="qz-ring" id="ring"><div><b id="ringv">0</b><small>acertos</small></div></div>
+        <div><div class="qz-chips"><span class="qz-chip ok">✓ <span id="h-ok">0</span> critérios certos</span><span class="qz-chip bad">✗ <span id="h-bad">0</span> critérios errados</span></div><p id="hmsg" style="color:var(--muted);margin:10px 0 0"></p></div></div>
+      <div><div class="qz-sum" id="qsum"></div><div class="qz-review" id="review" hidden></div></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--surface);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:28px;color:var(--muted);font-size:.9rem}
+</style>
+<footer><div class="wrap"><div class="tb-brand"><svg class="mark" viewBox="0 0 34 46" width="26" height="36" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#C8191E"/><g fill="#32A041"><rect x="12" y="0" width="10" height="10" rx="2"/><rect x="24" y="0" width="10" height="10" rx="2"/><rect x="0" y="12" width="10" height="10" rx="2"/><rect x="12" y="12" width="10" height="10" rx="2"/><rect x="0" y="24" width="10" height="10" rx="2"/><rect x="12" y="24" width="10" height="10" rx="2"/><rect x="24" y="24" width="10" height="10" rx="2"/><rect x="0" y="36" width="10" height="10" rx="2"/><rect x="12" y="36" width="10" height="10" rx="2"/></g></svg><span class="inst"><b>INSTITUTO FEDERAL</b><span>Santa Catarina · Câmpus Garopaba</span></span></div><span>Material didático do professor Alberto Felipe · Redes de Computadores</span></div>
+<div class="accent" aria-hidden="true"></div></footer>
+
+<div id="party" hidden aria-hidden="true"><div id="confetti"></div><div class="msg">Nota máxima! 🎉</div></div>
+
+<script>
+(function(){
+var P='<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> ',
+    PP=function(d){return '<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">'+d+'</span><span class="pc">$</span> ';},
+    CUR='<span class="cursor"></span>';
+function t(lines){return lines.join('\n');}
+var Q=[
+{t:'Estrutura de pastas',s:'mkdir · touch · ls',root:0,
+ tasks:['Crie, de uma só vez, a pasta <code>prova</code> na sua pasta pessoal com as subpastas <code>docs</code>, <code>fotos</code>, <code>scripts</code> e <code>backup</code>.','Dentro de <code>docs</code>, crie um arquivo vazio chamado <code>relatorio.txt</code>.','Liste toda a árvore de <code>~/prova</code> para conferir o resultado.'],
+ term:['Documentos  Downloads  Imagens  Vídeos','~/prova: <span class="dim">(ainda não existe)</span>'],pwd:'~',
+ c:['As quatro subpastas existem dentro de ~/prova','O arquivo docs/relatorio.txt existe e está vazio']},
+{t:'Escrevendo em arquivos',s:'echo · > · >> · cat',root:0,
+ tasks:['Em <code>docs/alunos.txt</code>, grave três linhas: <b>Ana</b>, <b>Bruno</b> e <b>Carla</b>. A primeira cria o arquivo e as outras acrescentam, sem apagar nada.','Mostre o conteúdo do arquivo.'],
+ term:['alunos.txt: <span class="dim">(arquivo ainda não existe)</span>'],pwd:'~/prova/docs',
+ c:['alunos.txt tem exatamente as linhas Ana, Bruno e Carla','Usou &gt; só na primeira linha e &gt;&gt; nas demais, e exibiu o conteúdo']},
+{t:'Copiar, mover e apagar',s:'cp -r · mv · rm · rmdir',root:0,
+ tasks:['Copie a pasta <code>docs</code> inteira para dentro de <code>backup</code>.','Renomeie <code>docs/relatorio.txt</code> para <code>final.txt</code>.','Apague a pasta <code>fotos</code>, que está vazia.'],
+ term:['docs  fotos  scripts  backup','<span class="dim">backup/ está vazio</span>'],pwd:'~/prova',
+ c:['backup/docs existe com o conteúdo copiado','final.txt existe em docs e a pasta fotos foi removida']},
+{t:'Verificação do sistema',s:'df · free · lscpu',root:0,
+ tasks:['Realize uma verificação do sistema para saber o espaço em disco ocupado, em formato legível.','Verifique a memória livre e ocupada, em formato legível.','Verifique o processador.'],
+ term:['Ana','Bruno','Carla','<span class="dim">(o arquivo alunos.txt tem estas linhas)</span>'],pwd:'~/prova/docs',
+ c:['Mostrou o espaço em disco ocupado (df -h)','Mostrou a memória livre e ocupada (free -h) e o processador (lscpu)']},
+{t:'Usuários e grupos',s:'adduser · su · pwd · exit',root:1,
+ tasks:['Crie o usuário <code>aluno1</code>.','Entre no novo usuário, carregando o ambiente e indo para a pasta pessoal dele.','Verifique em qual pasta você está.','Saia do novo usuário.'],
+ term:['id aluno1','<span class="dim">id: “aluno1”: usuário inexistente</span>'],pwd:'~',
+ c:['O usuário aluno1 foi criado com o adduser','Entrou no aluno1, mostrou /home/aluno1 e saiu do usuário']},
+{t:'Permissões',s:'chmod · ls -l',root:0,
+ tasks:['Deixe <code>docs/alunos.txt</code> de modo que o dono leia e escreva, o grupo só leia e os outros não tenham acesso.','Dê permissão de <b>execução</b> à pasta <code>scripts</code>.','Confira as permissões dos dois.'],
+ term:['-rw-rw-r-- 1 ifsc ifsc 15 dez  6 10:12 alunos.txt','drwxrwxr-x 2 ifsc ifsc 4096 dez  6 10:10 scripts'],pwd:'~/prova',
+ c:['alunos.txt está com -rw-r-----','A pasta scripts está com drwxr-xr-x']},
+{t:'Criando um script',s:'echo · chmod · bash',root:0,
+ tasks:['Crie <code>scripts/info.sh</code> contendo apenas o comando <code>date</code>, em uma linha, usando <code>echo</code> e <code>&gt;</code>.','Torne o script executável apenas para o dono.','Execute o script.'],
+ term:['scripts/ <span class="dim">(vazia)</span>'],pwd:'~/prova',
+ c:['info.sh foi criado com echo date > scripts/info.sh','Deu x ao dono com chmod e executou o script']},
+{t:'Compactando',s:'tar · ls',root:0,
+ tasks:['Compacte a pasta <code>docs</code> e guarde o pacote dentro de <code>backup</code>, com o nome <code>docs.tar.gz</code>.','Liste o arquivo compactado.'],
+ term:['backup/ <span class="dim">contém apenas a pasta docs</span>'],pwd:'~/prova',
+ c:['backup/docs.tar.gz existe e contém a pasta docs','O arquivo compactado foi listado']},
+{t:'Processos',s:'brave · ps · kill',root:0,
+ tasks:['Abra o navegador <b>Brave</b> pelo terminal, em segundo plano, para o terminal continuar livre.','Descubra o número do processo (PID) filtrando a lista com <code>ps aux</code> e <code>grep</code>.','Feche o navegador usando o comando <code>kill</code> e confirme que o processo sumiu.'],
+ term:['<span class="dim">nenhum sleep em execução</span>'],pwd:'~',
+ c:['Abriu o Brave com &amp; e achou o PID com ps aux | grep','Fechou o navegador com kill e a busca não mostra mais o brave']},
+{t:'Pacotes e agendamento',s:'apt · crontab',root:1,
+ tasks:['Atualize a lista de pacotes e instale o <code>htop</code>, sem pedir confirmação.','Agende no <code>crontab</code> uma tarefa que, <b>a cada minuto</b>, copie <code>docs/alunos.txt</code> para <code>backup/alunos_copia.txt</code>. Em uma só linha, com <code>echo</code> e um pipe (<code>|</code>) para <code>crontab -</code>, sem abrir o editor.','Liste o crontab para conferir.'],
+ term:['which htop','<span class="dim">(sem resposta: o htop não está instalado)</span>','crontab -l','<span class="dim">no crontab for ifsc</span>'],pwd:'~',
+ c:['htop instalado com sudo apt update e apt install -y','Agendou a regra * * * * * com o cp correto, via echo e crontab -']}
+];
+var OUT=[
+['/home/ifsc/prova:','backup  docs  fotos  scripts','','/home/ifsc/prova/docs:','relatorio.txt','','/home/ifsc/prova/scripts:'],
+['Ana','Bruno','Carla'],
+['/home/ifsc/prova:','backup  docs  scripts','','/home/ifsc/prova/backup:','docs','','/home/ifsc/prova/docs:','final.txt'],
+['Sist. arq.     Tam.  Usado Disp. Uso% Montado em','/dev/sda2       49G    14G   33G  30% /','','               total        usado       livre','Mem.:          3,8Gi       412Mi       3,1Gi','','Nome do modelo:  Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz','CPU(s):          2'],
+['Adicionando o usuário "aluno1" ...','Criando diretório pessoal "/home/aluno1" ...','adduser: informações do usuário alteradas com sucesso','','/home/aluno1'],
+['-rw-r----- 1 ifsc ifsc   15 dez  6 14:10 alunos.txt','drwxr-xr-x 2 ifsc ifsc 4096 dez  6 14:10 scripts'],
+['dom dez  6 14:10:32 -03 2026'],
+['-rw-rw-r-- 1 ifsc ifsc  412 dez  6 14:10 backup/docs.tar.gz'],
+['ifsc  3127  4.2  5.1 2954312 201340 pts/0  Sl  14:10  0:03 /opt/brave.com/brave/brave','[1]+  Terminated              brave-browser'],
+['* * * * * cp /home/ifsc/prova/docs/alunos.txt /home/ifsc/prova/backup/alunos_copia.txt']
+];
+/* ---- questões ---- */
+var ql=document.getElementById('qlist'),html='';
+Q.forEach(function(q,i){
+  var tl=q.term.map(function(l){return /^(id |which |crontab)/.test(l)?P+l:l;}).join('\n');
+  html+='<article class="exc'+(q.root?' root':'')+'" id="q'+(i+1)+'"><div class="exc-h"><span class="n">'+(i+1)+'</span><div><h3>'+q.t+'</h3><span class="sub">'+q.s+(q.root?' · sudo':'')+'</span></div><span class="pts">1,0 ponto</span></div>'+
+  '<div class="exc-b"><ul class="tasks">'+q.tasks.map(function(x){return '<li><span>'+x+'</span></li>';}).join('')+'</ul>'+
+  
+  '<label class="done"><input type="checkbox" class="dn" data-q="'+i+'"><span>Fiz tudo desta questão</span><em>marca a questão no checklist</em></label></div></article>';
+});
+ql.innerHTML=html;
+/* ---- checklist ---- */
+var ck=document.getElementById('checklist'),h='';
+Q.forEach(function(q,i){
+  h+='<div class="ck-group"><h4><b>'+(i+1)+'</b>'+q.t+'<small>1,0 ponto</small></h4><div class="check">'+
+  q.c.map(function(c,j){return '<label><input type="checkbox" class="sc" id="c'+i+'_'+j+'" data-q="'+i+'" data-p="0.5"><span>'+c+'</span><em>+0,5</em></label>';}).join('')+'</div></div>';
+});
+ck.innerHTML=h;
+var bx=Array.prototype.slice.call(document.querySelectorAll('.sc')),
+ $=function(i){return document.getElementById(i);},
+ bar=$('scbar'),v=$('scv'),box=$('scorebox'),msg=$('scmsg'),pb=box.querySelector('.sc-bar'),
+ pa=$('party'),cf=$('confetti'),was=false,sel=-1,KEY='prova-linux-check';
+function f(n){return n.toFixed(1).replace('.',',');}
+function party(on){
+  if(on&&!was){pa.hidden=false;pa.classList.remove('go');void pa.offsetWidth;pa.classList.add('go');cf.innerHTML='';
+    var cs=['#2F9E41','#F5B820','#C8191E','#2F7FD1','#8B4FC8','#E0457B'];
+    for(var i=0;i<70;i++){var e=document.createElement('i');e.style.cssText='--x:'+(Math.random()*100)+'%;--w:'+(6+Math.random()*7)+'px;--h:'+(8+Math.random()*10)+'px;--c:'+cs[i%6]+';--r:'+(Math.random()<.4?'50%':'2px')+';--d:'+(1.8+Math.random()*1.6)+'s;--dl:'+(Math.random()*.9)+'s;--dx:'+((Math.random()-.5)*160)+'px;--rot:'+((Math.random()-.5)*900)+'deg';cf.appendChild(e);}
+    setTimeout(function(){pa.hidden=true;},4200);}
+  if(!on){pa.hidden=true;pa.classList.remove('go');}
+  was=on;
+}
+function qs(i){var a=bx.filter(function(c){return +c.dataset.q===i;}),ok=a.filter(function(c){return c.checked;}).length;return {ok:ok,n:a.length};}
+function review(i){
+  sel=i;var q=Q[i],a=bx.filter(function(c){return +c.dataset.q===i;}),s=qs(i),col=s.ok===s.n?'var(--ok)':s.ok?'var(--warn)':'var(--bad)',r=$('review');
+  document.querySelectorAll('#qsum button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.r===i);});
+  r.style.setProperty('--fc',col);
+  r.innerHTML='<button type="button" class="qz-close" aria-label="Fechar" id="rclose">×</button><p class="qz-rq">Questão '+(i+1)+' · '+q.t+' — '+f(s.ok*.5)+' de 1,0</p><ul class="qz-rl">'+a.map(function(c,j){var ok=c.checked;return '<li class="'+(ok?'right':'wrong')+'"><span class="L">'+(ok?'✓':'✗')+'</span><span>'+q.c[j]+'</span><em>'+(ok?'Acertou · +0,5':'Faltou · 0,0')+'</em></li>';}).join('')+'</ul>';
+  r.hidden=false;
+  $('rclose').onclick=function(){r.hidden=true;sel=-1;document.querySelectorAll('#qsum button').forEach(function(b){b.setAttribute('aria-pressed','false');});};
+}
+function up(){
+  var t=0,n=0;bx.forEach(function(c){if(c.checked){t+=parseFloat(c.dataset.p);n++;}});
+  t=Math.round(t*10)/10;var all=n===bx.length,none=n===0;
+  v.textContent=f(t);bar.style.width=(t*10)+'%';pb.setAttribute('aria-valuenow',t);
+  box.dataset.st=t>=6?'high':'low';
+  msg.textContent=none?'Marque os critérios que você acertou.':(all?'Prova perfeita: todos os critérios atendidos.':n+' de '+bx.length+' critérios atendidos. '+(t>=6?'Aluno aprovado nesta prova.':'Abaixo da média 6,0.'));
+  var hp=$('hits');hp.hidden=none;
+  $('h-ok').textContent=n;$('h-bad').textContent=bx.length-n;
+  var ring=$('ring');ring.style.setProperty('--p',n/bx.length*100);ring.style.setProperty('--gc',t>=9?'var(--ok)':t>=6?'var(--green)':t>=5?'var(--warn)':'var(--bad)');
+  $('ringv').textContent=n+'/'+bx.length;
+  $('hmsg').textContent=none?'':(all?'Excelente! Nenhum critério ficou de fora.':(bx.length-n)+' critério(s) ainda sem acerto. Veja abaixo onde faltou.');
+  $('qsum').innerHTML=Q.map(function(q,i){var s=qs(i),c=s.ok===s.n?'var(--ok)':s.ok?'var(--warn)':'var(--bad)',m=s.ok===s.n?'✓':s.ok?'½':'✗';
+    return '<button type="button" data-r="'+i+'" aria-pressed="'+(sel===i)+'" style="--sc:'+c+'">'+m+' '+(i+1)+'<small>'+q.t+'</small></button>';}).join('');
+  if(sel>=0)review(sel);
+  party(all);
+  try{localStorage.setItem(KEY,JSON.stringify(bx.map(function(c){return c.checked;})));}catch(e){}
+}
+$('qsum').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b)review(+b.dataset.r);});
+bx.forEach(function(c){c.addEventListener('change',up);});
+$('scclear').addEventListener('click',function(){bx.forEach(function(c){c.checked=false;});sel=-1;$('review').hidden=true;up();});
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'[]');bx.forEach(function(c,i){c.checked=!!sv[i];});}catch(e){}
+up();
+/* ---- menu e topo ---- */
+var btn=$('tb-topics'),menu=$('tmenu');
+function setOpen(o){menu.hidden=!o;btn.setAttribute('aria-expanded',o);}
+btn.addEventListener('click',function(e){e.stopPropagation();setOpen(menu.hidden);});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))setOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setOpen(false);btn.focus();}});
+var tb=document.querySelector('.topbar');function sc(){tb.classList.toggle('scrolled',(window.scrollY||0)>24);}sc();window.addEventListener('scroll',sc,{passive:true});
+})();
+</script>
+<style>
+.hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.hero-term{width:100%;max-width:400px;justify-self:center}
+.ben b.hl{color:var(--red);font-weight:800;background:color-mix(in srgb,var(--red) 13%,transparent);padding:1px 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ben:has(b.hl){box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 35%,transparent),0 16px 32px -22px var(--red)}
+.hero-term pre{height:270px;overflow:hidden;font-size:.85rem;line-height:1.6}
+@media (min-width:481px){.hero-term pre{padding:24px 22px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var pre=document.querySelector('.hero-term pre');if(!pre)return;
+var P='<span class="pu">ifsc@zorin</span><span class="pc">:</span><span class="pd">~</span><span class="pc">$</span> ',
+ cmds=['clear','history -c','history -w','neofetch'],
+ NF=['<span class="pu">ifsc</span>@<span class="pu">zorin</span>','------------','<span class="pd">OS</span>: Zorin OS 17 x86_64','<span class="pd">Kernel</span>: 6.5.0-generic','<span class="pd">Uptime</span>: 2 mins','<span class="pd">Shell</span>: bash 5.1.16','<span class="pd">CPU</span>: Intel i5-8500 (2)','<span class="pd">Memory</span>: 412MiB / 3.8GiB'],
+ cur='<span class="cursor"></span>';
+function still(){var L=[];cmds.forEach(function(c){L.push(P+c);if(c==='neofetch')NF.forEach(function(x){L.push(x);});});pre.innerHTML=L.slice(-10).join('\n');}
+var rm=false;try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+if(rm){still();return;}
+var done=[],i=0,j=0;
+function draw(typing){
+  var L=[];done.forEach(function(c){L.push(P+c);if(c==='neofetch')NF.forEach(function(x){L.push(x);});});
+  if(typing!==null){L.push(P+typing+cur);}
+  pre.innerHTML=L.slice(-10).join('\n');
+}
+function step(){
+  if(i>=cmds.length){draw('');setTimeout(function(){done=[];i=0;j=0;draw('');step();},4800);return;}
+  var c=cmds[i];
+  if(j<=c.length){draw(c.slice(0,j));j++;setTimeout(step,j===1?500:70+Math.random()*50);}
+  else{done.push(c);i++;j=0;setTimeout(step,650);}
+}
+draw('');step();
+})();
+</script>
+<style>
+/* ===== polimento visual: harmonia, profundidade e cards elevados ===== */
+body{background-image:radial-gradient(1000px 420px at 100% 0,color-mix(in srgb,var(--green) 9%,transparent),transparent 70%),radial-gradient(800px 380px at 0 38%,color-mix(in srgb,var(--s1) 6%,transparent),transparent 70%);background-repeat:no-repeat}
+.sec-head{margin-bottom:34px}
+.sec-head h2{letter-spacing:-.02em}
+.sec-num{background:none;padding:0;border-radius:0;margin-bottom:12px}
+.hero-term{box-shadow:0 34px 60px -28px rgba(47,158,65,.55),0 18px 30px -20px rgba(0,0,0,.6);border-color:#1f3326}
+.req-ben .ben,.kc,.steps li,.ck-card{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 4px rgba(15,36,23,.05),0 18px 34px -22px rgba(15,36,23,.35)}
+.steps li{border-radius:18px}
+
+/* seção das questões */
+#questoes{padding-bottom:76px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--green) 14%,transparent) 1px,transparent 1.5px) 0 0/24px 24px}
+#qlist{counter-reset:qq;display:grid;gap:30px}
+.exc{position:relative;isolation:isolate;counter-increment:qq;margin:0;border-radius:26px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--green) 3%,var(--surface)));box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2px 4px rgba(15,36,23,.06),0 12px 24px -12px rgba(15,36,23,.22),0 36px 60px -34px rgba(15,36,23,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.exc::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--green),#4DC262 60%,var(--mint));z-index:2}
+.exc::after{content:counter(qq,decimal-leading-zero);position:absolute;right:22px;bottom:6px;z-index:0;font:800 6rem/1 var(--f-display);letter-spacing:-.04em;color:color-mix(in srgb,var(--green) 9%,transparent);pointer-events:none}
+.exc:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 8px rgba(15,36,23,.07),0 24px 40px -14px rgba(15,36,23,.28),0 50px 70px -36px color-mix(in srgb,var(--green) 55%,transparent)}
+.exc-h,.exc-b{position:relative;z-index:1}
+.exc-h{align-items:center;background:linear-gradient(180deg,color-mix(in srgb,var(--green) 10%,var(--surface)),transparent);border-bottom:1px dashed color-mix(in srgb,var(--green) 28%,var(--line));margin-bottom:6px}
+.exc-h h3{font-size:1.25rem;letter-spacing:-.01em}
+.exc-h .sub{display:inline-block;margin-top:5px;background:var(--mint);color:var(--green-strong);border-radius:99px;padding:2px 10px;font-weight:700}
+.pts{background:var(--surface);border:1.5px solid var(--green);color:var(--green-strong);box-shadow:0 3px 0 color-mix(in srgb,var(--green) 40%,transparent)}
+.tasks{gap:10px}
+.tasks li{background:color-mix(in srgb,var(--green) 4%,var(--surface));border:1px solid color-mix(in srgb,var(--green) 16%,var(--line));border-radius:14px;padding:12px 16px;box-shadow:0 1px 2px rgba(15,36,23,.04);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.tasks li:hover{transform:translateX(4px);border-color:var(--green);background:var(--surface);box-shadow:0 10px 20px -14px color-mix(in srgb,var(--green) 70%,transparent)}
+@media (min-width:601px){.exc-h{padding:26px 28px 16px;gap:16px}.exc-b{padding:12px 28px 32px}.n{width:48px;height:48px;border-radius:15px;font-size:1.2rem}}
+@media (max-width:600px){#qlist{gap:22px}.exc{border-radius:20px}.exc::after{font-size:4rem}.exc-h h3{font-size:1.1rem}}
+
+/* entrega e checklist */
+.ck-card{border-radius:28px}
+.ck-group{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.check label{background:var(--surface);box-shadow:0 1px 2px rgba(15,36,23,.05)}
+#scorebox{border-radius:22px;box-shadow:0 18px 30px -22px rgba(15,36,23,.35)}
+.exc.in{animation:excRise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.js .exc:not(.in){opacity:0}
+@keyframes excRise{from{opacity:0;transform:translateY(28px) scale(.985)}}
+@media (prefers-reduced-motion:reduce){.exc.in{animation:none}.js .exc:not(.in){opacity:1}}
+</style>
+<script>
+(function(){
+var els=[].slice.call(document.querySelectorAll('.exc'));
+if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}
+document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.06});
+els.forEach(function(el){io.observe(el);});
+setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2800);
+})();
+</script>
+<style>
+.done{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:4px;padding:13px 16px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--green) 45%,var(--line));background:color-mix(in srgb,var(--green) 5%,var(--surface));cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.done:hover{border-color:var(--green);transform:translateY(-2px)}
+.done input{width:24px;height:24px;accent-color:var(--green);cursor:pointer;margin:0}
+.done span{font:700 .98rem var(--f-display)}
+.done em{font:600 .74rem var(--f-mono);font-style:normal;color:var(--muted)}
+.done:has(input:checked){border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface));box-shadow:none}
+.done:has(input:checked) span{color:var(--ok)}
+@media (max-width:600px){.done{grid-template-columns:auto minmax(0,1fr)}.done em{grid-column:2}}
+</style>
+<script>
+(function(){
+var dn=[].slice.call(document.querySelectorAll('.dn'));
+function boxes(q){return [].slice.call(document.querySelectorAll('.sc')).filter(function(c){return +c.dataset.q===q;});}
+function sync(){dn.forEach(function(d){var b=boxes(+d.dataset.q);d.checked=b.length>0&&b.every(function(c){return c.checked;});});}
+dn.forEach(function(d){d.addEventListener('change',function(){
+  boxes(+d.dataset.q).forEach(function(c){if(c.checked!==d.checked){c.checked=d.checked;c.dispatchEvent(new Event('change',{bubbles:true}));}});
+});});
+document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('sc'))sync();});
+var clr=document.getElementById('scclear');if(clr)clr.addEventListener('click',function(){setTimeout(sync,0);});
+sync();
+})();
+</script>
+</body>
+</html>
