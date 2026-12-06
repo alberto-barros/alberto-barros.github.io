@@ -1580,21 +1580,10 @@ interface gigabitEthernet 0/1
         <div class="step-n">2</div>
         <div class="step-body">
           <h3>Ative o RIP v2 nos 4 roteadores</h3>
-          <p>Em cada roteador, o comando <code>network</code> faz duas coisas: liga o RIP nas portas que pertencem àquela rede e anuncia a rede aos vizinhos. Este é o modelo do R1. <b>A sua tarefa é escrever a configuração de R2, R3 e R4</b> usando a tabela.</p>
-          <div class="code"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>R1 · modelo de configuração do RIP</span><button class="copy" type="button"><svg><use href="#i-copy"/></svg>Copiar</button></div>
-<pre data-hl>enable
-configure terminal
-router rip
- version 2
- no auto-summary
- ! ---- rede local do R1 ----
- network 192.168.1.0
- ! ---- enlaces entre roteadores (todos começam com 10) ----
- network 10.0.0.0
- ! ---- não enviar anúncios RIP para o lado do PC ----
- passive-interface gigabitEthernet 0/0
- end
-copy running-config startup-config</pre></div>
+          <p>Em cada roteador, o comando <code>network</code> faz duas coisas: liga o RIP nas portas que pertencem àquela rede e anuncia a rede aos vizinhos. Escolha o roteador na janela e copie a configuração dele.</p>
+          <div class="seg rsel" role="group" aria-label="Roteador" data-for="cli-rip"></div>
+          <div class="code"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span id="cli-rip-t">R1 · configuração do RIP</span><button class="copy" type="button"><svg><use href="#i-copy"/></svg>Copiar</button></div>
+<pre id="cli-rip"></pre></div>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Roteador</th><th>Rede local a anunciar</th><th>Enlaces a anunciar</th><th>Interface passiva</th></tr></thead>
@@ -1781,7 +1770,11 @@ copy running-config startup-config</pre></div>
       t += '! ---- rede do PC'+d+' · próximo salto '+R(s.via)+' ----\n'+(no?'no ':'')+'ip route '+lan(d)+' '+M24+' '+s.nh+'\n'; }
     return t + 'end\n! ---- conferir e salvar ----\nshow ip route\ncopy running-config startup-config';
   }
+  function genRip(r){
+    return 'enable\nconfigure terminal\nrouter rip\n version 2\n no auto-summary\n ! ---- rede local do '+R(r)+' ----\n network '+lan(r)+'\n ! ---- enlaces entre roteadores (todos começam com 10) ----\n network 10.0.0.0\n ! ---- não enviar anúncios RIP para o lado do PC ----\n passive-interface gigabitEthernet 0/0\n end\ncopy running-config startup-config';
+  }
   var GEN = {
+    'cli-rip': [genRip, ' · configuração do RIP'],
     'cli-if': [genIf, ' · interfaces'],
     'cli-st': [function(r){ return genSt(r, false); }, ' · rotas estáticas'],
     'cli-rm': [function(r){ return genSt(r, true); }, ' · remover rotas estáticas']
