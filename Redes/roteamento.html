@@ -1568,11 +1568,11 @@ interface gigabitEthernet 0/1
         <div class="step-n">1</div>
         <div class="step-body">
           <h3>Apague as rotas estáticas</h3>
-          <p>Enquanto existir uma rota estática para uma rede, a rota RIP para a mesma rede não entra na tabela. Repita cada <code>ip route</code> do passo 5 com <code>no</code> na frente, nos 4 roteadores.</p>
+          <p>Enquanto existir uma rota estática para uma rede, a rota RIP para a mesma rede não entra na tabela. Em cada roteador, digite <code>no ip route</code> com a rede e a máscara, <b>sem o próximo salto</b>: assim o roteador apaga a rota estática daquela rede, mesmo que o próximo salto digitado antes seja outro.</p>
           <div class="seg rsel" role="group" aria-label="Roteador" data-for="cli-rm"></div>
           <div class="code"><div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span id="cli-rm-t">R1 · remover rotas estáticas</span><button class="copy" type="button"><svg><use href="#i-copy"/></svg>Copiar</button></div>
 <pre id="cli-rm"></pre></div>
-          <p>Confira com <code>show ip route</code>: nenhuma linha <b>S</b> pode sobrar. Os pings entre PCs voltam a falhar, como no Teste 1, e o site deixa de abrir no PC0.</p>
+          <p>Confira com <code>show ip route</code>: nenhuma linha <b>S</b> pode sobrar. Se sobrar, digite <code>show running-config | include ip route</code> para ver o comando exato e apague com <code>no</code> na frente. Os pings entre PCs voltam a falhar, como no Teste 1, e o site deixa de abrir no PC0.</p>
         </div>
       </li>
 
@@ -1767,7 +1767,7 @@ interface gigabitEthernet 0/1
   function genSt(r, no){
     var t = 'enable\nconfigure terminal\n';
     for (var d=0; d<4; d++){ if (d === r) continue; var s = stat(r, d);
-      t += '! ---- rede do PC'+d+' · próximo salto '+R(s.via)+' ----\n'+(no?'no ':'')+'ip route '+lan(d)+' '+M24+' '+s.nh+'\n'; }
+      t += '! ---- rede do PC'+d+(no?' · apaga a rota, qualquer que seja o próximo salto':' · próximo salto '+R(s.via))+' ----\n'+(no?'no ip route '+lan(d)+' '+M24:'ip route '+lan(d)+' '+M24+' '+s.nh)+'\n'; }
     return t + 'end\n! ---- conferir e salvar ----\nshow ip route\ncopy running-config startup-config';
   }
   function genRip(r){
