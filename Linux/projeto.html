@@ -1335,6 +1335,27 @@ th[aria-sort="descending"] .nx-sort::after{content:"↓";opacity:1}
 .fz-done{color:#fff;background:var(--green);border-color:var(--green)}
 .fz-done svg{stroke:#fff}
 .nx-st[data-fixed]{cursor:default;pointer-events:none}
+/* matriz em cards no celular e no tablet (sem rolagem lateral) */
+@media (max-width:820px){
+  .nx-scroll{overflow:visible}
+  .nx-tbl,.nx-tbl tbody{display:block;border-spacing:0}
+  .nx-tbl thead{display:block;margin-bottom:12px}
+  .nx-tbl thead tr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .nx-tbl thead tr::before{content:"Ordenar por";font:800 .7rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .nx-tbl thead th{padding:0;background:none;border:0}
+  .nx-tbl thead .nx-sort{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px}
+  .nx-tbl tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--vc,var(--green));border-radius:16px;padding:14px;margin:0 0 12px}
+  .nx-tbl td,.nx-tbl td:first-child,.nx-tbl td:last-child{display:block;padding:0;background:none;border:0;border-radius:0}
+  .nx-tbl td:nth-child(1){grid-column:1/-1;font-weight:700;font-size:1rem}
+  .nx-tbl td:nth-child(2){grid-column:1;grid-row:2}
+  .nx-tbl td:nth-child(3){grid-column:1;grid-row:3;color:var(--muted);font-size:.85rem}
+  .nx-tbl td:nth-child(3)::before{content:"Fase "}
+  .nx-tbl td:nth-child(4){grid-column:2;grid-row:2/4;justify-self:end}
+  .nx-pill{white-space:normal}
+  .nx-tbl td{white-space:normal;overflow-wrap:anywhere;min-width:0}
+  .nx-tbl,.nx-tbl tbody,.nx-tbl tbody tr{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .nx-tbl thead tr{width:100%}
+}
 </style>
 </head>
 <body>
