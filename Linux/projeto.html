@@ -1356,6 +1356,7 @@ th[aria-sort="descending"] .nx-sort::after{content:"↓";opacity:1}
   .nx-tbl,.nx-tbl tbody,.nx-tbl tbody tr{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
   .nx-tbl thead tr{width:100%}
 }
+.fz-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;margin-right:9px;border-radius:999px;background:var(--red,#c8102e);color:#fff;font:800 .8rem/1 inherit;font-variant-numeric:tabular-nums;vertical-align:2px;box-shadow:0 6px 12px -6px var(--red,#c8102e)}
 </style>
 </head>
 <body>
@@ -1886,6 +1887,17 @@ cs.forEach(function(c){mark(c);var b=c.querySelector('.fz-st');if(b)b.addEventLi
       if(ws.length){ var w=document.createElement('div'); w.className='fz-wr'; ws.forEach(function(c){w.appendChild(c);}); g.appendChild(w); }
     });
   }
+  function numerar(){
+    var cs=[].slice.call(document.querySelectorAll('#feito .fz-card')).filter(function(c){return c.querySelector('.fz-st');});
+    var pos=cs.map(function(c){var r=c.getBoundingClientRect();return {c:c,t:Math.round(r.top+window.pageYOffset),l:Math.round(r.left)};});
+    pos.sort(function(a,b){return (Math.abs(a.t-b.t)<6)?(a.l-b.l):(a.t-b.t);});
+    pos.forEach(function(p,i){
+      var h=p.c.querySelector('h3'), n=h.querySelector('.fz-n');
+      if(!n){ n=document.createElement('span'); n.className='fz-n'; n.setAttribute('aria-hidden','true'); h.insertBefore(n,h.firstChild); }
+      n.textContent=(i+1);
+    });
+  }
+  var _layout=layout; layout=function(){ _layout(); numerar(); };
   var t; function later(){ clearTimeout(t); t=setTimeout(layout,120); }
   layout();
   window.addEventListener('load',layout);
