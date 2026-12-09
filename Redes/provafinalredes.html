@@ -1698,6 +1698,78 @@ tfoot td{font-weight:800;background:var(--surface-2)}
 
 /* sem pontinhos no fundo do topo */
 .hero::after{display:none!important;background:none!important}
+.dhcp-def{margin-top:8px}
+.dora{padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:dr;margin-top:6px}
+.dora li{list-style:none;counter-increment:dr;position:relative;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--vc);border-radius:var(--r);padding:16px 16px 18px;display:grid;gap:6px;align-content:start}
+.dora li::before{content:counter(dr);position:absolute;top:10px;right:14px;font:800 1.6rem var(--f-display);color:color-mix(in srgb,var(--vc) 55%,transparent)}
+.dora b{font:800 1rem var(--f-display);color:var(--vc)}
+.dora em{font:600 .78rem var(--f-mono);font-style:normal;color:var(--muted)}
+.dora p{font-size:.9rem}
+.dora-h{margin-top:22px}
+.observe.one{display:grid;grid-template-columns:1fr;margin-top:18px}
+.observe.one .obs{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;font-size:.95rem;padding:14px;border:1px solid var(--line);border-top:4px solid #F5C451;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,#F5C451 16%,var(--surface)),var(--surface) 62%);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 32px -26px color-mix(in srgb,#C98204 70%,transparent);transition:transform .25s,box-shadow .25s}
+.observe.one .obs:hover{transform:translateY(-3px);border-color:#F5C451;box-shadow:0 26px 40px -26px color-mix(in srgb,#C98204 80%,transparent)}
+.observe.one .obs>div{min-width:0}
+.observe.one .obs .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#FFE9A8,#F5C451);color:#7A4B00;box-shadow:0 8px 16px -8px #C98204;--ic:#F5C451}
+.observe.one .obs .ico svg{width:22px;height:22px}
+.observe.one .obs span{color:var(--muted);overflow-wrap:anywhere}.observe.one .obs strong{color:var(--ink)}
+.dhcp-anim{margin-top:18px}
+.da-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;box-shadow:var(--sh-1)}
+#daSvg{display:block;width:100%;height:auto;overflow:hidden}
+#daSvg text{font-family:var(--f-body)}
+.da-zone{fill:color-mix(in srgb,var(--green) 7%,transparent);stroke:var(--green);stroke-width:2;stroke-dasharray:6 7}
+.da-zl{font:600 12px var(--f-mono);fill:var(--muted)}
+.da-glow{fill:color-mix(in srgb,var(--green) 14%,transparent)}
+.da-rt{fill:#0b1a10;stroke:#4DC262;stroke-width:2}
+.da-ant{stroke:#4DC262;stroke-width:3;stroke-linecap:round}
+.da-led{fill:#4DC262;animation:daled 1.4s infinite}.da-led.l2{animation-delay:.5s}
+@keyframes daled{50%{opacity:.25}}
+.da-t{font:800 14px var(--f-display);fill:var(--ink)}
+.da-s{font:600 11.5px var(--f-mono);fill:var(--muted)}
+.da-g{transition:transform 2.4s ease-out}
+.da-head{fill:#F1C8A5}
+.da-hair{fill:#3b2a1c}.da-eye{fill:#2a1a10}.da-smile{stroke:#7a3b2a;stroke-width:1.4;stroke-linecap:round}
+.da-leg,.da-arm{stroke:#33433a;stroke-width:5;stroke-linecap:round}
+.da-arm{stroke:#F1C8A5;stroke-width:4.5}
+.da-shoe{fill:#1c2a22}
+.da-leg.thin{stroke-width:3.6}.da-leg.jeans{stroke:#3d3d44;stroke-width:3.6}.da-shoe.sn{fill:#f4f4f4;stroke:#9aa;stroke-width:.8}.da-sk{fill:#7B4FC4}.da-wb{fill:#5a3699}.da-pl{stroke:#3f2470;stroke-width:1;opacity:.6}.da-pp{stroke:#7B4FC4;stroke-width:1.5;stroke-linecap:round}.da-bow{fill:#F28C28}.da-shoe.sg{fill:#fff7e6;stroke:#7B4FC4}.da-g:nth-child(2) .da-body{stroke:#d8c6a6;stroke-width:.8}.da-logo{fill:#fff3d6}
+.da-hood{stroke:#b84a17;stroke-width:3;stroke-linecap:round}.da-cord{stroke:#fff;stroke-width:1.2;stroke-linecap:round}.da-pk{fill:#b84a17;opacity:.55}.da-jn{fill:#3d3d44}.da-belt{stroke:#25252a;stroke-width:1.4}.da-g:nth-child(2) .da-arm{stroke-width:3.4}
+.da-th,.da-sh,.da-bk{transform-box:fill-box;transform-origin:50% 0}
+.da-hand{fill:#F1C8A5}
+.da-ph{fill:#17231b;stroke:#8fa896;stroke-width:1.6}
+.da-sc{fill:#2c3d31;transition:fill .4s}
+.da-g.on .da-sc{fill:color-mix(in srgb,var(--s2) 70%,#000)}
+.da-g.ok .da-sc{fill:#2F9E41}
+.da-w{stroke:#2F9E41;stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .4s}
+.da-g.ok .da-w{opacity:1}
+.da-g.walking .da-fig{animation:dabob .6s ease-in-out infinite}
+.da-g.walking .da-th{animation:dathigh .6s ease-in-out infinite}
+.da-g.walking .da-th.t2{animation-delay:-.3s}
+.da-g.walking .da-sh{animation:dashin .6s ease-in-out infinite}
+.da-g.walking .t2 .da-sh{animation-delay:-.3s}
+.da-g.walking .da-bk{animation:daarm .6s ease-in-out infinite}
+@keyframes dathigh{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
+@keyframes dashin{0%,50%{transform:rotate(4deg)}75%{transform:rotate(52deg)}100%{transform:rotate(4deg)}}
+@keyframes daarm{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes dabob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}
+.da-th,.da-sh,.da-bk{transition:transform .25s}
+.da-tag{opacity:0;transition:opacity .4s}
+.da-tag rect{fill:#2F9E41}
+.da-tag text{font:700 13px var(--f-mono);fill:#fff}
+.da-g.ok .da-tag{opacity:1}
+.da-bub rect{fill:var(--s1)}
+.da-bub.a rect{fill:var(--green)}
+.da-bub text{font:700 12px var(--f-body);fill:#fff}
+.da-cap{margin:6px 4px 0;text-align:center;font-weight:600;min-height:1.6em}
+.dora li{transition:box-shadow .25s,transform .25s}
+.dora li.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--vc) 45%,transparent);transform:translateY(-3px)}
+@media(max-width:560px){.da-s{font-size:14px}.da-tag text,.da-bub text{font-size:14px}.da-t{font-size:16px}.da-zl{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.da-led,.da-g.walking .da-fig,.da-g.walking .da-th,.da-g.walking .da-sh,.da-g.walking .da-bk{animation:none}.da-g,.da-tag{transition:none}}
+.dhcp-def{margin-bottom:6px}
+@media(max-width:900px){.dora{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dora{grid-template-columns:1fr}}
+.dhcp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.dhcp-grid{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -1880,7 +1952,7 @@ loop();
     <div class="def">
       <div>
         <p class="big">A <strong>Morada Prainha</strong> usa uma <strong>única rede para tudo</strong>: hóspedes, recepção e escritório. A rede costuma ficar <strong>lenta</strong> em alguns horários na alta temporada.</p>
-        <p>O dono contratou você para <b>encontrar uma solução</b> e você optou por estruturar a rede com <b>VLAN</b> utilizando <b>dois switches</b>. Um é para os <b>Hóspedes</b>, na <b>VLAN 20</b>, com <b>60 endereços</b>. O outro é para uso <b>Administrativo</b>, na <b>VLAN 10</b>, com <b>5 endereços</b>. Uma VLAN <b>não pode conversar</b> com a outra: um hóspede nunca deve alcançar um computador do Administrativo.</p>
+        <p>A empresa contratou você para <b>encontrar uma solução</b> e você optou por estruturar a rede com <b>VLAN</b> utilizando <b>dois switches</b>. Um é para os <b>Hóspedes</b>, na <b>VLAN 20</b>, com <b>60 endereços</b>. O outro é para uso <b>Administrativo</b>, na <b>VLAN 10</b>, com <b>5 endereços</b>. Uma VLAN <b>não pode conversar</b> com a outra: um hóspede nunca deve alcançar um computador do Administrativo.</p>
         <p>Cada switch atende uma rede, e os dois são ligados por um <b>cabo normal</b>. O <b>roteador Wi-Fi</b> fica na VLAN dos hóspedes, com <b>servidor DHCP</b> para entregar os endereços IP <b>automaticamente</b> aos celulares dos clientes. Já nos <b>5 computadores do Administrativo</b>, o endereço é <b>fixo</b>, atribuído por você.</p>
       </div>
     </div>
@@ -1913,6 +1985,126 @@ loop();
         <dl><dt>Cada público</dt><dd>rede, nome e endereço</dd><dt>Facilita</dt><dd>achar problemas</dd><dt>E também</dt><dd>dar manutenção</dd></dl>
       </article>
     </div>
+
+    <h3 class="sub-h">O que é DHCP?</h3>
+    <div class="def dhcp-def">
+      <p class="big"><strong>DHCP</strong> (<em>Dynamic Host Configuration Protocol</em>) é o serviço que entrega a configuração de rede <strong>automaticamente</strong> para quem se conecta. Em vez de digitar tudo em cada aparelho, o aparelho pergunta e o <strong>servidor DHCP</strong> responde com IP, máscara e gateway.</p>
+    </div>
+    <div class="cls-grid prep dhcp-grid">
+      <article class="cls" style="--vc:var(--s2)">
+        <div class="cls-top"><b><svg><use href="#i-wave"/></svg></b><span>Cliente</span></div>
+        <div class="range">Pede a configuração</div>
+        <dl><dt>Exemplo</dt><dd>celular do hóspede</dd><dt>Faz</dt><dd>entra no Wi-Fi</dd><dt>Digita</dt><dd>nada</dd></dl>
+      </article>
+      <article class="cls" style="--vc:var(--green)">
+        <div class="cls-top"><b><svg><use href="#i-route"/></svg></b><span>Servidor DHCP</span></div>
+        <div class="range">Entrega a configuração</div>
+        <dl><dt>Aqui</dt><dd>o roteador Wi-Fi</dd><dt>Tem</dt><dd>uma faixa de IPs</dd><dt>Evita</dt><dd>IP repetido</dd></dl>
+      </article>
+      <article class="cls" style="--vc:var(--s1)">
+        <div class="cls-top"><b><svg><use href="#i-tag"/></svg></b><span>O que entrega</span></div>
+        <div class="range">Tudo para navegar</div>
+        <dl><dt>Endereço</dt><dd>IP do aparelho</dd><dt>Máscara</dt><dd>tamanho da rede</dd><dt>Gateway</dt><dd>saída da rede</dd></dl>
+      </article>
+    </div>
+    <h3 class="sub-h dora-h">Como o aparelho recebe o IP</h3>
+    <ol class="dora">
+      <li style="--vc:var(--s2)"><em>Discover</em><b>Procurar</b><p>O celular grita na rede: "tem algum servidor DHCP aí?"</p></li>
+      <li style="--vc:var(--green)"><em>Offer</em><b>Oferecer</b><p>O servidor responde com um IP livre da faixa.</p></li>
+      <li style="--vc:var(--s1)"><em>Request</em><b>Pedir</b><p>O celular aceita e pede aquele IP para usar.</p></li>
+      <li style="--vc:var(--s3)"><em>Acknowledge</em><b>Confirmar</b><p>O servidor confirma e o celular já navega.</p></li>
+    </ol>
+<div class="dhcp-anim">
+  <div class="da-card">
+    <svg id="daSvg" viewBox="0 0 760 290" role="img" aria-label="Animação: hóspedes chegam perto do roteador Wi-Fi e cada celular recebe um IP automático por DHCP">
+      <circle cx="610" cy="150" r="300" class="da-zone"/>
+      <text x="610" y="22" text-anchor="middle" class="da-zl">alcance do Wi-Fi</text>
+      <g transform="translate(610,150)">
+        <circle r="46" class="da-glow"/>
+        <rect x="-38" y="-14" width="76" height="30" rx="8" class="da-rt"/>
+        <path d="M-24 -14 L-30 -40 M24 -14 L30 -40" class="da-ant"/>
+        <circle cx="-18" cy="2" r="3" class="da-led"/><circle cx="-6" cy="2" r="3" class="da-led l2"/><circle cx="6" cy="2" r="3" class="da-led"/>
+        <text y="38" text-anchor="middle" class="da-t">Roteador Wi-Fi</text>
+        <text y="54" text-anchor="middle" class="da-s">SSID morada · DHCP</text>
+      </g>
+      <g id="daGuests"></g>
+      <g id="daBub" class="da-bub" style="opacity:0"><rect x="-44" y="-13" width="88" height="26" rx="13"/><text id="daBubT" y="4" text-anchor="middle">Discover</text></g>
+    </svg>
+    <p class="da-cap" id="daCap" aria-live="off">Um hóspede chega com o celular.</p>
+  </div>
+</div>
+<script>
+(function(){
+var svg=document.getElementById('daSvg');if(!svg)return;
+var NS='http://www.w3.org/2000/svg',G=document.getElementById('daGuests'),bub=document.getElementById('daBub'),bt=document.getElementById('daBubT'),cap=document.getElementById('daCap');
+var steps=document.querySelectorAll('.dora li');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLS=['#E4682A','#FFF4E2'],RX=610,STOP=400,LANES=[96,206],IPS=['.10','.11'],NAMES=['Igor','Sabrina'];
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var alive=true,visible=false,runId=0;
+function mk(i){
+  var g=el('g',{'class':'da-g'},G);g.style.transform='translate('+(-70)+'px,'+LANES[i]+'px)';
+  var fig=el('g',{'class':'da-fig'},g);
+  [i===0?-3:-4,i===0?3:4].forEach(function(x,k){var th=el('g',{'class':'da-th t'+(k+1),transform:'translate('+x+',0)'},fig);
+    el('line',{x1:0,y1:5,x2:0,y2:16,'class':'da-leg'+(i===1?' thin':' jeans')},th);
+    var sh=el('g',{'class':'da-sh'},th);el('line',{x1:0,y1:16,x2:0,y2:27,'class':'da-leg'+(i===1?' thin':' jeans')},sh);el('rect',{x:-1,y:25.5,width:7,height:3.6,rx:1.8,'class':i===1?'da-shoe sn sg':'da-shoe sn'},sh)});
+  el('line',{x1:-8,y1:-14,x2:-13,y2:1,'class':'da-arm da-bk'},fig);
+  if(i===1){var hb=el('path',{d:'M-11 -33 Q-12 -14 -7 -12 L7 -12 Q12 -14 11 -33Z','class':'da-hair'},fig)}
+  if(i===0)el('rect',{x:-9.6,y:-19,width:4.6,height:10,rx:3,'class':'da-body',style:'fill:'+COLS[0]},fig);
+  var body=i===1?el('path',{d:'M-5.5 -20 H5.5 Q6.6 -20 6.6 -17 L6.6 -4 H-6.6 L-6.6 -17 Q-6.6 -20 -5.5 -20Z','class':'da-body'},fig):el('rect',{x:-6.2,y:-20,width:12.4,height:23,rx:5,'class':'da-body'},fig);body.style.fill=COLS[i];
+  if(i===1){el('path',{d:'M-6.6 -5 H6.6 L11.5 8.5 Q0 11 -11.5 8.5Z','class':'da-sk'},fig);el('rect',{x:-6.8,y:-6,width:13.6,height:2.6,rx:1,'class':'da-wb'},fig);[-5,0,5].forEach(function(x){el('line',{x1:x*.45,y1:-3,x2:x*1.9,y2:9,'class':'da-pl'},fig)});el('path',{d:'M-4.2 -20 Q0 -15.5 4.2 -20',fill:'none','class':'da-pp'},fig);el('rect',{x:-9.2,y:-19,width:4.4,height:8.5,rx:2.2,'class':'da-body',style:'fill:'+COLS[1]},fig)}
+  if(i===0){el('rect',{x:-6.4,y:1,width:12.8,height:8,rx:3.2,'class':'da-jn'},fig);el('line',{x1:-6.2,y1:3,x2:6.2,y2:3,'class':'da-belt'},fig);el('path',{d:'M-5 -20 Q0 -14 5 -20',fill:'none','class':'da-hood'},fig);el('line',{x1:-1.6,y1:-15.5,x2:-2,y2:-9,'class':'da-cord'},fig);el('line',{x1:1.6,y1:-15.5,x2:2,y2:-9,'class':'da-cord'},fig);el('path',{d:'M-4.5 -3 H4.5 L5.5 2 H-5.5Z','class':'da-pk'},fig)}
+  el('circle',{cx:0,cy:-31,r:10,'class':'da-head'},fig);
+  el('path',{d:i===1?'M-11 -31 A11 11 0 0 1 11 -31 Q4 -40 -11 -31Z':'M-10 -33 A10 10 0 0 1 10 -33 Q0 -38 -10 -33Z','class':'da-hair'},fig);
+  if(i===1){el('circle',{cx:-10,cy:-36,r:3.5,'class':'da-hair'},fig);el('path',{d:'M-10.5 -38 l-4.6 -3.2 v6.4z M-10.5 -38 l4.6 -3.2 v6.4z','class':'da-bow'},fig);el('circle',{cx:-10.5,cy:-38,r:1.3,'class':'da-bow'},fig)}
+  el('circle',{cx:-3.5,cy:-30,r:1.2,'class':'da-eye'},fig);el('circle',{cx:3.5,cy:-30,r:1.2,'class':'da-eye'},fig);
+  el('path',{d:'M-3 -26 Q0 -23.5 3 -26',fill:'none','class':'da-smile'},fig);
+  el('line',{x1:8,y1:-14,x2:18,y2:-9,'class':'da-arm'},fig);
+  if(i===0)el('rect',{x:5,y:-19,width:4.6,height:10,rx:3,'class':'da-body',style:'fill:'+COLS[0]},fig);
+  var ph=el('g',{transform:'translate(18,-9)'},fig);
+  el('rect',{x:-6,y:-22,width:13,height:22,rx:3,'class':'da-ph'},ph);
+  el('rect',{x:-4.2,y:-19.5,width:9.4,height:16,rx:1.5,'class':'da-sc'},ph);
+  el('circle',{cx:0.5,cy:-2,r:3.2,'class':'da-hand'},ph);
+  var w=el('g',{'class':'da-w',transform:'translate(0.5,-26)'},ph);el('path',{d:'M-8 -2 A11 11 0 0 1 9 -2M-4.5 2 A6 6 0 0 1 5.5 2',fill:'none'},w);el('circle',{cx:0.5,cy:6,r:1.4,fill:'#fff',stroke:'none'},w);
+  var n=el('text',{y:46,'text-anchor':'middle','class':'da-s'},g);n.textContent=NAMES[i];
+  var tag=el('g',{'class':'da-tag',transform:'translate(0,-58)'},g);
+  el('rect',{x:-70,y:-12,width:140,height:24,rx:12},tag);
+  var tt=el('text',{y:4,'text-anchor':'middle'},tag);tt.textContent='IP automático '+IPS[i];
+  return g}
+function setStep(k,txt){for(var i=0;i<steps.length;i++)steps[i].classList.toggle('on',i===k);if(txt)cap.textContent=txt}
+async function bubble(label,y,x1,x2,cls){
+  bt.textContent=label;bub.setAttribute('class','da-bub '+cls);bub.style.transition='none';bub.style.opacity='0';
+  bub.style.transform='translate('+x1+'px,'+(y-40)+'px)';bub.getBoundingClientRect();
+  bub.style.transition='transform 1s ease-in-out,opacity .25s';bub.style.opacity='1';
+  bub.style.transform='translate('+x2+'px,'+(y-40)+'px)';await sleep(1050);bub.style.opacity='0';await sleep(200)}
+async function run(id){
+  while(alive&&id===runId){
+    G.innerHTML='';setStep(-1,'Um hóspede chega com o celular.');
+    var gs=[0,1].map(mk);
+    for(var i=0;i<2;i++){
+      var g=gs[i],y=LANES[i];
+      cap.textContent=NAMES[i]+' chega perto do roteador.';
+      g.style.transition='transform 2.4s cubic-bezier(.25,.45,.45,1)';g.getBoundingClientRect();g.classList.add('walking');
+      g.style.transform='translate('+STOP+'px,'+y+'px)';await sleep(2500);if(id!==runId)return;
+      g.classList.remove('walking');g.classList.add('on');
+      setStep(0,'Discover: o celular pergunta se existe um servidor DHCP.');await bubble('Discover',y,STOP+30,RX-60,'q');if(id!==runId)return;
+      setStep(1,'Offer: o roteador oferece um IP livre da faixa.');await bubble('Oferta de IP',y,RX-60,STOP+30,'a');if(id!==runId)return;
+      setStep(2,'Request: o celular aceita e pede esse IP.');await bubble('Request',y,STOP+30,RX-60,'q');if(id!==runId)return;
+      setStep(3,'Acknowledge: o roteador confirma e o celular já navega.');await bubble('Confirmação',y,RX-60,STOP+30,'a');if(id!==runId)return;
+      g.classList.add('ok');cap.textContent=NAMES[i]+' recebeu IP automático '+IPS[i]+' da faixa da VLAN 20.';setStep(-1);await sleep(1500);if(id!==runId)return}
+    cap.textContent='Os dois hóspedes receberam IP sem digitar nada.';await sleep(3200);
+    G.style.transition='opacity .6s';G.style.opacity='0';await sleep(700);G.style.transition='none';G.style.opacity='1'}
+}
+function staticView(){G.innerHTML='';[0,1].forEach(function(i){var g=mk(i);g.style.transform='translate('+STOP+'px,'+LANES[i]+'px)';g.classList.add('on','ok')});cap.textContent='Cada hóspede recebe IP automático (.10 e .11) ao chegar perto do roteador.'}
+if(window.innerWidth<=560)svg.setAttribute('viewBox','250 0 510 290');
+if(reduce){staticView();return}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!visible){visible=true;runId++;run(runId)}else if(!v&&visible){visible=false;runId++;setStep(-1)}},{threshold:.35}).observe(svg)}
+else{run(++runId)}
+})();
+</script>
+
+    <div class="observe one"><div class="obs"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><div><span><strong>Nesta prova, o DHCP atende só a VLAN 20, porque os hóspedes chegam e saem com seus celulares.</strong> Os 5 PCs da VLAN 10 ficam com IP fixo, digitado por você no plano de endereçamento.</span></div></div></div>
   </div>
 </section>
 
