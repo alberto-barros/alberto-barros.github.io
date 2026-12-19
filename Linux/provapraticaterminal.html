@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <title>Avaliação prática · Terminal Linux · IFSC Garopaba</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F9F4;--surface:#fff;--surface-2:#E7F5EA;--ink:#0F2417;--muted:#4A6353;--line:#D2E6D7;--green:#2F9E41;--green-strong:#1E7A30;--mint:#C6EECD;--red:#C8191E;--s1:#1C7EC0;--s2:#C98204;--s3:#8250C8;--s4:#D1407A;--ok:#1E8A3A;--bad:#C8191E;--warn:#C98204;--code-bg:#0B0F0C;--code-fg:#D7F5DD;--f-display:'Sora',system-ui,sans-serif;--f-body:'Figtree',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;--sh:0 1px 2px rgba(15,36,23,.06),0 10px 24px -16px rgba(15,36,23,.3)}
-@media (prefers-color-scheme:dark){:root{--bg:#09130C;--surface:#102016;--surface-2:#14291B;--ink:#E6F4E9;--muted:#9DB8A5;--line:#22402B;--green:#3DB351;--green-strong:#5BD070;--mint:#1B3B24;--ok:#4ADE80;--bad:#FF6B6F;--warn:#F5B820;--code-bg:#050806}}
+html{color-scheme:only light;background:#F3F9F4}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--f-body)}
 h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0}
@@ -301,12 +303,6 @@ body{overflow-x:clip}
     <div id="checklist"></div>
     <div id="scorebox" data-st="low"><div class="sc-num"><small>Nota</small><b id="scv">0,0</b><small>de 10,0</small></div>
       <div class="sc-info"><div class="sc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="scbar"></i></div><p id="scmsg">Marque os critérios que você acertou.</p></div></div>
-    <div id="hits" hidden>
-      <h3 style="font-size:1.2rem">Acertos da prova</h3>
-      <div class="hits-top"><div class="qz-ring" id="ring"><div><b id="ringv">0</b><small>acertos</small></div></div>
-        <div><div class="qz-chips"><span class="qz-chip ok">✓ <span id="h-ok">0</span> critérios certos</span><span class="qz-chip bad">✗ <span id="h-bad">0</span> critérios errados</span></div><p id="hmsg" style="color:var(--muted);margin:10px 0 0"></p></div></div>
-      <div><div class="qz-sum" id="qsum"></div><div class="qz-review" id="review" hidden></div></div>
-    </div>
   </div>
 </div></section>
 </main>
@@ -425,20 +421,11 @@ function up(){
   v.textContent=f(t);bar.style.width=(t*10)+'%';pb.setAttribute('aria-valuenow',t);
   box.dataset.st=t>=6?'high':'low';
   msg.textContent=none?'Marque os critérios que você acertou.':(all?'Prova perfeita: todos os critérios atendidos.':n+' de '+bx.length+' critérios atendidos. '+(t>=6?'Aluno aprovado nesta prova.':'Abaixo da média 6,0.'));
-  var hp=$('hits');hp.hidden=none;
-  $('h-ok').textContent=n;$('h-bad').textContent=bx.length-n;
-  var ring=$('ring');ring.style.setProperty('--p',n/bx.length*100);ring.style.setProperty('--gc',t>=9?'var(--ok)':t>=6?'var(--green)':t>=5?'var(--warn)':'var(--bad)');
-  $('ringv').textContent=n+'/'+bx.length;
-  $('hmsg').textContent=none?'':(all?'Excelente! Nenhum critério ficou de fora.':(bx.length-n)+' critério(s) ainda sem acerto. Veja abaixo onde faltou.');
-  $('qsum').innerHTML=Q.map(function(q,i){var s=qs(i),c=s.ok===s.n?'var(--ok)':s.ok?'var(--warn)':'var(--bad)',m=s.ok===s.n?'✓':s.ok?'½':'✗';
-    return '<button type="button" data-r="'+i+'" aria-pressed="'+(sel===i)+'" style="--sc:'+c+'">'+m+' '+(i+1)+'<small>'+q.t+'</small></button>';}).join('');
-  if(sel>=0)review(sel);
   party(all);
   try{localStorage.setItem(KEY,JSON.stringify(bx.map(function(c){return c.checked;})));}catch(e){}
 }
-$('qsum').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b)review(+b.dataset.r);});
 bx.forEach(function(c){c.addEventListener('change',up);});
-$('scclear').addEventListener('click',function(){bx.forEach(function(c){c.checked=false;});sel=-1;$('review').hidden=true;up();});
+$('scclear').addEventListener('click',function(){bx.forEach(function(c){c.checked=false;});up();});
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'[]');bx.forEach(function(c,i){c.checked=!!sv[i];});}catch(e){}
 up();
 /* ---- menu e topo ---- */
@@ -556,5 +543,41 @@ var clr=document.getElementById('scclear');if(clr)clr.addEventListener('click',f
 sync();
 })();
 </script>
+<style>
+/* fundo do topo: luz branca, volume 3D e transição suave, sem linhas marcando as bordas */
+.topbar{border-bottom-color:transparent}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.hero{background:radial-gradient(60% 90% at 10% 0%,color-mix(in srgb,var(--surface) 92%,transparent),transparent 62%),radial-gradient(52% 85% at 94% 0%,color-mix(in srgb,#32A041 13%,transparent),transparent 70%),radial-gradient(45% 70% at 60% 100%,color-mix(in srgb,#32A041 7%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,#32A041 14%,var(--bg)) 0%,color-mix(in srgb,#32A041 6%,var(--bg)) 55%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.hero::before{display:none!important;content:"";position:absolute;inset:0;z-index:-1;
+ background:
+  radial-gradient(62% 85% at 10% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 62%),
+  radial-gradient(46% 70% at 90% 12%,color-mix(in srgb,#32A041 11%,transparent),transparent 72%),
+  radial-gradient(52% 70% at 68% 92%,color-mix(in srgb,#C6EECD 55%,transparent),transparent 72%),
+  radial-gradient(38% 60% at 0% 88%,color-mix(in srgb,#32A041 13%,transparent),transparent 72%),
+  linear-gradient(165deg,#FFFFFF 0%,#F2FAF4 55%,var(--bg) 100%);
+ -webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)}
+.orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 32% 26%,#fff 0,rgba(255,255,255,.9) 9%,#CDF3D4 24%,#4DC262 62%,#1E7A30 100%);
+ box-shadow:inset -12px -16px 28px rgba(10,60,24,.34),inset 8px 10px 18px rgba(255,255,255,.6),0 34px 40px -20px rgba(30,122,48,.5)}
+.o1{width:180px;height:180px;right:-6px;top:14px;opacity:.9}
+.o2{width:78px;height:78px;right:7%;bottom:46px;opacity:.75}
+.o3{width:46px;height:46px;left:47%;top:26px;opacity:.6}
+.o4{width:118px;height:118px;left:-34px;top:44%;opacity:.85;background:radial-gradient(circle at 32% 26%,#fff 0,rgba(255,255,255,.95) 12%,#EAF8EC 40%,#BFE9C8 78%,#9ADBA8 100%);box-shadow:inset -10px -14px 22px rgba(30,122,48,.2),inset 8px 10px 16px rgba(255,255,255,.9),0 28px 34px -20px rgba(30,122,48,.38)}
+@media (max-width:640px){.o2,.o3,.o4{display:none}.o1{width:110px;height:110px;right:-26px;top:8px;opacity:.6}}
+@media (prefers-reduced-motion:no-preference){.o1{animation:orbF 7s ease-in-out infinite}.o2{animation:orbF 5.5s ease-in-out -2s infinite}.o3{animation:orbF 6.5s ease-in-out -4s infinite}.o4{animation:orbF 8s ease-in-out -1s infinite}}
+@keyframes orbF{50%{transform:translateY(-10px)}}
+</style>
+<style>
+/* topo igual ao da prova de VLAN: aurora suave, barra branca que se dissolve, sem linhas nas bordas */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:0!important;background:linear-gradient(to bottom,var(--surface) 0,color-mix(in srgb,var(--surface) 70%,transparent) 8%,transparent 24%)!important}
+.hero::before{display:block!important;content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,rgba(0,0,0,.3) 30%,#000 50%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,rgba(0,0,0,.3) 30%,#000 50%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);
+ background:radial-gradient(46% 62% at 8% 22%,color-mix(in srgb,var(--green) 24%,transparent),transparent 70%),radial-gradient(38% 55% at 62% 12%,color-mix(in srgb,var(--s1) 18%,transparent),transparent 70%),radial-gradient(42% 60% at 94% 70%,color-mix(in srgb,var(--s3) 17%,transparent),transparent 72%),radial-gradient(34% 50% at 40% 95%,color-mix(in srgb,var(--s2) 14%,transparent),transparent 72%),radial-gradient(30% 45% at 78% 40%,color-mix(in srgb,var(--green) 14%,transparent),transparent 70%)!important;
+ background-size:140% 140%!important;background-position:0% 0%;animation:auroraMove 22s ease-in-out infinite alternate}
+.hero::after{display:none!important}
+.hero .wrap{position:relative;z-index:1}
+@keyframes auroraMove{0%{background-position:0% 0%}50%{background-position:60% 30%}100%{background-position:100% 60%}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+</style>
 </body>
 </html>
