@@ -2,8 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light only}html{color-scheme:light only;background:#F3F9F4}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Guia de Estudo · Redes de Computadores</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,16 +23,7 @@
   --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --radius:14px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1811;--surface:#142019;--surface-2:#18291E;--ink:#E3F3E6;--muted:#9DBAA3;--line:#25402D;
-  --green:#4CC560;--green-ink:#6FDD81;--green-soft:#173520;--green-chip:#1F4A29;--red:#FF6B6F;--red-soft:#3D1D1F;--amber:#E9B44C;--amber-soft:#3A2E14;--blue:#7AB8F5;
-  --hero-a:#237A33;--hero-b:#14501F;--hero-ink:#FFFFFF;--hero-muted:#CDEBD2;--node:#18271D;--node-2:#1E3325;--wire:#4A6352;--off:#2E3D33;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E1811;--surface:#142019;--surface-2:#18291E;--ink:#E3F3E6;--muted:#9DBAA3;--line:#25402D;
-  --green:#4CC560;--green-ink:#6FDD81;--green-soft:#173520;--green-chip:#1F4A29;--red:#FF6B6F;--red-soft:#3D1D1F;--amber:#E9B44C;--amber-soft:#3A2E14;--blue:#7AB8F5;
-  --hero-a:#237A33;--hero-b:#14501F;--hero-ink:#FFFFFF;--hero-muted:#CDEBD2;--node:#18271D;--node-2:#1E3325;--wire:#4A6352;--off:#2E3D33;
-  color-scheme:dark}
+
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
@@ -326,8 +319,7 @@ footer{padding-block:56px 48px;color:var(--muted);font-size:.9rem}
 /* ===== Layout IFSC (barra fixa + hero claro) ===== */
 :root{--bg:#F3F9F4;--surface:#FFFFFF;--surface-2:#E7F5EA;--ink:#0F2417;--muted:#4A6353;--line:#D2E6D7;--green:#2F9E41;--green-ink:#1E7A30;--green-soft:#E7F5EA;--green-chip:#C6EECD;--red:#C8191E;
   --font-display:"Sora","Segoe UI",system-ui,sans-serif;--font-body:"Figtree","Segoe UI",system-ui,sans-serif;--radius:16px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0A1510;--surface:#10211A;--surface-2:#163024;--ink:#E4F3E8;--muted:#9BB7A4;--line:#244332;--green:#4DC262;--green-ink:#86DD94;--green-soft:#163024;--green-chip:#1C4A2A;--red:#F0585C}}
-:root[data-theme="dark"]{--bg:#0A1510;--surface:#10211A;--surface-2:#163024;--ink:#E4F3E8;--muted:#9BB7A4;--line:#244332;--green:#4DC262;--green-ink:#86DD94;--green-soft:#163024;--green-chip:#1C4A2A;--red:#F0585C}
+
 body{font-size:16px}
 h2{letter-spacing:-.02em}
 /* barra superior igual à do IPv4 */
@@ -400,14 +392,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .foot-brand svg{height:52px;width:auto}
 /* ===== Quiz ===== */
 :root{--ok:#1E7A30;--bad:#C8191E;--warn:#A86A00;--mint:#C6EECD;--green-strong:#1E7A30;--code-bg:#000;--code-fg:#D7F2DD;--code-muted:#7FA88B;--f-display:var(--font-display);--f-body:var(--font-body)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ok:#6FD982;--bad:#F0585C;--warn:#F0B23B;--mint:#1C4A2A;--green-strong:#86DD94}}
-:root[data-theme="dark"]{--ok:#6FD982;--bad:#F0585C;--warn:#F0B23B;--mint:#1C4A2A;--green-strong:#86DD94}
+
 .qz-wrap{max-width:1080px}
 .qz-ico svg,.qz-chip svg,.qz-opt .st svg,.qz-fb .fi svg,.btn svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .btn{border:0;background:var(--green);color:#fff;font:700 .9rem var(--f-body);padding:10px 18px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .btn:hover{background:var(--green-strong)}
-:root[data-theme="dark"] .btn{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#08130C}}
+
 .btn svg{width:16px;height:16px}
 /* quiz: uma pergunta por vez */
 .quiz{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 30px 60px -40px color-mix(in srgb,var(--green) 80%,transparent)}
