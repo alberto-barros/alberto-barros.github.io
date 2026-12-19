@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Rede Local no Packet Tracer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Open+Sans:wght@400;800&family=Sora:wght@600;700;800&display=swap">
 <style>
 /* Layout: barra IFSC fixa (logo, seções, Voltar), hero claro com cartão do caminho do ping, seções em coluna de 1080px separadas por linhas; laboratório animado com pilha OSI */
-:root{
+:root{color-scheme:only light;
   --bg:#F3F9F4; --surface:#FFFFFF; --surface-2:#E7F5EA; --ink:#0F2417; --muted:#4A6353; --line:#D2E6D7;
   --green:#2F9E41; --green-ink:#1E7A30; --green-soft:#E3F5E7; --green-chip:#C6EECD;
   --red:#C8191E; --red-soft:#FBE3E3;
@@ -23,7 +24,7 @@
   --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --radius:16px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media not all{:root:not([data-theme="light"]){
   --bg:#0A1510; --surface:#10211A; --surface-2:#163024; --ink:#E4F3E8; --muted:#9BB7A4; --line:#244332;
   --green:#4DC262; --green-ink:#86DD94; --green-soft:#173A24; --green-chip:#1C4A2A; --red:#F0585C; --red-soft:#3D1D1F;
   --hero-a:#237A33; --hero-b:#14501F; --hero-ink:#FFFFFF; --hero-muted:#CDEBD2; --node-pc:#14261C; --node-sw:#1A3326; --wire:#4A6352;
@@ -101,7 +102,7 @@ a{color:var(--green-ink)}
 /* Animação do encapsulamento (hero) */
 .enc{margin:0;--l7:#D6457A;--l6:#E2703A;--l5:#D4A017;--l4:#2F9E41;--l3:#1690B5;--l2:#3B6FD6;--l1:#7A4FCF}
 :root[data-theme="dark"] .enc{--l7:#F06C98;--l6:#F38D5A;--l5:#E8BA3A;--l4:#4DC262;--l3:#3DB4D8;--l2:#6A93EE;--l1:#A07CEB}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enc{--l7:#F06C98;--l6:#F38D5A;--l5:#E8BA3A;--l4:#4DC262;--l3:#3DB4D8;--l2:#6A93EE;--l1:#A07CEB}}
+@media not all{:root:not([data-theme="light"]) .enc{--l7:#F06C98;--l6:#F38D5A;--l5:#E8BA3A;--l4:#4DC262;--l3:#3DB4D8;--l2:#6A93EE;--l1:#A07CEB}}
 .enc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:26px}
 .enc-top h3{margin:0!important}
 .enc-dir{font:700 .75rem var(--font-mono);color:var(--green-ink);white-space:nowrap;transition:color .4s}
@@ -215,7 +216,7 @@ a{color:var(--green-ink)}
 @media (max-width:420px){.enc-row{padding-right:172px;gap:8px}.env{width:104px;right:8px}.envs{--sc:.66;width:160px;right:8px}.mini-c i{font-size:.4rem}.enc-nm{font-size:.8rem}.env-chips i{font-size:.48rem;padding:2px 2px}}
 @media (prefers-reduced-motion:reduce){.bitsrow span,.env,.env-tag,.sheet,.sheet-l,.env-chips i,.env.bits .env-bits,.mini,.mini-c i,.mini-b{transition:none;animation:none}.envs .mini{transform:scale(1)}}
 :root[data-theme="dark"] .vtag{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vtag{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .vtag{color:#08130C}}
 
 /* Seções */
 section.sec{padding-block:64px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
@@ -563,12 +564,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 @media (max-width:480px){.qz-sum{gap:6px}.qz-sum button{padding:10px 2px;font-size:.95rem}.qz-sum button small{display:none}.qz-review{padding:14px}.qz-rq{font-size:1.02rem}.qz-end h3{font-size:1.35rem}.qz-ring{width:150px;height:150px}.qz-ring b{font-size:2.8rem}}
 .quiz{--ok:#1E7A30;--bad:#C8191E;--warn:#A86A00}
 :root[data-theme="dark"] .quiz{--ok:#6FD982;--bad:#F0585C;--warn:#F0B23B}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .quiz{--ok:#6FD982;--bad:#F0585C;--warn:#F0B23B}}
+@media not all{:root:not([data-theme="light"]) .quiz{--ok:#6FD982;--bad:#F0585C;--warn:#F0B23B}}
 .qz-btn{border:0;background:var(--green);color:#fff;font:700 .9rem var(--font-body);padding:10px 18px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .qz-btn:hover{background:var(--green-ink)}
 .qz-btn svg{width:16px;height:16px}
 :root[data-theme="dark"] .qz-btn,:root[data-theme="dark"] .qz-opt:hover:not([disabled]) .L{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qz-btn,:root:not([data-theme="light"]) .qz-opt:hover:not([disabled]) .L{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .qz-btn,:root:not([data-theme="light"]) .qz-opt:hover:not([disabled]) .L{color:#08130C}}
 #quiz-sec .sec-head{margin-bottom:16px}
 
 </style>
