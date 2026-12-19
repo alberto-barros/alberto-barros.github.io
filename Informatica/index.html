@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Informática para Internet · IFSC Garopaba</title>
 <meta name="description" content="Guia de estudo interativo de Informática para Internet.">
@@ -15,10 +17,7 @@
   --h-strong:#0A1428;--h-top:#E6F1FF;--h-white:#FFFFFF;--h-mesh:.42;--h-dot:rgba(15,27,51,.14);--h-g1:#2F7BE0;--h-g2:#8B6CF0;--h-cable:#BCCDEA;--h-edge:#DCE6F5;--h-stand:#A7B6D2;--h-floor:rgba(15,27,51,.07);
   --font-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0A101C;--surface:#111A2B;--surface-2:#192338;--ink:#F4F8FF;--muted:#93A4C2;--line:#1D2A42;
-  --blue:#5AA9FF;--blue-ink:#8CC2FF;--blue-soft:#12233D;--blue-chip:#25406B;--violet:#A28BFF;--red:#FF6B6F;
-  --h-strong:#F4F8FF;--h-top:#0E1A30;--h-white:#0A101C;--h-mesh:.22;--h-dot:rgba(244,248,255,.12);--h-g1:#7CBBFF;--h-g2:#B3A1FF;--h-cable:#2A3A57;--h-edge:#1D2A42;--h-stand:#56657A;--h-floor:rgba(0,0,0,.4);color-scheme:dark}}
+:root{color-scheme:light only}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -146,7 +145,6 @@ section{padding-block:72px 16px}
   box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18);
   transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
 .chap.vio{--c:#8B6CF0;--c2:#B3A1FF;--c-ink:#5B3FD0;--c-soft:#EFEBFF;--c-chip:#D3C9FA}
-@media (prefers-color-scheme:dark){.chap.vio{--c-ink:#B3A1FF;--c-soft:#221B45;--c-chip:#3D3270}}
 /* luz que segue o mouse */
 .chap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 13%,transparent),transparent 60%)}
 /* faixa colorida no topo */
