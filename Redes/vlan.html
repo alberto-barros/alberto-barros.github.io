@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<meta name="color-scheme" content="only light">
+<style>:root{color-scheme:only light;background:#fff}html,body{background-color:#fff}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>VLANs no Packet Tracer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +22,7 @@
   --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --r:16px; --on-green:#FFFFFF; --bc:#B5367F; --pkt-ink:#FFFFFF;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media not all{:root:not([data-theme="light"]){
   --bg:#0A1510; --surface:#10211A; --surface-2:#163024; --ink:#E4F3E8; --muted:#9BB7A4; --line:#244332;
   --green:#4DC262; --green-strong:#86DD94; --mint:#1C4A2A; --brand-green:#4DC262; --brand-green-strong:#86DD94; --brand-mint:#1C4A2A; --brand-s2:#163024; --red:#F0585C;
   --code-bg:#000000; --code-fg:#D7F2DD; --code-muted:#6E9479; --code-key:#8BE39B;
@@ -81,7 +82,7 @@ a{color:var(--green-strong)}
 .vrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
 .vtag{font-family:var(--f-mono);font-weight:600;font-size:.8rem;color:#fff;background:var(--vc);padding:3px 8px;border-radius:7px}
 :root[data-theme="dark"] .vtag{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vtag{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .vtag{color:#08130C}}
 .vrow b{font-family:var(--f-display);font-size:.95rem}
 .vrow span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 
@@ -539,7 +540,7 @@ html{scroll-padding-top:84px}
 .books li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 14px 56px;counter-increment:bk;font-size:.95rem}
 .books li::before{content:counter(bk);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font:800 .85rem var(--f-display)}
 :root[data-theme="dark"] .books li::before{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .books li::before{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .books li::before{color:#08130C}}
 .ref-a{font-weight:700}
 .books small{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
 
@@ -569,11 +570,11 @@ html{scroll-padding-top:84px}
 .analogy-row p{font-size:.95rem}
 .analogy-row b{font-size:1.02rem;margin-bottom:2px;color:var(--ink)}
 :root[data-theme="dark"] .analogy-row .ico{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .analogy-row .ico{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .analogy-row .ico{color:#08130C}}
 @media (prefers-reduced-motion:reduce){.analogy-row .ico{animation:none}}
 /* cores de apoio (iguais às outras aulas) */
 :root{--s1:#1C7EC0;--s2:#C98204;--s3:#8250C8;--s4:#D1407A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#4AA8E8;--s2:#F0B23B;--s3:#A57DEA;--s4:#EC6FA0}}
+@media not all{:root:not([data-theme="light"]){--s1:#4AA8E8;--s2:#F0B23B;--s3:#A57DEA;--s4:#EC6FA0}}
 :root[data-theme="dark"]{--s1:#4AA8E8;--s2:#F0B23B;--s3:#A57DEA;--s4:#EC6FA0}
 
 /* citações */
@@ -660,7 +661,7 @@ footer{background:var(--surface);border-top:1px solid var(--line)}
 #beneficios .ben h3{font-size:1.12rem}
 #beneficios .ben:hover{border-color:var(--bc);box-shadow:0 22px 44px -24px var(--bc)}
 :root[data-theme="dark"] #beneficios .ben .ico{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #beneficios .ben .ico{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) #beneficios .ben .ico{color:#08130C}}
 
 /* cards estático × dinâmico */
 .vs{gap:18px}
@@ -674,7 +675,7 @@ footer{background:var(--surface);border-top:1px solid var(--line)}
 .vs-card li{position:relative;margin:0;padding:9px 12px 9px 34px;border-radius:12px;background:color-mix(in srgb,var(--vc) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--vc) 14%,transparent)}
 .vs-card li::before{content:"";position:absolute;left:12px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--vc)}
 :root[data-theme="dark"] .vs-card .ico{color:#08130C}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vs-card .ico{color:#08130C}}
+@media not all{:root:not([data-theme="light"]) .vs-card .ico{color:#08130C}}
 
 /* imagens sem fundo branco */
 .drawing{background:none;border:0;box-shadow:none;padding:6px 0 0}
@@ -1653,7 +1654,7 @@ copy running-config startup-config</pre></div>
 .desafio{--green:var(--red);--green-strong:var(--red);--mint:color-mix(in srgb,var(--red) 16%,var(--surface));--surface-2:color-mix(in srgb,var(--red) 7%,var(--surface));--on-green:#fff;
   background:linear-gradient(180deg,color-mix(in srgb,var(--red) 6%,var(--bg)),var(--bg) 70%);border-top:4px solid var(--red)}
 :root[data-theme="dark"] .desafio{--on-green:#1A0505}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .desafio{--on-green:#1A0505}}
+@media not all{:root:not([data-theme="light"]) .desafio{--on-green:#1A0505}}
 .desafio #draw2,.desafio #rt-stage{--green:var(--brand-green);--green-strong:var(--brand-green-strong);--mint:var(--brand-mint);--surface-2:var(--brand-s2)}
 .ch-banner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border:2px solid var(--red);border-radius:24px;padding:24px;margin-bottom:24px;
   background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--red) 18%,transparent) 1px,transparent 1.5px) 0 0/20px 20px,linear-gradient(135deg,color-mix(in srgb,var(--red) 14%,var(--surface)),var(--surface) 70%)}
