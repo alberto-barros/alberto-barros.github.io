@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Linux · IFSC Garopaba</title>
 <meta name="description" content="Aulas de Linux: teoria e aulas práticas de linha de comando, serviços e administração de sistemas.">
@@ -9,18 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-:root{
+:root{color-scheme:only light;
   --bg:#F8FAFC;--surface:#fff;--surface-2:#F1F5F9;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;
   --green:#32A041;--green-ink:#247A30;--green-soft:#E9F7EC;--green-chip:#BFE5C6;
   --red:#C8191E;--red-ink:#B0151A;--red-soft:#FDECEC;--red-chip:#F6C5C7;
   --h-top:#F1FAF2;--h-mesh:.34;--h-dot:rgba(15,23,42,.13);--h-ink:#000;--m1:#F0535A;--m2:#57D06B;--m3:#A8E6B2;
   --font-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0B0F17;--surface:#121824;--surface-2:#1A2233;--ink:#F8FAFC;--muted:#94A3B8;--line:#1E293B;
-  --green:#3DBE50;--green-ink:#5ADB6E;--green-soft:#12301A;--green-chip:#1F4A29;
-  --red:#FF5C61;--red-ink:#FF7A7E;--red-soft:#3A1517;--red-chip:#5C2226;
-  --h-top:#0E1611;--h-mesh:.2;--h-dot:rgba(248,250,252,.1);--h-ink:#fff;--m1:#E0444A;--m2:#3DBE50;--m3:#2E9A52;color-scheme:dark}}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -141,7 +138,7 @@ section{padding-block:72px 16px}
   transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
 .chap.lab{--c:var(--red);--c2:#F0535A;--c-ink:var(--red);--c-soft:var(--red-soft);--c-chip:var(--red-chip)}
 .chap.gold{--c:#C99A06;--c2:#F5C518;--c-ink:#8A6500;--c-soft:#FEF7DC;--c-chip:#F1D88A;background:linear-gradient(180deg,#FFFCF0,var(--surface) 55%);border:1.5px solid var(--c-chip)}
-@media (prefers-color-scheme:dark){.chap.gold{--c:#F5C518;--c-ink:#F5C518;--c-soft:#3A2F08;--c-chip:#6B5512;background:linear-gradient(180deg,#221C08,var(--surface) 55%)}}
+
 /* luz que segue o mouse */
 .chap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 13%,transparent),transparent 60%)}
 /* faixa colorida no topo */
@@ -200,7 +197,7 @@ section{padding-block:72px 16px}
 @keyframes a-star{0%,55%,100%{transform:scale(0);opacity:0}70%{transform:scale(1) rotate(45deg);opacity:1}90%{transform:scale(0) rotate(90deg);opacity:0}}
 .chap:hover .ic svg *{animation-duration:.9s}
 .chap.prova{--c:#7C3AED;--c2:#A78BFA;--c-ink:#6D28D9;--c-soft:#F5F3FF;--c-chip:#DDD6FE}
-@media (prefers-color-scheme:dark){.chap.prova{--c:#8B5CF6;--c-ink:#C4B5FD;--c-soft:#24163F;--c-chip:#3F2A70}}
+
 .arr.v{--ac:#7C3AED}
 .legend .v i{background:#7C3AED}
 .a-exam .l1,.a-exam .l2,.a-exam .l3{stroke-dasharray:8;animation:a-write 3s ease-in-out infinite}
@@ -209,7 +206,7 @@ section{padding-block:72px 16px}
 .a-exam .pen{transform-box:fill-box;transform-origin:20% 80%;animation:a-pen 1.5s ease-in-out infinite}
 @keyframes a-pen{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-1px,1px) rotate(-8deg)}}
 .chap.ex{--c:#2563EB;--c2:#60A5FA;--c-ink:#1D4ED8;--c-soft:#EFF6FF;--c-chip:#BFDBFE}
-@media (prefers-color-scheme:dark){.chap.ex{--c:#3B82F6;--c-ink:#93C5FD;--c-soft:#132544;--c-chip:#1E3A6E}}
+
 .arr.x{--ac:#2563EB}
 .legend .x i{background:#2563EB}
 .a-check .c1,.a-check .c2{stroke-dasharray:8;animation:a-tick 2.4s ease-in-out infinite}
@@ -225,7 +222,7 @@ section{padding-block:72px 16px}
 .a-steps .s1,.a-steps .s2,.a-steps .s3{opacity:0;animation:a-step 2.4s ease-in-out infinite}
 .a-steps .s2{animation-delay:.3s}.a-steps .s3{animation-delay:.6s}
 @keyframes a-step{0%{opacity:0;transform:translateY(1.5px)}20%,70%{opacity:1;transform:none}100%{opacity:0}}
-@media (prefers-color-scheme:dark){.chap.gold{--gold:#F5C518;--gold-ink:#F5C518;--gold-soft:#3A2F08;--gold-chip:#6B5512;background:linear-gradient(180deg,#221C08,var(--surface) 60%)}}
+
 .legend .g i{background:#D9A80B}
 .arr.g{--ac:#D9A80B}
 .arr.elbow-c{top:100%;right:50%;width:calc(50% + 40px);height:60px}
@@ -242,6 +239,7 @@ footer .fb svg{height:26px;width:auto}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+html,body{background:#F8FAFC;color:#0F172A}
 </style>
 </head>
 <body>
