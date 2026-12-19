@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Sub-redes no Packet Tracer</title>
@@ -978,6 +980,10 @@ footer{padding-bottom:0}
 footer .wrap{padding-bottom:36px}
 footer .accent{margin-top:0}
 @media (prefers-reduced-motion:reduce){.chip svg,#erros .err h3 svg{animation:none!important}}
+
+/* página sempre clara, mesmo com navegador/sistema em modo escuro (Opera, Chrome etc.) */
+:root,:root[data-theme]{color-scheme:only light!important}
+html,body{background-color:var(--bg)}
 </style>
 </head>
 <body>
