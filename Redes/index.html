@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Redes de Computadores · IFSC Garopaba</title>
 <meta name="description" content="Guia de estudo interativo de Redes de Computadores com laboratórios animados.">
@@ -9,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-:root{
+:root{color-scheme:only light;
   --bg:#F8FAFC;--surface:#fff;--surface-2:#F1F5F9;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;
   --green:#32A041;--green-ink:#247A30;--green-soft:#E9F7EC;--green-chip:#BFE5C6;--red:#C8191E;--red-soft:#FDECEC;--red-chip:#F6C5C7;
   --h-strong:#000;--h-top:#F1FAF2;--h-mesh:.34;--h-dot:rgba(15,23,42,.14);--h-g1:#247A30;--h-g2:#0E9C7A;--h-cable:#C3D5C8;--h-edge:#E2E8F0;--h-stand:#A9B8AE;--h-floor:rgba(15,23,42,.07);
   --font-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
+@media not all{:root{
   --bg:#0B0F17;--surface:#121824;--surface-2:#1A2233;--ink:#F8FAFC;--muted:#94A3B8;--line:#1E293B;
   --green:#3DBE50;--green-ink:#5ADB6E;--green-soft:#12301A;--green-chip:#1F4A29;--red:#FF6B6F;--red-soft:#3A1517;--red-chip:#5C2226;
   --h-strong:#F8FAFC;--h-top:#0E1611;--h-mesh:.2;--h-dot:rgba(248,250,252,.12);--h-g1:#5ADB6E;--h-g2:#3FE0B5;--h-cable:#2A3A4F;--h-edge:#1E293B;--h-stand:#56657A;--h-floor:rgba(0,0,0,.4);color-scheme:dark}}
@@ -234,11 +235,11 @@ section{padding-block:72px 16px}
 .a-check .ln2{animation:a-pulse 2.6s ease-in-out infinite}
 .chap:hover .ic svg *{animation-duration:.9s}
 .chap.gold{--c:#C99A06;--c2:#F5C518;--c-ink:#8A6500;--c-soft:#FEF7DC;--c-chip:#F1D88A;background:linear-gradient(180deg,#FFFCF0,var(--surface) 55%);border:1.5px solid var(--c-chip)}
-@media (prefers-color-scheme:dark){.chap.gold{--c:#F5C518;--c-ink:#F5C518;--c-soft:#3A2F08;--c-chip:#6B5512;background:linear-gradient(180deg,#221C08,var(--surface) 55%)}}
-@media (prefers-color-scheme:dark){.chap p{color:#CBD5E1}}
+@media not all{.chap.gold{--c:#F5C518;--c-ink:#F5C518;--c-soft:#3A2F08;--c-chip:#6B5512;background:linear-gradient(180deg,#221C08,var(--surface) 55%)}}
+@media not all{.chap p{color:#CBD5E1}}
 .chap.gold::after{transform:none;height:4px}
 .chap.blue{--c:#1D6FD8;--c2:#4A9BFF;--c-ink:#1553A8;--c-soft:#E8F1FD;--c-chip:#B5D3F7;background:linear-gradient(180deg,#F5F9FF,var(--surface) 55%);border:1.5px solid var(--c-chip)}
-@media (prefers-color-scheme:dark){.chap.blue{--c:#5AA2FF;--c-ink:#7DB6FF;--c-soft:#0F2441;--c-chip:#234E86;background:linear-gradient(180deg,#0E1A2B,var(--surface) 55%)}}
+@media not all{.chap.blue{--c:#5AA2FF;--c-ink:#7DB6FF;--c-soft:#0F2441;--c-chip:#234E86;background:linear-gradient(180deg,#0E1A2B,var(--surface) 55%)}}
 .chap.blue::after{transform:none;height:4px}
 .arr.elbow-c.b .el-pk{background:#2F7FE6;box-shadow:0 0 6px #2F7FE6}
 .arr.b .ln{stroke:#2F7FE6}
