@@ -828,7 +828,10 @@ body{background:var(--bg);color:var(--ink)}
 <pre><span class="t">&lt;p&gt;</span>Meu gato é <span class="t">&lt;strong&gt;</span>muito<span class="t">&lt;/strong&gt;</span> mal-humorado.<span class="t">&lt;/p&gt;</span>
 
 <span class="c">&lt;!-- ✔ certo: fecha primeiro o que abriu por último --&gt;</span>
-<span class="c">&lt;!-- ✘ errado: &lt;p&gt;&lt;strong&gt;texto&lt;/p&gt;&lt;/strong&gt; --&gt;</span></pre>
+<span class="t">&lt;p&gt;</span><span class="t">&lt;strong&gt;</span>texto<span class="t">&lt;/strong&gt;</span><span class="t">&lt;/p&gt;</span>
+
+<span class="c">&lt;!-- ✘ errado: a ordem de fechamento está trocada --&gt;</span>
+<span class="t">&lt;p&gt;</span><span class="t">&lt;strong&gt;</span>texto<span class="t">&lt;/p&gt;</span><span class="t">&lt;/strong&gt;</span></pre>
   </div>
 </div></section>
 
