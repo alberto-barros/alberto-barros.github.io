@@ -674,6 +674,7 @@ pre,code,kbd,.code,.code *,.vt,.vsc *{font-variant-ligatures:none!important;font
 pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0,"clig" 0!important}
 *,*::before,*::after{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"calt" 0!important}
 .tg-chip,.tg-k,.sec-num,kbd{letter-spacing:.02em}
+.tr{font-weight:600;color:var(--green-strong);font-size:.62em;letter-spacing:0;white-space:nowrap}.td b .tr{font-size:.85em;color:inherit;opacity:.8}
 </style>
 </head>
 <body>
@@ -968,16 +969,16 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
     <div class="tagdesc">
       <div class="td" style="--pc:#C026D3"><b>&lt;!DOCTYPE html&gt;</b><p>Avisa ao navegador que o documento é HTML5. Sempre na primeira linha.</p></div>
       <div class="td" style="--pc:var(--s1)"><b>&lt;html&gt;</b><p>Raiz da página: envolve tudo. O atributo <code>lang</code> informa o idioma.</p></div>
-      <div class="td" style="--pc:var(--s2)"><b>&lt;head&gt;</b><p>Cabeça: informações <u>sobre</u> a página, que não aparecem nela.</p></div>
-      <div class="td" style="--pc:var(--green-strong)"><b>&lt;body&gt;</b><p>Corpo: todo o conteúdo <u>visível</u> (textos, imagens, links…).</p></div>
+      <div class="td" style="--pc:var(--s2)"><b>&lt;head&gt; <span class="tr">(cabeça)</span></b><p>Informações <u>sobre</u> a página, que não aparecem nela.</p></div>
+      <div class="td" style="--pc:var(--green-strong)"><b>&lt;body&gt; <span class="tr">(corpo)</span></b><p>Todo o conteúdo <u>visível</u> (textos, imagens, links…).</p></div>
     </div>
   </div>
-  <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p>Resumo: <b>html</b> contém duas partes: <b>head</b> (bastidores) e <b>body</b> (palco).</p></div>
+  <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p>Resumo: <b>html</b> contém duas partes: <b>head</b> (cabeça), os bastidores, e <b>body</b> (corpo), o palco.</p></div>
 </div></section>
 
 <!-- 12 -->
 <section class="sec" id="head"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">12</span><h2>O elemento &lt;head&gt;</h2><p>Os bastidores da página: o que o navegador precisa saber, mas o visitante não vê.</p></div>
+  <div class="sec-head"><span class="sec-num">12</span><h2>O elemento &lt;head&gt; <span class="tr">(cabeça)</span></h2><p>Os bastidores da página: o que o navegador precisa saber, mas o visitante não vê.</p></div>
   <div class="two">
     <div class="code">
       <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>head.html</span></div>
@@ -1000,7 +1001,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 13 -->
 <section class="sec" id="body"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">13</span><h2>O elemento &lt;body&gt;</h2><p>O palco: tudo o que o visitante vê e usa fica aqui dentro.</p></div>
+  <div class="sec-head"><span class="sec-num">13</span><h2>O elemento &lt;body&gt; <span class="tr">(corpo)</span></h2><p>O palco: tudo o que o visitante vê e usa fica aqui dentro.</p></div>
   <div class="two">
     <div class="code">
       <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>body.html</span></div>
