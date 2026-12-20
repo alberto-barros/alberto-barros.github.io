@@ -766,6 +766,17 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 @keyframes netReqV{0%,3%{top:0;opacity:0}5%{opacity:1}23%{top:calc(100% - 30px);opacity:1}26%,100%{top:calc(100% - 30px);opacity:0}}
 @keyframes netResV{0%,51%{top:calc(100% - 30px);opacity:0}53%{opacity:1}72%{top:0;opacity:1}75%,100%{top:0;opacity:0}}
 @media(prefers-reduced-motion:reduce){.net *{animation:none!important}.net-page{opacity:1;transform:none}.net-wait{display:none}.net-caps p{position:static;opacity:1;margin-bottom:6px}.net-caps{min-height:0}.net-pk{opacity:1;position:static;transform:none;display:inline-block;margin:4px}.net-lane{height:auto;background:none}}
+
+/* fundo do topo: aurora suave (igual ao da Consultoria), sem bordas marcadas */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:0!important;background:linear-gradient(to bottom,var(--surface) 0,color-mix(in srgb,var(--surface) 70%,transparent) 8%,transparent 24%)!important}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,rgba(0,0,0,.3) 30%,#000 50%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 12%,rgba(0,0,0,.3) 30%,#000 50%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);
+  background:radial-gradient(46% 62% at 8% 22%,color-mix(in srgb,var(--green) 24%,transparent),transparent 70%),radial-gradient(38% 55% at 62% 12%,color-mix(in srgb,var(--s1) 18%,transparent),transparent 70%),radial-gradient(42% 60% at 94% 70%,color-mix(in srgb,var(--s3) 17%,transparent),transparent 72%),radial-gradient(34% 50% at 40% 95%,color-mix(in srgb,var(--s2) 14%,transparent),transparent 72%),radial-gradient(30% 45% at 78% 40%,color-mix(in srgb,var(--green) 14%,transparent),transparent 70%);
+  background-size:140% 140%;background-position:0% 0%;animation:auroraMove 22s ease-in-out infinite alternate}
+@keyframes auroraMove{0%{background-position:0% 0%}50%{background-position:60% 30%}100%{background-position:100% 60%}}
+.hero::after{display:none!important}
+.hero .wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 </style>
 </head>
 <body>
