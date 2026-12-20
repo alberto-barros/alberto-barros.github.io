@@ -675,6 +675,20 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 *,*::before,*::after{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0,"calt" 0!important}
 .tg-chip,.tg-k,.sec-num,kbd{letter-spacing:.02em}
 .tr{font-weight:600;color:var(--green-strong);font-size:.62em;letter-spacing:0;white-space:nowrap}.td b .tr{font-size:.85em;color:inherit;opacity:.8}
+
+/* desafio em vermelho (igual às aulas de Redes) */
+.desafio{--green:var(--red);--green-strong:var(--red);--mint:color-mix(in srgb,var(--red) 16%,var(--surface));--surface-2:color-mix(in srgb,var(--red) 7%,var(--surface));background:linear-gradient(180deg,color-mix(in srgb,var(--red) 6%,var(--bg)),var(--bg) 70%)!important;border-top:4px solid var(--red)}
+.desafio .step-n{background:linear-gradient(135deg,#E5484D,var(--red))!important;box-shadow:0 12px 26px -12px var(--red)!important}
+.desafio .browser{--green:#2F9E41;--green-strong:#1E7A30;--surface-2:#E7F5EA}
+.ch-banner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border:2px solid var(--red);border-radius:28px;padding:24px;margin-bottom:28px;box-shadow:0 30px 60px -36px var(--red);background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--red) 18%,transparent) 1px,transparent 1.5px) 0 0/20px 20px,linear-gradient(135deg,color-mix(in srgb,var(--red) 14%,var(--surface)),var(--surface) 70%)}
+.ch-banner .ico{width:60px;height:60px;border-radius:18px;background:var(--red);color:#fff;display:grid;place-items:center}
+.ch-banner .ico svg{width:32px;height:32px}
+.ch-banner .sec-num{color:var(--red)}
+.ch-banner h2{color:var(--red);margin-top:6px}
+.ch-banner p{color:var(--muted);margin-top:8px;max-width:70ch}
+.desafio .sec-head h2::after{background:var(--red)}
+#checklist-sec{padding-top:40px}
+@media(max-width:600px){.ch-banner{grid-template-columns:1fr;padding:18px}}
 </style>
 </head>
 <body>
@@ -698,7 +712,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
       <a href="#vscode"><b>09</b>Instalar o VS Code</a>
       <a href="#mdn"><b>10</b>MDN Mozilla</a>
       <a href="#estrutura"><b>11</b>Estrutura básica</a>
-      <a href="#boas-praticas"><b>14</b>Boas práticas</a><a href="#ola-mundo"><b>15</b>Primeira página: Olá Mundo!</a></div>
+      <a href="#boas-praticas"><b>14</b>Boas práticas</a><a href="#ola-mundo"><b>15</b>Primeira página: Olá Mundo!</a><a href="#desafio"><b>16</b>Desafio: página da Mozilla</a></div>
   </div>
 </nav>
 
@@ -1073,8 +1087,19 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
   <ol class="steps" style="margin-top:28px">
     <li class="step"><div class="step-n">4</div><div class="step-body"><h3>Salve e abra no navegador</h3><p><kbd>Ctrl</kbd>+<kbd>S</kbd> e depois <b>Open with Live Server</b> (ou dois cliques no arquivo).</p></div></li>
   </ol>
-  <h3 style="margin:40px 0 6px">Desafio: crie uma segunda página, a página da Mozilla</h3>
-  <p style="margin:0 0 14px;color:var(--muted)">Agora que você fez a primeira, crie outra parecida com a página de exemplo da MDN (<a href="https://mdn.github.io/beginner-html-site/" target="_blank" rel="noopener">mdn.github.io/beginner-html-site</a>), aqui traduzida para o português.</p>
+  <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p><b>Boa prática:</b> páginas modernas começam com <code>&lt;!DOCTYPE html&gt;</code>, usam <code>&lt;html lang="pt-br"&gt;</code> e <code>&lt;meta charset="utf-8"&gt;</code> no <code>head</code> (veja a seção 11). O modelo acima é o mínimo para entender a estrutura.</p></div>
+</div></section>
+
+<section class="sec desafio" id="desafio"><div class="wrap">
+  <div class="ch-banner">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg></div>
+    <div>
+      <span class="sec-num">Desafio · Segunda página</span>
+      <h2>Crie a página da Mozilla</h2>
+      <p>Hora de praticar sozinho: reproduza, em HTML, uma página parecida com a de exemplo da MDN, aqui traduzida para o português.</p>
+    </div>
+  </div>
+  <p class="big" style="margin:0 0 22px">Agora que você fez a primeira, crie outra parecida com a página de exemplo da MDN (<a href="https://mdn.github.io/beginner-html-site/" target="_blank" rel="noopener">mdn.github.io/beginner-html-site</a>), aqui traduzida para o português.</p>
   <ol class="steps">
     <li class="step"><div class="step-n">1</div><div class="step-body"><h3>Crie a pasta <code>images</code></h3><p>Dentro de <code>curso-html</code>, crie uma pasta chamada <code>images</code> e salve nela a <a href="https://mdn.github.io/beginner-html-site/images/firefox-icon.png" target="_blank" rel="noopener">imagem do Firefox</a> com o nome <code>firefox-icon.png</code>.</p></div></li>
     <li class="step"><div class="step-n">2</div><div class="step-body"><h3>Crie o arquivo <code>mozilla.html</code></h3><p>Novo arquivo → nome <code>mozilla.html</code>, na mesma pasta do <code>index.html</code>.</p></div></li>
@@ -1088,6 +1113,9 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
   <ol class="steps" style="margin-top:28px">
     <li class="step"><div class="step-n">4</div><div class="step-body"><h3>Salve e abra no navegador</h3><p><kbd>Ctrl</kbd>+<kbd>S</kbd> e depois <b>Open with Live Server</b>. Compare com a página de exemplo e depois marque o desafio no checklist abaixo.</p></div></li>
   </ol>
+</div></section>
+
+<section class="sec" id="checklist-sec"><div class="wrap">
   <h3 style="margin:34px 0 4px">Checklist: desafios para praticar</h3>
   <div class="ck-card" id="checklist">
     <div class="prog-head"><b class="ck-title">Progresso</b><p id="prog-txt"><b>0 de 6</b> concluídos</p></div>
@@ -1102,8 +1130,8 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
     <p class="pt-sub">Você concluiu todos os desafios.</p>
     <span class="pt-star s1">★</span><span class="pt-star s2">★</span><span class="pt-star s3">★</span>
   </div>
-  <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p><b>Boa prática:</b> páginas modernas começam com <code>&lt;!DOCTYPE html&gt;</code>, usam <code>&lt;html lang="pt-br"&gt;</code> e <code>&lt;meta charset="utf-8"&gt;</code> no <code>head</code> (veja a seção 11). O modelo acima é o mínimo para entender a estrutura.</p></div>
 </div></section>
+
 
 </main>
 
