@@ -92,7 +92,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .vsc-side .fold{padding:2px 12px;font-weight:700;font-size:.66rem}
 .vsc-side .file{padding:3px 12px 3px 24px;color:#ccc;white-space:nowrap}
 .vsc-side .file.on{background:#37373d;color:#fff}
-.vsc-side em,.vsc-tabs em{font-style:normal;font:700 .6rem var(--f-mono);color:#e37933;margin-right:4px}
+.vsc-side em,.vsc-tabs em{font-style:normal;font:700 .6rem var(--f-mono);color:#4DC262;margin-right:4px}
 .vsc-main{display:grid;grid-template-rows:auto 1fr;min-width:0;background:#1e1e1e}
 .vsc-tabs{background:#252526;display:flex}
 .vsc-tabs span{background:#1e1e1e;color:#fff;font-size:.72rem;padding:8px 14px;border-top:2px solid #007acc;white-space:nowrap}
@@ -149,10 +149,10 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 @media(prefers-reduced-motion:reduce){.osi .layer.hl .ln{animation:none}}
 
 /* tags: destaque laranja */
-.or{color:#E8710A}
-.sec-num.or{color:#E8710A}
-#tag .sec-head h2::after{background:linear-gradient(90deg,#E8710A,#F5A524)}
-code.orc{background:#FFF0DC;color:#C45A00}
+.or{color:var(--green)}
+.sec-num.or{color:var(--green)}
+#tag .sec-head h2::after{background:linear-gradient(90deg,var(--green-strong),#4DC262)}
+code.orc{background:var(--mint);color:var(--green-strong)}
 .ot{color:#7DD3FC}
 .tag-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .tag-top>*{min-width:0}
@@ -168,7 +168,7 @@ code.orc{background:#FFF0DC;color:#C45A00}
 .empty-box p{color:var(--muted);font-size:.95rem}
 .empty-box code.orc{background:var(--mint);color:var(--green-strong)}
 .tag-h{margin:38px 0 16px;font-size:1.1rem;display:flex;align-items:center;gap:10px}
-.tag-h::before{content:"";width:18px;height:4px;border-radius:4px;background:#E8710A}
+.tag-h::before{content:"";width:18px;height:4px;border-radius:4px;background:var(--green)}
 .tg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tg{--tc:#E8710A;position:relative;overflow:hidden;display:grid;align-content:start;background:var(--surface);border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));border-radius:22px;box-shadow:0 1px 0 #fff inset,0 18px 34px -26px var(--tc);transition:transform .25s,border-color .25s,box-shadow .25s}
 .tg::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#fff));z-index:1}
