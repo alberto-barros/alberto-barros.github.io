@@ -487,9 +487,16 @@ img,svg,video,iframe{max-width:100%}
  .hero h1{font-size:clamp(2.1rem,11vw,2.8rem)}
  .tmenu{right:8px;left:8px;width:auto}
  .bcard{padding:16px}
- footer .wrap{justify-content:center;text-align:center}
 }
 @media(max-width:380px){.tb-brand .mark{height:34px}.topnav .ghost .tb-lbl{display:none}}
+/* rodapé: logomarca maior de um lado, texto do outro */
+footer .wrap{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:20px}
+footer .wrap>span{margin-left:auto;text-align:right;font-size:.95rem;line-height:1.35}
+.foot-brand svg,.foot-brand .mark{height:64px;width:auto;flex:none}
+.foot-brand.tb-brand .inst b{font-size:1.05rem}
+.foot-brand.tb-brand .inst span{font-size:.85rem}
+@media(max-width:720px){footer .wrap{gap:12px}footer .wrap>span{font-size:.8rem}.foot-brand svg,.foot-brand .mark{height:48px}.foot-brand.tb-brand .inst b{font-size:.85rem}.foot-brand.tb-brand .inst span{font-size:.7rem}}
+@media(max-width:480px){footer .wrap>span{font-size:.72rem;max-width:42%}.foot-brand svg,.foot-brand .mark{height:40px}}
 </style>
 </head>
 <body>
