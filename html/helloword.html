@@ -777,6 +777,16 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 .hero::after{display:none!important}
 .hero .wrap{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+/* aurora do topo mais visível: verde à esquerda; laranja e azul do lado da janela */
+.hero::before{background:
+  radial-gradient(42% 60% at 5% 22%,color-mix(in srgb,var(--green) 40%,transparent),transparent 70%),
+  radial-gradient(34% 52% at 26% 62%,color-mix(in srgb,var(--green) 26%,transparent),transparent 72%),
+  radial-gradient(40% 64% at 56% 50%,color-mix(in srgb,#F5A524 52%,transparent),transparent 72%),
+  radial-gradient(34% 56% at 66% 12%,color-mix(in srgb,var(--s1) 46%,transparent),transparent 72%),
+  radial-gradient(30% 48% at 66% 70%,color-mix(in srgb,var(--s1) 40%,transparent),transparent 70%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 14%,#000 34%,#000 66%,rgba(0,0,0,.5) 80%,transparent 97%)!important;mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 14%,#000 34%,#000 66%,rgba(0,0,0,.5) 80%,transparent 97%)!important;
+  background-size:140% 140%!important}
 </style>
 </head>
 <body>
