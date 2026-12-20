@@ -607,6 +607,22 @@ body{background:var(--bg);color:var(--ink)}
 @keyframes yrShine{to{transform:translateX(120%)}}
 @media(hover:none){.osi .layer:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.osi .layer,.osi .layer .ln{transition:none}.osi .layer:hover,.osi .layer:hover .ln{transform:none}.osi .layer:hover .ln::before,.osi .layer:hover .ln::after{animation:none}}
+/* navegadores: sem quadro, com efeito no ícone */
+.browsers .bcard,.browsers .bcard:hover{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;padding:8px 6px;gap:6px}
+.browsers .bcard::before,.browsers .bcard::after{display:none!important}
+.bcard .logo{width:108px;height:108px;margin-bottom:6px;cursor:pointer;border-radius:50%;transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.bcard .logo::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c1) 38%,transparent),transparent 68%);opacity:0;transform:scale(.6);transition:opacity .35s,transform .45s;z-index:-1}
+.bcard .logo::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--c1);opacity:0;pointer-events:none}
+.bcard .logo:hover{transform:translateY(-8px)}
+.bcard .logo:hover::before{opacity:1;transform:scale(1.35)}
+.bcard .logo:hover::after{animation:brRing 1s ease-out infinite}
+.bcard .logo:hover img{animation:none;transform:scale(1.25) rotate(-8deg);filter:drop-shadow(0 18px 16px color-mix(in srgb,var(--c1) 55%,transparent)) saturate(1.15)}
+.bcard .logo.fb::after{opacity:0}
+.bcard h3{transition:color .25s,transform .25s}
+.bcard:hover h3{color:var(--c1);transform:scale(1.06)}
+@keyframes brRing{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){.bcard .logo,.bcard .logo img{transition:none}.bcard .logo:hover,.bcard .logo:hover img{transform:none}.bcard .logo:hover::after{animation:none}}
+.browsers{padding-top:22px;row-gap:20px}
 </style>
 </head>
 <body>
