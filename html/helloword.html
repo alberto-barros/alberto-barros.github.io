@@ -623,6 +623,8 @@ body{background:var(--bg);color:var(--ink)}
 @keyframes brRing{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.bcard .logo,.bcard .logo img{transition:none}.bcard .logo:hover,.bcard .logo:hover img{transform:none}.bcard .logo:hover::after{animation:none}}
 .browsers{padding-top:22px;row-gap:20px}
+.chip{cursor:default;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.chip:hover{background:linear-gradient(135deg,#3DB04F,var(--green-strong));color:#fff;border-color:var(--green-strong);transform:translateY(-3px);box-shadow:0 12px 20px -10px var(--green-strong)}
 </style>
 </head>
 <body>
