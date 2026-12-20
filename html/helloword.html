@@ -678,7 +678,9 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 /* desafio em vermelho (igual às aulas de Redes) */
 .desafio{--green:var(--red);--green-strong:var(--red);--mint:color-mix(in srgb,var(--red) 16%,var(--surface));--surface-2:color-mix(in srgb,var(--red) 7%,var(--surface));background:linear-gradient(180deg,color-mix(in srgb,var(--red) 6%,var(--bg)),var(--bg) 70%)!important;border-top:4px solid var(--red)}
-.desafio .step-n{background:linear-gradient(135deg,#E5484D,var(--red))!important;box-shadow:0 12px 26px -12px var(--red)!important}
+#desafio .step-n{position:relative;overflow:hidden;background:linear-gradient(160deg,#FF7A7E 0%,#E5484D 42%,#B3141A 100%)!important;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(90,0,4,.3),0 5px 0 #8E0F14,0 14px 22px -8px rgba(200,25,30,.55)!important;text-shadow:0 2px 2px rgba(60,0,3,.45);transition:transform .2s,box-shadow .2s}
+#desafio .step-n::before{content:"";position:absolute;left:5px;right:5px;top:3px;height:45%;border-radius:12px 12px 20px 20px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+#desafio .step:hover .step-n{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(90,0,4,.3),0 7px 0 #8E0F14,0 18px 26px -8px rgba(200,25,30,.6)!important}
 .desafio .browser{--green:#2F9E41;--green-strong:#1E7A30;--surface-2:#E7F5EA}
 .ch-banner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border:2px solid var(--red);border-radius:28px;padding:24px;margin-bottom:28px;box-shadow:0 30px 60px -36px var(--red);background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--red) 18%,transparent) 1px,transparent 1.5px) 0 0/20px 20px,linear-gradient(135deg,color-mix(in srgb,var(--red) 14%,var(--surface)),var(--surface) 70%)}
 .ch-banner .ico{width:60px;height:60px;border-radius:18px;background:var(--red);color:#fff;display:grid;place-items:center}
