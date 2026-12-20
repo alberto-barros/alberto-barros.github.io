@@ -590,6 +590,8 @@ body{background:var(--bg);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.parts-tg .tg-chip{animation:none}}
 .tg dt,.tg dd{display:flex;align-items:center;min-height:38px;line-height:1.3}
 .tg dd{justify-content:flex-end}
+.three-tg{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.three-tg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -657,10 +659,10 @@ body{background:var(--bg);color:var(--ink)}
       <p>Pense numa casa: o HTML é a <b>estrutura</b> (paredes e cômodos), o CSS é a <b>decoração</b> e o JavaScript é a <b>parte elétrica</b> que faz as coisas funcionarem.</p>
     </div>
   </div>
-  <div class="why trio" style="margin-top:22px">
-    <div class="ben" style="--bc:var(--s1)"><div class="ico">HTML</div><h3>HTML · estrutura</h3><p>O conteúdo e o que cada pedaço significa.</p></div>
-    <div class="ben" style="--bc:var(--s4)"><div class="ico">CSS</div><h3>CSS · aparência</h3><p>Cores, fontes, espaçamentos e layout.</p></div>
-    <div class="ben" style="--bc:var(--s2)"><div class="ico">JS</div><h3>JavaScript · comportamento</h3><p>Interações, animações e lógica.</p></div>
+  <div class="tg-grid parts-tg three-tg" style="margin-top:22px">
+    <div class="tg" style="--tc:#1C7EC0"><div class="tg-top"><div class="tg-chip">HTML</div><span class="tg-k">estrutura</span></div><div class="tg-body"><h3>HTML · estrutura</h3><p>O conteúdo e o que cada pedaço significa.</p><dl><dt>Papel</dt><dd>esqueleto</dd><dt>Exemplo</dt><dd>&lt;p&gt;, &lt;h1&gt;</dd></dl></div></div>
+    <div class="tg" style="--tc:#D1407A"><div class="tg-top"><div class="tg-chip">CSS</div><span class="tg-k">aparência</span></div><div class="tg-body"><h3>CSS · aparência</h3><p>Cores, fontes, espaçamentos e layout.</p><dl><dt>Papel</dt><dd>visual</dd><dt>Exemplo</dt><dd>color, margin</dd></dl></div></div>
+    <div class="tg" style="--tc:#C98204"><div class="tg-top"><div class="tg-chip">JS</div><span class="tg-k">comportamento</span></div><div class="tg-body"><h3>JavaScript · comportamento</h3><p>Interações, animações e lógica.</p><dl><dt>Papel</dt><dd>ações</dd><dt>Exemplo</dt><dd>clique, menu</dd></dl></div></div>
   </div>
 </div></section>
 
