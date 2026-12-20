@@ -574,6 +574,8 @@ footer .wrap>span{margin-left:auto;text-align:right;font-size:.95rem;line-height
 @media(prefers-reduced-motion:reduce){.sim .pane::after,.sim-src div.read::after,.tree .node:last-child{animation:none!important}}
 html{color-scheme:only light;background:#F3F9F4}
 body{background:var(--bg);color:var(--ink)}
+.sim-count{margin-left:auto;font:700 .9rem var(--f-body);color:var(--green-strong);background:var(--mint);padding:7px 14px;border-radius:999px}
+.sim-ctl .btn{padding:12px 24px;font-size:1rem}
 </style>
 </head>
 <body>
@@ -791,14 +793,10 @@ body{background:var(--bg);color:var(--ink)}
 
 <!-- 08 -->
 <section class="sec" id="animacao"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">08</span><h2>Como o navegador entende o HTML e monta a página</h2><p>O navegador lê o código <b>de cima para baixo</b>, linha por linha, e vai construindo uma árvore de elementos chamada <b>DOM</b>. Aperte <b>Reproduzir</b> e acompanhe.</p></div>
+  <div class="sec-head"><span class="sec-num">08</span><h2>Como o navegador entende o HTML e monta a página</h2><p>O navegador lê o código <b>de cima para baixo</b>, linha por linha, e vai construindo uma árvore de elementos chamada <b>DOM</b>. Clique em <b>Próximo passo</b> e acompanhe cada etapa.</p></div>
   <div class="sim-ctl">
-    <button class="btn" id="simPlay">▶ Reproduzir</button>
-    <button class="btn ghost" id="simStep">Próximo passo</button>
-    <button class="btn ghost" id="simReset">↺ Reiniciar</button>
-    <label>Velocidade
-      <select id="simSpeed"><option value="1800">Lenta</option><option value="1100" selected>Normal</option><option value="600">Rápida</option></select>
-    </label>
+    <button class="btn" id="simStep">Próximo passo →</button>
+    <span class="sim-count" id="simCount">Passo 0 de 8</span>
   </div>
   <div class="sim">
     <div class="pane p-a"><h3><b>1</b><span>Código HTML recebido<small>O texto que o navegador baixou</small></span></h3>
@@ -817,7 +815,7 @@ body{background:var(--bg);color:var(--ink)}
   </div>
   <div class="statusbar" style="flex-wrap:wrap">
     <span class="pill" id="simPill">Aguardando</span>
-    <p id="simMsg" style="flex:1;min-width:220px">Aperte “Reproduzir” para ver o navegador trabalhando.</p>
+    <p id="simMsg" style="flex:1;min-width:220px">Clique em “Próximo passo” para ver o navegador trabalhando.</p>
     <div class="prog" style="flex-basis:100%"><i id="simProg"></i></div>
   </div>
   <div class="why trio" style="margin-top:22px">
@@ -1036,7 +1034,7 @@ document.getElementById('ck-reset').addEventListener('click',function(){bx.forEa
   const lines=[...document.querySelectorAll('#simSrc div')];
   const tree=document.getElementById('simTree'),view=document.getElementById('simView'),tab=document.getElementById('simTab');
   const pill=document.getElementById('simPill'),msg=document.getElementById('simMsg'),prog=document.getElementById('simProg');
-  const play=document.getElementById('simPlay'),stepB=document.getElementById('simStep'),reset=document.getElementById('simReset'),speed=document.getElementById('simSpeed');
+  const stepB=document.getElementById('simStep'),count=document.getElementById('simCount');
   const steps=[
     {n:[['<html>',0]],m:'Lê <html>: cria o nó raiz da árvore. Tudo ficará dentro dele.'},
     {n:[['<head>',1]],m:'Lê <head>: cria o nó “head”, filho de html. Aqui ficam informações da página.'},
@@ -1047,8 +1045,8 @@ document.getElementById('ck-reset').addEventListener('click',function(){bx.forEa
     {n:[],m:'Lê </body>: o corpo foi fechado.'},
     {n:[],m:'Lê </html>: fim do documento. A árvore DOM está completa e a página foi renderizada!',done:true}
   ];
-  let i=0,timer=null;
-  function clear(){tree.innerHTML='<span class="empty">A árvore aparece aqui conforme o navegador lê o código.</span>';view.innerHTML='<span class="shot-empty">Página em branco…</span>';tab.textContent='Nova guia';tab.className='tab empty';lines.forEach(l=>l.className='');pill.textContent='Aguardando';pill.className='pill';msg.textContent='Aperte “Reproduzir” para ver o navegador trabalhando.';prog.style.width='0';i=0}
+  let i=0;
+  function clear(){tree.innerHTML='<span class="empty">A árvore aparece aqui conforme o navegador lê o código.</span>';view.innerHTML='<span class="shot-empty">Página em branco…</span>';tab.textContent='Nova guia';tab.className='tab empty';lines.forEach(l=>l.className='');pill.textContent='Aguardando';pill.className='pill';msg.textContent='Clique em “Próximo passo” para ver o navegador trabalhando.';prog.style.width='0';i=0}
   function doStep(){
     if(i>=steps.length)return false;
     const s=steps[i];
@@ -1063,13 +1061,9 @@ document.getElementById('ck-reset').addEventListener('click',function(){bx.forEa
     if(s.done)lines.forEach(l=>l.className='done');
     return i<steps.length;
   }
-  function stop(){clearInterval(timer);timer=null;play.textContent='▶ Reproduzir';play.disabled=false}
-  function run(){ if(i>=steps.length)clear(); play.textContent='⏸ Pausar';
-    doStep();timer=setInterval(()=>{if(!doStep())stop()},+speed.value)}
-  play.addEventListener('click',()=>{timer?stop():run()});
-  stepB.addEventListener('click',()=>{stop();if(i>=steps.length)clear();doStep()});
-  reset.addEventListener('click',()=>{stop();clear()});
-  speed.addEventListener('change',()=>{if(timer){clearInterval(timer);timer=setInterval(()=>{if(!doStep())stop()},+speed.value)}});
+  function label(){stepB.textContent=i>=steps.length?'↺ Recomeçar':'Próximo passo →';count.textContent='Passo '+i+' de '+steps.length}
+  stepB.addEventListener('click',()=>{if(i>=steps.length){clear();label();return}doStep();label()});
+  label();
 })();
 </script>
 </body>
