@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HTML e CSS · IFSC Garopaba</title>
 <meta name="description" content="Guia de estudo interativo de HTML e CSS.">
@@ -17,7 +19,10 @@
   --h-strong:#0A1428;--h-top:#FFE2C2;--h-white:#FFFFFF;--h-mesh:.6;--h-dot:rgba(15,27,51,.14);--h-g1:#F57C00;--h-g2:#8B6CF0;--h-cable:#BCCDEA;--h-edge:#F3E2D0;--h-stand:#A7B6D2;--h-floor:rgba(15,27,51,.07);
   --font-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
+html{color-scheme:light only;background:#FFF4E8;color:#0F1B33}
 :root{color-scheme:light only}
+@media (prefers-color-scheme:dark){html,body{background:#FFF4E8;color:#0F1B33;color-scheme:light only}}
+@media (max-width:560px){.hero .wrap{padding-block:36px 44px}.head{margin-bottom:24px}section{padding-block:48px 8px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -223,48 +228,48 @@ footer .fb svg{height:26px;width:auto}
       <p>Uma trilha para aprender a construir sites: a estrutura da página com HTML e a aparência com CSS.</p>
     </div>
     <figure class="net" aria-label="Animação: um site sendo construído, com o código HTML e CSS de um lado e o resultado no navegador do outro">
-      <svg viewBox="0 -10 420 230" class="net-svg" aria-hidden="true">
+      <svg viewBox="0 -10 420 270" class="net-svg" aria-hidden="true">
         <defs>
           <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F28C28"/><stop offset="1" stop-color="#8B6CF0"/></linearGradient>
-          <clipPath id="winclip"><rect x="0" y="0" width="400" height="190" rx="12"/></clipPath>
+          <clipPath id="winclip"><rect x="0" y="0" width="400" height="250" rx="12"/></clipPath>
         </defs>
         <g class="pc" transform="translate(10 0)">
           <g clip-path="url(#winclip)">
-            <rect width="400" height="190" fill="#fff"/>
+            <rect width="400" height="250" fill="#fff"/>
             <!-- barra de título -->
             <rect width="400" height="18" fill="#FFF0E0"/>
             <circle cx="9" cy="9" r="2.5" fill="#FF6B6F"/><circle cx="17" cy="9" r="2.5" fill="#FFC857"/><circle cx="25" cy="9" r="2.5" fill="#5ED38A"/>
             <rect x="208" y="3" width="184" height="12" rx="6" fill="#fff"/>
             <text x="216" y="11.6" font-family="JetBrains Mono,monospace" font-size="6.4" fill="#3A4A68">https://meusite.com.br</text>
             <!-- editor -->
-            <rect x="0" y="18" width="196" height="172" fill="#2B1A0E"/>
+            <rect x="0" y="18" width="196" height="232" fill="#2B1A0E"/>
             <rect x="0" y="18" width="196" height="16" fill="#1F1209"/>
             <text id="tabh" class="tab" x="12" y="29" font-family="JetBrains Mono,monospace" font-size="6.8" fill="#fff">index.html</text>
             <text id="tabc" class="tab" x="76" y="29" font-family="JetBrains Mono,monospace" font-size="6.8" fill="#5C6C88">style.css</text>
             <rect id="tabline" x="8" y="32" width="46" height="2" rx="1" fill="#F28C28" style="transition:x .3s,fill .3s"/>
             <g font-family="JetBrains Mono,monospace" font-size="7.6">
-              <text id="ln0" x="12" y="52"></text>
-              <text id="ln1" x="12" y="68"></text>
-              <text id="ln2" x="12" y="84"></text>
-              <text id="ln3" x="12" y="100"></text>
-              <rect id="caret" x="12" y="45" width="4" height="9" fill="#FFC58A" class="caret"/>
+              <text id="ln0" x="12" y="56"></text>
+              <text id="ln1" x="12" y="78"></text>
+              <text id="ln2" x="12" y="100"></text>
+              <text id="ln3" x="12" y="122"></text>
+              <rect id="caret" x="12" y="49" width="4" height="9" fill="#FFC58A" class="caret"/>
             </g>
             <!-- divisor -->
-            <rect x="196" y="18" width="1" height="172" fill="#F3E2D0"/>
+            <rect x="196" y="18" width="1" height="232" fill="#F3E2D0"/>
             <!-- navegador / resultado -->
-            <rect id="pbg" x="197" y="18" width="203" height="172" fill="#fff" style="transition:fill .5s"/>
-            <text id="ph1" x="210" y="50" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#000" opacity="0" style="transition:opacity .35s,fill .5s">Meu site</text>
-            <text id="pp" x="210" y="68" font-family="Georgia,serif" font-size="7.6" fill="#000" opacity="0" style="transition:opacity .35s,fill .5s">Olá, bem-vindo ao meu site!</text>
+            <rect id="pbg" x="197" y="18" width="203" height="232" fill="#fff" style="transition:fill .5s"/>
+            <text id="ph1" x="210" y="56" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#000" opacity="0" style="transition:opacity .35s,fill .5s">Meu site</text>
+            <text id="pp" x="210" y="76" font-family="Georgia,serif" font-size="7.6" fill="#000" opacity="0" style="transition:opacity .35s,fill .5s">Olá, bem-vindo ao meu site!</text>
             <g id="pimg" opacity="0" style="transition:opacity .35s">
-              <rect id="pimgr" x="210" y="80" width="176" height="58" rx="0" fill="#fff" stroke="#8A94A8" stroke-width="1" style="transition:fill .5s,rx .5s,stroke .5s"/>
-              <text id="pimgt" x="298" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#8A94A8" style="transition:fill .5s">foto.jpg</text>
+              <rect id="pimgr" x="210" y="92" width="176" height="84" rx="0" fill="#fff" stroke="#8A94A8" stroke-width="1" style="transition:fill .5s,rx .5s,stroke .5s"/>
+              <text id="pimgt" x="298" y="137" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#8A94A8" style="transition:fill .5s">foto.jpg</text>
             </g>
             <g id="pbtn" opacity="0" style="transition:opacity .35s">
-              <rect id="pbtnr" x="210" y="148" width="62" height="20" rx="2" fill="#EEE" stroke="#8A94A8" style="transition:fill .5s,rx .5s,stroke .5s"/>
-              <text id="pbtnt" x="241" y="161.3" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#000" style="transition:fill .5s">Entrar</text>
+              <rect id="pbtnr" x="210" y="196" width="62" height="20" rx="2" fill="#EEE" stroke="#8A94A8" style="transition:fill .5s,rx .5s,stroke .5s"/>
+              <text id="pbtnt" x="241" y="209.3" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#000" style="transition:fill .5s">Entrar</text>
             </g>
           </g>
-          <rect x="0" y="0" width="400" height="190" rx="12" fill="none" stroke="#3A2514" stroke-width="3"/>
+          <rect x="0" y="0" width="400" height="250" rx="12" fill="none" stroke="#3A2514" stroke-width="3"/>
         </g>
       </svg>
       <div class="net-info" aria-hidden="true">
@@ -340,17 +345,17 @@ function tab(which){
 }
 async function typeLine(i,item,sp=55){
   const el=lines[i];el.setAttribute('fill',item.c);el.textContent='';
-  caret.setAttribute('y',45+16*i);
+  caret.setAttribute('y',49+22*i);
   for(const ch of item.t){el.textContent+=ch;caret.setAttribute('x',12+el.getComputedTextLength()+1);await gate(sp)}
   await gate(250);item.run();await gate(500);
 }
 async function build(){
-  reset();tab('h');caret.setAttribute('x',12);caret.setAttribute('y',45);
+  reset();tab('h');caret.setAttribute('x',12);caret.setAttribute('y',49);
   cap('1 · Escrevendo a estrutura com HTML…');
   for(let i=0;i<HTML.length;i++)await typeLine(i,HTML[i]);
   await gate(900);
   cap('2 · Dando estilo com CSS…');
-  lines.forEach(l=>l.textContent='');tab('c');caret.setAttribute('y',45);caret.setAttribute('x',12);
+  lines.forEach(l=>l.textContent='');tab('c');caret.setAttribute('y',49);caret.setAttribute('x',12);
   await gate(500);
   for(let i=0;i<CSS.length;i++)await typeLine(i,CSS[i],45);
   cap('3 · Site pronto no navegador');
