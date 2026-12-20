@@ -692,6 +692,12 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 #checklist-sec{padding-top:40px}
 @media(max-width:600px){.ch-banner{grid-template-columns:1fr;padding:18px}}
 .portrait img{filter:grayscale(1) contrast(1.06)}
+
+#simSrc{display:block;white-space:normal!important;word-break:normal;overflow-wrap:anywhere;overflow-x:hidden;padding:16px 16px!important;line-height:2.2!important;font-size:.82rem;letter-spacing:0!important;color:#E8F2EC}
+#simSrc span{padding:3px 0;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#E8F2EC;transition:background .3s,color .3s,box-shadow .3s}
+#simSrc span.done{color:#7FA68C}
+#simSrc span.read{background:linear-gradient(90deg,color-mix(in srgb,var(--s1) 70%,#000),color-mix(in srgb,var(--s1) 35%,#000));color:#fff;font-weight:700;box-shadow:0 0 0 1px #7DD3FC,0 0 18px -2px color-mix(in srgb,var(--s1) 80%,transparent)}
+.sim-note{margin:0;padding:10px 14px 12px;background:#06100A;color:#8FB39A;font-size:.78rem;line-height:1.5;border-top:1px solid rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -916,7 +922,8 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
   </div>
   <div class="sim">
     <div class="pane p-a"><h3><b>1</b><span>Código HTML recebido<small>O texto que o navegador baixou</small></span></h3>
-      <pre class="sim-src" id="simSrc"><div>&lt;html&gt;</div><div>  &lt;head&gt;</div><div>    &lt;title&gt;Título da minha página&lt;/title&gt;</div><div>  &lt;/head&gt;</div><div>  &lt;body&gt;</div><div>    &lt;p&gt;Olá Mundo!&lt;/p&gt;</div><div>  &lt;/body&gt;</div><div>&lt;/html&gt;</div></pre>
+      <pre class="sim-src" id="simSrc"><span>&lt;html&gt;</span><span>&lt;head&gt;</span><span>&lt;title&gt;Título da minha página&lt;/title&gt;</span><span>&lt;/head&gt;</span><span>&lt;body&gt;</span><span>&lt;p&gt;Olá Mundo!&lt;/p&gt;</span><span>&lt;/body&gt;</span><span>&lt;/html&gt;</span></pre>
+      <p class="sim-note">É assim que o navegador recebe o código: tudo em sequência, sem quebras de linha nem recuos. Ele lê um trecho de cada vez.</p>
     </div>
     <div class="pane p-b"><h3><b>2</b><span>Árvore DOM<small>O que ele guarda na memória</small></span></h3>
       <div class="tree" id="simTree"><span class="empty">A árvore aparece aqui conforme o navegador lê o código.</span></div>
@@ -1192,7 +1199,7 @@ bx.forEach(function(c){c.addEventListener('change',up)});
 document.getElementById('ck-reset').addEventListener('click',function(){bx.forEach(function(c){c.checked=false});up()});up();})();
 /* animação do navegador */
 (function(){
-  const lines=[...document.querySelectorAll('#simSrc div')];
+  const lines=[...document.querySelectorAll('#simSrc span')];
   const tree=document.getElementById('simTree'),view=document.getElementById('simView'),tab=document.getElementById('simTab');
   const pill=document.getElementById('simPill'),msg=document.getElementById('simMsg'),prog=document.getElementById('simProg');
   const stepB=document.getElementById('simStep'),count=document.getElementById('simCount');
@@ -1217,7 +1224,7 @@ document.getElementById('ck-reset').addEventListener('click',function(){bx.forEa
     s.n.forEach(([t,d,tx])=>{const e=document.createElement('div');e.className='node'+(tx?' tx':'')+(d===0?' root':'');e.style.setProperty('--d',d);e.textContent=t;tree.appendChild(e)});
     if(s.tab){tab.textContent='Título da minha página';tab.className='tab'}
     if(s.view){view.innerHTML='<p>Olá Mundo!</p>'}
-    pill.textContent=s.done?'Concluído':'Lendo linha '+(i+1);pill.className='pill'+(s.done?' ok':'');
+    pill.textContent=s.done?'Concluído':'Lendo trecho '+(i+1);pill.className='pill'+(s.done?' ok':'');
     msg.textContent=s.m;i++;prog.style.width=(i/steps.length*100)+'%';
     if(s.done)lines.forEach(l=>l.className='done');
     return i<steps.length;
