@@ -578,6 +578,18 @@ body{background:var(--bg);color:var(--ink)}
 .sim-ctl .btn[disabled]{opacity:.4;cursor:not-allowed}
 .sim-count{margin-left:auto;font:700 .9rem var(--f-body);color:var(--green-strong);background:var(--mint);padding:7px 14px;border-radius:999px}
 .sim-ctl .btn{padding:12px 24px;font-size:1rem}
+.parts-tg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.parts-tg .tg-chip{font-size:1.15rem;min-width:70px;text-align:center}
+.parts-tg .tg h3{font-size:1.2rem}
+.parts-tg .tg p code{background:color-mix(in srgb,var(--tc) 12%,var(--surface));color:var(--tc);padding:1px 6px;border-radius:6px}
+.parts-tg .tg-chip{animation:chipFloat 3.2s ease-in-out infinite}
+.parts-tg .tg:nth-child(2) .tg-chip{animation-delay:-.8s}.parts-tg .tg:nth-child(3) .tg-chip{animation-delay:-1.6s}.parts-tg .tg:nth-child(4) .tg-chip{animation-delay:-2.4s}
+@keyframes chipFloat{50%{transform:translateY(-5px)}}
+.parts-tg .tg:hover .tg-chip{animation-play-state:paused}
+@media(max-width:700px){.parts-tg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.parts-tg .tg-chip{animation:none}}
+.tg dt,.tg dd{display:flex;align-items:center;min-height:38px;line-height:1.3}
+.tg dd{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -731,11 +743,11 @@ body{background:var(--bg);color:var(--ink)}
     </div>
     <div class="anat-brace">4 · O elemento completo</div>
   </div>
-  <div class="why parts4">
-    <div class="ben" style="--bc:var(--s1)"><div class="ico">&lt;p&gt;</div><h3>Tag de abertura</h3><p>O nome do elemento entre sinais de menor e maior. Indica onde o elemento começa.</p></div>
-    <div class="ben" style="--bc:var(--s2)"><div class="ico">abc</div><h3>Conteúdo</h3><p>O texto (ou outros elementos) que fica dentro do elemento.</p></div>
-    <div class="ben" style="--bc:var(--s3)"><div class="ico">&lt;/p&gt;</div><h3>Tag de fechamento</h3><p>Igual à de abertura, mas com uma barra <code>/</code> antes do nome. Indica onde termina.</p></div>
-    <div class="ben" style="--bc:var(--green)"><div class="ico">&lt;p&gt;…</div><h3>Elemento</h3><p>O conjunto inteiro: abertura + conteúdo + fechamento.</p></div>
+  <div class="tg-grid parts-tg">
+    <div class="tg" style="--tc:#1C7EC0"><div class="tg-top"><div class="tg-chip">&lt;p&gt;</div><span class="tg-k">início</span></div><div class="tg-body"><h3>Tag de abertura</h3><p>O nome do elemento entre sinais de menor e maior. Indica onde o elemento começa.</p><dl><dt>Posição</dt><dd>antes do conteúdo</dd><dt>Escrita</dt><dd>&lt;nome&gt;</dd></dl></div></div>
+    <div class="tg" style="--tc:#C98204"><div class="tg-top"><div class="tg-chip">abc</div><span class="tg-k">dentro</span></div><div class="tg-body"><h3>Conteúdo</h3><p>O texto (ou outros elementos) que fica dentro do elemento.</p><dl><dt>Posição</dt><dd>entre as tags</dd><dt>Pode ter</dt><dd>texto ou tags</dd></dl></div></div>
+    <div class="tg" style="--tc:#8250C8"><div class="tg-top"><div class="tg-chip">&lt;/p&gt;</div><span class="tg-k">fim</span></div><div class="tg-body"><h3>Tag de fechamento</h3><p>Igual à de abertura, mas com uma barra <code>/</code> antes do nome. Indica onde termina.</p><dl><dt>Posição</dt><dd>depois do conteúdo</dd><dt>Escrita</dt><dd>&lt;/nome&gt;</dd></dl></div></div>
+    <div class="tg" style="--tc:#2F9E41"><div class="tg-top"><div class="tg-chip">&lt;p&gt;…</div><span class="tg-k">completo</span></div><div class="tg-body"><h3>Elemento</h3><p>O conjunto inteiro: abertura + conteúdo + fechamento.</p><dl><dt>Formado por</dt><dd>3 partes</dd><dt>Exemplo</dt><dd>&lt;p&gt;Oi&lt;/p&gt;</dd></dl></div></div>
   </div>
   <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div><p><b>Cuidado:</b> esquecer a tag de fechamento faz o navegador “adivinhar” onde o elemento acaba, e a página pode ficar bagunçada. Sempre feche o que abriu.</p></div>
   <h3 style="margin:34px 0 12px">Elementos aninhados</h3>
