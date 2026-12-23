@@ -883,27 +883,24 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 04 -->
 <section class="sec" id="ola-mundo"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">04</span><h2>Criando a primeira página</h2><p>Hora de colocar a mão na massa.</p></div>
+  <div class="sec-head"><span class="sec-num">04</span><h2>Criando a primeira página</h2><p>Para começar, você só precisa de um bloco de notas e de um navegador.</p></div>
   <ol class="steps">
-    <li class="step"><div class="step-n">1</div><div class="step-body"><h3>Abra o VS Code na sua pasta</h3><p>Crie uma pasta chamada <code>curso-html</code> e abra-a no VS Code (o passo a passo está na seção 10).</p></div></li>
-    <li class="step"><div class="step-n">2</div><div class="step-body"><h3>Crie o arquivo <code>index.html</code></h3><p>Novo arquivo → nome <code>index.html</code>.</p></div></li>
-    <li class="step"><div class="step-n">3</div><div class="step-body"><h3>Digite o modelo básico</h3><p>Escreva (de preferência, sem copiar e colar, para treinar!) o código abaixo.</p></div></li>
+    <li class="step"><div class="step-n">1</div><div class="step-body"><h3>Abra um bloco de notas</h3><p>No Windows, use o <b>Bloco de Notas</b>. Em outros sistemas, qualquer editor de texto simples serve.</p></div></li>
+    <li class="step"><div class="step-n">2</div><div class="step-body"><h3>Digite o código</h3><p>Escreva esta linha, sem copiar e colar, para treinar:</p></div></li>
   </ol>
   <div class="code">
-    <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>index.html · modelo básico de uma página HTML</span><button class="copy" data-copy="modelo">Copiar</button></div>
-<pre id="modelo"><span class="t">&lt;html&gt;</span>
-<span class="t">&lt;head&gt;</span>
-    <span class="t">&lt;title&gt;</span>Título da minha página<span class="t">&lt;/title&gt;</span>
-<span class="t">&lt;/head&gt;</span>
-<span class="t">&lt;body&gt;</span>
-    <span class="t">&lt;p&gt;</span>Olá Mundo! Esta é minha primeira página web<span class="t">&lt;/p&gt;</span>
-<span class="t">&lt;/body&gt;</span>
-<span class="t">&lt;/html&gt;</span></pre>
+    <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>Bloco de Notas · sem título</span><button class="copy" data-copy="modelo">Copiar</button></div>
+<pre id="modelo"><span class="t">&lt;p&gt;</span>Olá mundo<span class="t">&lt;/p&gt;</span></pre>
   </div>
   <ol class="steps" style="margin-top:28px">
-    <li class="step"><div class="step-n">4</div><div class="step-body"><h3>Salve e abra no navegador</h3><p><kbd>Ctrl</kbd>+<kbd>S</kbd> e depois <b>Open with Live Server</b> (ou dois cliques no arquivo).</p></div></li>
+    <li class="step"><div class="step-n">3</div><div class="step-body"><h3>Salve como HTML</h3><p>Vá em <b>Arquivo → Salvar como</b>, escolha o tipo <b>Todos os arquivos</b> e dê o nome <code>ola.html</code>. A terminação <code>.html</code> é o que faz o arquivo ser uma página.</p></div></li>
+    <li class="step"><div class="step-n">4</div><div class="step-body"><h3>Abra no navegador</h3><p>Dê dois cliques no arquivo <code>ola.html</code>. Ele abre no seu navegador.</p></div></li>
   </ol>
-  <div class="note warn"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p><b>Boa prática:</b> páginas modernas começam com <code>&lt;!DOCTYPE html&gt;</code>, usam <code>&lt;html lang="pt-br"&gt;</code> e <code>&lt;meta charset="utf-8"&gt;</code> no <code>head</code> (veja a seção 12). O modelo acima é o mínimo para entender a estrutura.</p></div>
+  <figure class="expect" style="max-width:560px;margin-top:22px"><figcaption>Resultado no navegador</figcaption>
+    <div class="browser"><div class="tabs"><div class="tab">ola.html</div></div><div class="urlbar"><i>🔒 ola.html</i></div>
+    <div class="viewport mozview"><p>Olá mundo</p></div></div>
+  </figure>
+  <div class="note warn" style="margin-top:26px"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div><p><b>Dica:</b> páginas completas começam com <code>&lt;!DOCTYPE html&gt;</code>, usam <code>&lt;html lang="pt-br"&gt;</code> e <code>&lt;meta charset="utf-8"&gt;</code> no <code>head</code> (veja a seção 12). Mais adiante você vai instalar o VS Code (seção 10), um editor muito melhor que o bloco de notas.</p></div>
 </div></section>
 
 <section class="sec" id="tag"><div class="wrap">
@@ -1242,7 +1239,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
   <div class="ck-card" id="checklist">
     <div class="prog-head"><b class="ck-title">Progresso</b><p id="prog-txt"><b>0 de 6</b> concluídos</p></div>
     <div class="progress" role="progressbar" aria-label="Progresso dos desafios" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="prog-bar"></i></div>
-    <div class="check"><label for="dz1"><input type="checkbox" id="dz1"><span>Troque o título da guia (<code>&lt;title&gt;</code>) para o seu nome.</span></label><label for="dz2"><input type="checkbox" id="dz2"><span>Adicione um título <code>&lt;h1&gt;Olá, Mundo!&lt;/h1&gt;</code> antes do parágrafo.</span></label><label for="dz3"><input type="checkbox" id="dz3"><span>Coloque uma palavra em destaque com <code>&lt;strong&gt;</code>.</span></label><label for="dz4"><input type="checkbox" id="dz4"><span>Crie um link para o MDN com <code>&lt;a href="…"&gt;</code>.</span></label><label for="dz5"><input type="checkbox" id="dz5"><span>Faça uma lista com três hobbies usando <code>&lt;ul&gt;</code> e <code>&lt;li&gt;</code>.</span></label><label for="dz6"><input type="checkbox" id="dz6"><span>Crie a segunda página, <code>mozilla.html</code>, igual à página da Mozilla.</span></label></div>
+    <div class="check"><label for="dz1"><input type="checkbox" id="dz1"><span>Complete a página com <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code> e <code>&lt;body&gt;</code> e coloque o seu nome no título da guia.</span></label><label for="dz2"><input type="checkbox" id="dz2"><span>Adicione um título <code>&lt;h1&gt;Olá, Mundo!&lt;/h1&gt;</code> antes do parágrafo.</span></label><label for="dz3"><input type="checkbox" id="dz3"><span>Coloque uma palavra em destaque com <code>&lt;strong&gt;</code>.</span></label><label for="dz4"><input type="checkbox" id="dz4"><span>Crie um link para o MDN com <code>&lt;a href="…"&gt;</code>.</span></label><label for="dz5"><input type="checkbox" id="dz5"><span>Faça uma lista com três hobbies usando <code>&lt;ul&gt;</code> e <code>&lt;li&gt;</code>.</span></label><label for="dz6"><input type="checkbox" id="dz6"><span>Crie a segunda página, <code>mozilla.html</code>, igual à página da Mozilla.</span></label></div>
     <div class="ck-foot"><span>6 desafios</span><button class="linkbtn" type="button" id="ck-reset">Desmarcar tudo</button></div>
   </div>
   <div class="party" id="party" hidden aria-live="polite">
