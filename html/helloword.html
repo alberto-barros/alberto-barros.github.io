@@ -802,7 +802,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
       <button type="button" class="ghost" id="tb-topics" aria-expanded="false" aria-controls="tmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="tb-lbl">Tópicos</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <a class="tb-back" href="https://alberto-barros.github.io/html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
     </div>
-    <div class="tmenu" id="tmenu" hidden><a href="#o-que-e"><b>01</b>O que é HTML</a><a href="#ola-mundo"><b>04</b>Primeira página: Olá Mundo!</a><a href="#tag"><b>05</b>O que é uma tag</a><a href="#anatomia"><b>06</b>Anatomia de um elemento</a><a href="#atributos"><b>07</b>Atributos</a><a href="#navegadores"><b>08</b>Navegadores</a><a href="#vscode"><b>10</b>Instalar o VS Code</a><a href="#mdn"><b>11</b>MDN Mozilla</a><a href="#estrutura"><b>12</b>Estrutura básica</a><a href="#boas-praticas"><b>15</b>Boas práticas</a><a href="#desafio"><b>16</b>Desafio: página da Mozilla</a></div>
+    <div class="tmenu" id="tmenu" hidden><a href="#o-que-e"><b>01</b>O que é HTML</a><a href="#ola-mundo"><b>04</b>Primeira página: Olá Mundo!</a><a href="#tag"><b>05</b>O que é uma tag</a><a href="#anatomia"><b>06</b>Anatomia de um elemento</a><a href="#atributos"><b>07</b>Atributos</a><a href="#navegadores"><b>08</b>Navegadores</a><a href="#vscode"><b>10</b>Instalar o VS Code</a><a href="#ola-vscode"><b>11</b>Olá, Mundo! no VS Code</a><a href="#mdn"><b>12</b>MDN Mozilla</a><a href="#estrutura"><b>13</b>Estrutura básica</a><a href="#boas-praticas"><b>16</b>Boas práticas</a><a href="#desafio"><b>17</b>Desafio: página da Mozilla</a></div>
   </div>
 </nav>
 
@@ -1092,8 +1092,35 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 </div></section>
 
 <!-- 10 -->
+<section class="sec" id="ola-vscode"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Olá, Mundo! no VS Code</h2><p>Agora que o editor está pronto, recrie a página com a estrutura completa e um título.</p></div>
+  <ol class="steps">
+    <li class="step"><div class="step-n">1</div><div class="step-body"><h3>Abra o VS Code na sua pasta</h3><p>Abra a pasta <code>curso-html</code> no VS Code (<b>File → Open Folder</b>).</p></div></li>
+    <li class="step"><div class="step-n">2</div><div class="step-body"><h3>Crie o arquivo <code>index.html</code></h3><p>Novo arquivo → nome <code>index.html</code>.</p></div></li>
+    <li class="step"><div class="step-n">3</div><div class="step-body"><h3>Digite o código</h3><p>Escreva o código abaixo, sem copiar e colar, para treinar. Repare na estrutura: <code>html</code>, <code>head</code> com o <code>title</code> e <code>body</code> com o parágrafo.</p></div></li>
+  </ol>
+  <div class="code">
+    <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>index.html · página Olá mundo com estrutura</span><button class="copy" data-copy="modelo2">Copiar</button></div>
+<pre id="modelo2"><span class="t">&lt;html&gt;</span>
+<span class="t">&lt;head&gt;</span>
+    <span class="t">&lt;title&gt;</span>Minha primeira página<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+    <span class="t">&lt;p&gt;</span>Olá mundo<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+  </div>
+  <ol class="steps" style="margin-top:28px">
+    <li class="step"><div class="step-n">4</div><div class="step-body"><h3>Salve e abra no navegador</h3><p><kbd>Ctrl</kbd>+<kbd>S</kbd> e depois <b>Open with Live Server</b> (ou dois cliques no arquivo).</p></div></li>
+  </ol>
+  <figure class="expect" style="max-width:560px;margin-top:22px"><figcaption>Resultado no navegador</figcaption>
+    <div class="browser"><div class="tabs"><div class="tab">Minha primeira página</div></div><div class="urlbar"><i>🔒 127.0.0.1:5500/index.html</i></div>
+    <div class="viewport mozview"><p>Olá mundo</p></div></div>
+  </figure>
+</div></section>
+
 <section class="sec" id="mdn"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">11</span><h2>MDN Mozilla: sua biblioteca de consulta</h2><p>A documentação mais respeitada da web, mantida pela Mozilla e pela comunidade, e disponível em português.</p></div>
+  <div class="sec-head"><span class="sec-num">12</span><h2>MDN Mozilla: sua biblioteca de consulta</h2><p>A documentação mais respeitada da web, mantida pela Mozilla e pela comunidade, e disponível em português.</p></div>
   <div class="mdn-hero">
     <div class="logo">MDN</div>
     <div><h3 style="color:#fff;font-size:1.3rem">MDN Web Docs</h3><p>Sempre que tiver dúvida sobre uma tag ou atributo, pesquise aqui antes de qualquer outro site.</p></div>
@@ -1109,7 +1136,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 11 -->
 <section class="sec" id="estrutura"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">12</span><h2>Estrutura básica de uma página</h2><p>Toda página HTML segue o mesmo esqueleto.</p></div>
+  <div class="sec-head"><span class="sec-num">13</span><h2>Estrutura básica de uma página</h2><p>Toda página HTML segue o mesmo esqueleto.</p></div>
   <div class="struct">
     <div class="code">
       <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>index.html</span><button class="copy" data-copy="estrutura">Copiar</button></div>
@@ -1136,7 +1163,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 12 -->
 <section class="sec" id="head"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">13</span><h2>O elemento &lt;head&gt; <span class="tr">(cabeça)</span></h2><p>Os bastidores da página: o que o navegador precisa saber, mas o visitante não vê.</p></div>
+  <div class="sec-head"><span class="sec-num">14</span><h2>O elemento &lt;head&gt; <span class="tr">(cabeça)</span></h2><p>Os bastidores da página: o que o navegador precisa saber, mas o visitante não vê.</p></div>
   <div class="two">
     <div class="code">
       <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>head.html</span></div>
@@ -1159,7 +1186,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 13 -->
 <section class="sec" id="body"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">14</span><h2>O elemento &lt;body&gt; <span class="tr">(corpo)</span></h2><p>O palco: tudo o que o visitante vê e usa fica aqui dentro.</p></div>
+  <div class="sec-head"><span class="sec-num">15</span><h2>O elemento &lt;body&gt; <span class="tr">(corpo)</span></h2><p>O palco: tudo o que o visitante vê e usa fica aqui dentro.</p></div>
   <div class="two">
     <div class="code">
       <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span>body.html</span></div>
@@ -1182,7 +1209,7 @@ pre,pre *,code,.code *,.vt,.vsc *{letter-spacing:.01em!important;font-variant-li
 
 <!-- 14 -->
 <section class="sec" id="boas-praticas"><div class="wrap">
-  <div class="sec-head"><span class="sec-num">15</span><h2>Boas práticas</h2><p>Hábitos que deixam o seu HTML limpo, correto e fácil de manter.</p></div>
+  <div class="sec-head"><span class="sec-num">16</span><h2>Boas práticas</h2><p>Hábitos que deixam o seu HTML limpo, correto e fácil de manter.</p></div>
   <div class="tg-grid parts-tg">
     <div class="tg" style="--tc:#1C7EC0"><div class="tg-top"><div class="tg-chip">&lt;!-- --&gt;</div><span class="tg-k">comentários</span></div><div class="tg-body"><h3>Use comentários</h3><p>Explique o porquê de um trecho. O navegador ignora o comentário, mas quem lê o código agradece. Não deixe código velho comentado.</p><pre class="bp"><span class="ok">✔</span> <span class="c">&lt;!-- menu principal --&gt;</span>
   <span class="t">&lt;nav&gt;</span>…<span class="t">&lt;/nav&gt;</span></pre></div></div>
