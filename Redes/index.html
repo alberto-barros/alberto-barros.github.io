@@ -181,7 +181,7 @@ section{padding-block:72px 16px}
 .chap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 13%,transparent),transparent 60%)}
 /* faixa colorida no topo */
 .chap::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c),var(--c2),var(--c));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.chap:hover{z-index:5;transform:translateY(-6px) scale(1.07);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
+.chap:hover{z-index:5;transform:translateY(-6px) scale(1.16);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
 .chap:hover::before{opacity:1}
 .chap:hover::after{transform:scaleX(1)}
 .chap .top{display:flex;align-items:center;gap:10px}
@@ -272,6 +272,9 @@ footer .fb svg{height:26px;width:auto}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
+.chap.reveal.in{transition:opacity .6s,transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.chap.reveal.in:hover{z-index:5;transform:translateY(-6px) scale(1.03)}
+@media (hover:hover) and (min-width:761px){.chap.reveal.in:hover{transform:translateY(-6px) scale(1.16)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -302,8 +305,9 @@ footer .fb svg{height:26px;width:auto}
       <span class="inst"><b>INSTITUTO FEDERAL</b><span>Santa Catarina · Câmpus Garopaba</span></span>
     </a>
     <div class="topnav">
-      <a class="ghost" href="#capitulos">Temas</a>
       <button id="som" class="snd" type="button" aria-pressed="true" aria-label="Som dos cards" title="Som dos cards: ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="onda" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <a class="ghost" href="#capitulos">Temas</a>
+      
       <a class="back" href="https://alberto-barros.github.io/"><svg class="i"><use href="#i-back"/></svg>Voltar</a>
     </div>
   </div>
