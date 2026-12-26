@@ -42,6 +42,14 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0}
 .topnav .back{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(200,25,30,.25)}
 .topnav .back:hover{background:#A51418}
 .topnav .i{width:15px;height:15px}
+.snd{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--blue-ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.snd:hover{background:var(--surface-2)}
+.snd:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.snd svg{width:19px;height:19px}
+.snd .corte{opacity:0}
+.snd[aria-pressed="false"]{color:var(--muted)}
+.snd[aria-pressed="false"] .onda{opacity:0}
+.snd[aria-pressed="false"] .corte{opacity:1}
 @media (max-width:560px){.topnav .ghost{display:none}.brand .inst span{display:none}}
 @media (max-width:420px){.brand .inst{display:none}.topnav a{padding:8px 11px}}
 
@@ -208,6 +216,7 @@ footer .fb svg{height:26px;width:auto}
     </a>
     <div class="topnav">
       <a class="ghost" href="#capitulos">Temas</a>
+      <button id="som" class="snd" type="button" aria-pressed="true" aria-label="Som dos cards" title="Som dos cards: ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="onda" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       <a class="back" href="https://alberto-barros.github.io/"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
     </div>
   </div>
@@ -389,6 +398,12 @@ document.querySelectorAll('.chap').forEach(c=>c.addEventListener('pointermove',e
 /* Som de sopro ao passar o mouse nos cards (Web Audio, sem arquivo de áudio).
    Navegadores só liberam áudio depois do primeiro clique/toque/tecla. */
 let audioCtx=null,audioLiberado=false,ultimoSom=0,ruidoBuf=null;
+let somLigado=true;
+try{somLigado=localStorage.getItem('som')!=='off'}catch(e){}
+const botaoSom=$('som');
+function atualizaBotaoSom(){botaoSom.setAttribute('aria-pressed',somLigado);botaoSom.title='Som dos cards: '+(somLigado?'ligado':'desligado')}
+botaoSom.addEventListener('click',()=>{somLigado=!somLigado;try{localStorage.setItem('som',somLigado?'on':'off')}catch(e){}atualizaBotaoSom();audioLiberado=true;if(somLigado)tocarSom(2,true)});
+atualizaBotaoSom();
 function obterAudio(){
   if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}
   if(audioCtx.state==='suspended')audioCtx.resume();
@@ -399,8 +414,8 @@ function bufferRuido(ac){
   if(!ruidoBuf){ruidoBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=ruidoBuf.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
   return ruidoBuf;
 }
-function tocarSom(i=0){
-  if(RM||!audioLiberado)return;
+function tocarSom(i=0,forcar=false){
+  if(RM||!somLigado||(!audioLiberado&&!forcar))return;
   const agora=performance.now();
   if(agora-ultimoSom<220)return;
   ultimoSom=agora;
