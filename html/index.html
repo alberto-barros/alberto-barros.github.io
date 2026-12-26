@@ -156,7 +156,7 @@ section{padding-block:72px 16px}
 .chap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 13%,transparent),transparent 60%)}
 /* faixa colorida no topo */
 .chap::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c),var(--c2),var(--c));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.chap:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
+.chap:hover{z-index:5;transform:translateY(-4px) scale(1.08);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
 .chap:hover::before{opacity:1}
 .chap:hover::after{transform:scaleX(1)}
 .chap .top{display:flex;align-items:center;gap:10px}
@@ -194,6 +194,15 @@ section{padding-block:72px 16px}
 @keyframes a-trend{0%,25%{stroke-dashoffset:24}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
 .chap:hover .ic svg *{animation-duration:.9s}
 
+#som{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--blue-ink);background:var(--surface);border:1px solid var(--line);transition:transform .25s,border-color .25s,color .25s}
+#som:hover{transform:scale(1.1);border-color:var(--blue)}
+#som:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#som svg{width:20px;height:20px}
+#som .onda,#som .corte{transition:opacity .2s}
+#som[aria-pressed="false"]{color:var(--muted)}
+#som[aria-pressed="false"] .onda{opacity:0}
+#som .corte{opacity:0}
+#som[aria-pressed="false"] .corte{opacity:1}
 main.wrap{width:100%;padding-bottom:56px}
 footer{margin-top:auto;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.86rem}
 footer .wrap{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px}
@@ -215,6 +224,9 @@ footer .fb svg{height:26px;width:auto}
       <span class="inst"><b>INSTITUTO FEDERAL</b><span>Santa Catarina · Câmpus Garopaba</span></span>
     </a>
     <div class="topnav">
+      <button id="som" type="button" aria-pressed="true" aria-label="Som dos cards" title="Som dos cards: ligado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="onda" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
       <a class="back" href="https://alberto-barros.github.io/"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</a>
     </div>
   </div>
@@ -301,7 +313,71 @@ footer .fb svg{height:26px;width:auto}
 
 <script>
 (()=>{
-document.querySelectorAll('.chap').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')}));
+document.querySelectorAll('.chap').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px');
+  if(e.pointerType!=='mouse')return;
+  const rx=((e.clientY-b.top)/b.height-.5)*-6,ry=((e.clientX-b.left)/b.width-.5)*6;
+  c.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px) scale(1.08)`;}));
+document.querySelectorAll('.chap').forEach(c=>c.addEventListener('pointerleave',()=>{c.style.transform=''}));
+
+/* ---------- Som ao passar o mouse nos cards ----------
+   Sintetizado com Web Audio (sem arquivo de áudio): uma rajada de vento curta e suave.
+   Navegadores só liberam áudio depois do primeiro clique/toque/tecla na página. */
+let audioCtx=null,audioLiberado=false,somLigado=true,ultimoSom=0;
+try{somLigado=localStorage.getItem("som")!=="off"}catch(e){}
+function obterAudio(){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,()=>{audioLiberado=true;obterAudio()},{once:true,passive:true}));
+let ruidoBuf=null;
+function bufferRuido(ac){
+  if(!ruidoBuf){
+    ruidoBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+    const d=ruidoBuf.getChannelData(0);
+    for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;
+  }
+  return ruidoBuf;
+}
+/* Som de sopro: ruído grave e suave, que sobe devagar e some (um "fuuu"). */
+function tocarSom(i=0,forcar=false){
+  if(!forcar&&(!somLigado||!audioLiberado))return;
+  const agora=performance.now();
+  if(agora-ultimoSom<220)return;
+  ultimoSom=agora;
+  const ac=obterAudio();
+  if(!ac||ac.state!=="running")return;
+  const t=ac.currentTime,dur=0.95,base=100+i*10;
+  const src=ac.createBufferSource();
+  src.buffer=bufferRuido(ac);src.loop=true;
+  src.playbackRate.value=0.9+Math.random()*0.2;
+  const faixa=ac.createBiquadFilter();
+  faixa.type="bandpass";faixa.Q.value=0.7;
+  faixa.frequency.setValueAtTime(base,t);
+  faixa.frequency.exponentialRampToValueAtTime(base*1.8,t+dur*0.42);
+  faixa.frequency.exponentialRampToValueAtTime(base*1.2,t+dur);
+  const suave=ac.createBiquadFilter();
+  suave.type="lowpass";suave.frequency.value=450;
+  const env=ac.createGain();
+  env.gain.setValueAtTime(0.0001,t);
+  env.gain.exponentialRampToValueAtTime(0.75,t+dur*0.4);
+  env.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(faixa);faixa.connect(suave);suave.connect(env);env.connect(ac.destination);
+  src.start(t,Math.random());src.stop(t+dur+0.05);
+}
+const botaoSom=document.getElementById("som");
+function atualizaBotaoSom(){
+  botaoSom.setAttribute("aria-pressed",somLigado);
+  botaoSom.title="Som dos cards: "+(somLigado?"ligado":"desligado");
+}
+botaoSom.addEventListener("click",()=>{
+  somLigado=!somLigado;
+  try{localStorage.setItem("som",somLigado?"on":"off")}catch(e){}
+  atualizaBotaoSom();
+  if(somLigado)tocarSom(2,true);
+});
+atualizaBotaoSom();
+document.querySelectorAll('.chap').forEach((c,i)=>c.addEventListener('pointerenter',e=>{if(e.pointerType==="mouse")tocarSom(i)}));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
