@@ -108,6 +108,7 @@
   }
   .card.visivel{animation:entra .8s cubic-bezier(.2,.8,.2,1) forwards}
   .card.pronto{opacity:1;transform:none}
+  .card:hover{z-index:5}              /* card ampliado fica por cima dos vizinhos */
   /* brilho que segue o mouse */
   .card::before{
     content:"";position:absolute;inset:0;z-index:-1;
@@ -148,6 +149,23 @@
     padding:4px 10px;border-radius:999px;
     border:1px dashed var(--muted);color:var(--muted);
   }
+
+  /* ---------- Botão de som ---------- */
+  #som{
+    position:fixed;top:14px;right:14px;z-index:10;
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    color:var(--c1);background:var(--glass);backdrop-filter:blur(8px);
+    border:1px solid var(--line);cursor:pointer;
+    transition:transform .25s,border-color .25s,color .25s;
+  }
+  #som:hover{transform:scale(1.1);border-color:var(--c1)}
+  #som:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+  #som svg{width:20px;height:20px}
+  #som .onda{transition:opacity .2s}
+  #som[aria-pressed="false"]{color:var(--muted)}
+  #som[aria-pressed="false"] .onda{opacity:0}
+  #som .corte{opacity:0;transition:opacity .2s}
+  #som[aria-pressed="false"] .corte{opacity:1}
 
   footer{
     position:relative;z-index:1;text-align:center;
@@ -212,6 +230,14 @@
 
 <canvas id="rede" aria-hidden="true"></canvas>
 
+<button id="som" type="button" aria-pressed="true" aria-label="Som dos cards" title="Som dos cards: ligado">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/>
+    <path class="onda" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+    <path class="corte" d="M16 9.5l5 5M21 9.5l-5 5"/>
+  </svg>
+</button>
+
 <main>
   <div class="avatar"><img src="foto.jpg" alt="Prof. Alberto Barros" width="400" height="400"></div>
   <span class="tag">Prof. Alberto Barros</span>
@@ -266,6 +292,59 @@ const disciplinas = [
   },
 ];
 
+/* ---------- Som ao passar o mouse nos cards ----------
+   Sintetizado com Web Audio (sem arquivo de áudio): um "tic" curto e suave.
+   Navegadores só liberam áudio depois do primeiro clique/toque/tecla na página. */
+let audioCtx = null, audioLiberado = false, somLigado = true, ultimoSom = 0;
+try { somLigado = localStorage.getItem("som") !== "off"; } catch (e) {}
+
+function obterAudio(){
+  if (!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+["pointerdown", "keydown", "touchstart"].forEach(ev =>
+  addEventListener(ev, () => { audioLiberado = true; obterAudio(); }, { once: true, passive: true }));
+
+function tocarSom(i = 0, forcar = false){
+  if (!forcar && (!somLigado || !audioLiberado)) return;
+  const agora = performance.now();
+  if (agora - ultimoSom < 90) return;          // evita estalos se o mouse passar rápido
+  ultimoSom = agora;
+  const ac = obterAudio();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime, f = 420 + i * 55;  // cada card tem um tom um pouco diferente
+  const env = ac.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(0.07, t + 0.012);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  const filtro = ac.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 3500;
+  const o1 = ac.createOscillator(); o1.type = "sine";
+  o1.frequency.setValueAtTime(f, t); o1.frequency.exponentialRampToValueAtTime(f * 1.6, t + 0.09);
+  const o2 = ac.createOscillator(); o2.type = "triangle";
+  o2.frequency.setValueAtTime(f * 2, t); o2.frequency.exponentialRampToValueAtTime(f * 3.2, t + 0.09);
+  const g2 = ac.createGain(); g2.gain.value = 0.3;
+  o1.connect(env); o2.connect(g2); g2.connect(env); env.connect(filtro); filtro.connect(ac.destination);
+  o1.start(t); o2.start(t); o1.stop(t + 0.18); o2.stop(t + 0.18);
+}
+
+const botaoSom = document.getElementById("som");
+function atualizaBotaoSom(){
+  botaoSom.setAttribute("aria-pressed", somLigado);
+  botaoSom.title = "Som dos cards: " + (somLigado ? "ligado" : "desligado");
+}
+botaoSom.addEventListener("click", () => {
+  somLigado = !somLigado;
+  try { localStorage.setItem("som", somLigado ? "on" : "off"); } catch (e) {}
+  atualizaBotaoSom();
+  if (somLigado) tocarSom(2, true);
+});
+atualizaBotaoSom();
+
 /* ---------- Monta os cartões ---------- */
 const grade = document.getElementById("grade");
 disciplinas.forEach((d, i) => {
@@ -291,8 +370,10 @@ disciplinas.forEach((d, i) => {
     if (!ativo) return;
     const rx = ((e.clientY - r.top) / r.height - .5) * -6;
     const ry = ((e.clientX - r.left) / r.width - .5) * 6;
-    el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    const zoom = animar ? 1.08 : 1;   // zoom ao passar o mouse
+    el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px) scale(${zoom})`;
   });
+  el.addEventListener("pointerenter", e => { if (ativo && e.pointerType === "mouse") tocarSom(i); });
   el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   grade.appendChild(el);
   setTimeout(() => el.classList.add("visivel"), 650 + i * 140);
