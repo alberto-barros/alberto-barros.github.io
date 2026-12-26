@@ -143,13 +143,13 @@ section{padding-block:72px 16px}
   position:relative;display:grid;gap:12px;align-content:start;text-decoration:none;isolation:isolate;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;
   box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,opacity .6s}
 .chap.vio{--c:#8B6CF0;--c2:#B3A1FF;--c-ink:#5B3FD0;--c-soft:#EFEBFF;--c-chip:#D3C9FA}
 /* luz que segue o mouse */
 .chap::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 13%,transparent),transparent 60%)}
 /* faixa colorida no topo */
 .chap::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c),var(--c2),var(--c));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.chap:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
+.chap:hover,.chap.reveal.in:hover{z-index:5;transform:translateY(-8px) scale(1.08);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 44px -18px color-mix(in srgb,var(--c) 55%,transparent)}
 .chap:hover::before{opacity:1}
 .chap:hover::after{transform:scaleX(1)}
 .chap .top{display:flex;align-items:center;gap:10px}
