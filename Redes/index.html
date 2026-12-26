@@ -518,6 +518,70 @@ document.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n;let i=0;c
 }
 
 })();
+
+/* ---------- Som ao passar o mouse nos cards (igual à página principal) ---------- */
+let audioCtx = null, audioLiberado = false, somLigado = true, ultimoSom = 0;
+try { somLigado = localStorage.getItem("som") !== "off"; } catch (e) {}
+
+function obterAudio(){
+  if (!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+["pointerdown", "keydown", "touchstart"].forEach(ev =>
+  addEventListener(ev, () => { audioLiberado = true; obterAudio(); }, { once: true, passive: true }));
+
+let ruidoBuf = null;
+function bufferRuido(ac){                       // 2 s de ruído branco, criado uma vez só
+  if (!ruidoBuf){
+    ruidoBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+    const d = ruidoBuf.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+  }
+  return ruidoBuf;
+}
+
+/* Som de sopro: ruído grave e suave, que sobe devagar e some (um "fuuu"). */
+function tocarSom(i = 0, forcar = false){
+  if (!forcar && (!somLigado || !audioLiberado)) return;
+  const agora = performance.now();
+  if (agora - ultimoSom < 220) return;          // evita sobrepor rajadas se o mouse passar rápido
+  ultimoSom = agora;
+  const ac = obterAudio();
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime, dur = 0.95;
+  const base = 100 + i * 10;                    // sopro grave; cada card num tom um pouco diferente
+
+  const src = ac.createBufferSource();
+  src.buffer = bufferRuido(ac);
+  src.loop = true;
+  src.playbackRate.value = 0.9 + Math.random() * 0.2;   // cada rajada é um pouco diferente
+
+  // faixa de frequências que "passeia": é isso que dá o som de vento
+  const faixa = ac.createBiquadFilter();
+  faixa.type = "bandpass"; faixa.Q.value = 0.7;
+  faixa.frequency.setValueAtTime(base, t);
+  faixa.frequency.exponentialRampToValueAtTime(base * 1.8, t + dur * 0.42);
+  faixa.frequency.exponentialRampToValueAtTime(base * 1.2, t + dur);
+
+  // corta tudo que é agudo: só fica o ar grave
+  const suave = ac.createBiquadFilter();
+  suave.type = "lowpass"; suave.frequency.value = 450;
+
+  // sobe devagar e some devagar
+  const env = ac.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.exponentialRampToValueAtTime(0.75, t + dur * 0.4);   // sopro: começa devagar, pico suave
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  src.connect(faixa); faixa.connect(suave); suave.connect(env); env.connect(ac.destination);
+  src.start(t, Math.random()); src.stop(t + dur + 0.05);
+}
+document.querySelectorAll(".chap").forEach((c,i)=>c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")tocarSom(i)}));
 </script>
 </body>
 </html>
