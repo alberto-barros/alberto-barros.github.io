@@ -320,7 +320,7 @@ function bufferRuido(ac){                       // 2 s de ruído branco, criado 
   return ruidoBuf;
 }
 
-/* Som de vento: ruído filtrado que sobe e desce suavemente (uma "rajada" curta). */
+/* Som de sopro: ruído grave e suave, que sobe devagar e some (um "fuuu"). */
 function tocarSom(i = 0, forcar = false){
   if (!forcar && (!somLigado || !audioLiberado)) return;
   const agora = performance.now();
@@ -328,8 +328,8 @@ function tocarSom(i = 0, forcar = false){
   ultimoSom = agora;
   const ac = obterAudio();
   if (!ac || ac.state !== "running") return;
-  const t = ac.currentTime, dur = 0.75;
-  const base = 380 + i * 45;                    // cada card sopra num tom um pouco diferente
+  const t = ac.currentTime, dur = 0.95;
+  const base = 150 + i * 14;                    // sopro grave; cada card num tom um pouco diferente
 
   const src = ac.createBufferSource();
   src.buffer = bufferRuido(ac);
@@ -338,19 +338,19 @@ function tocarSom(i = 0, forcar = false){
 
   // faixa de frequências que "passeia": é isso que dá o som de vento
   const faixa = ac.createBiquadFilter();
-  faixa.type = "bandpass"; faixa.Q.value = 0.9;
+  faixa.type = "bandpass"; faixa.Q.value = 0.7;
   faixa.frequency.setValueAtTime(base, t);
-  faixa.frequency.exponentialRampToValueAtTime(base * 2.6, t + dur * 0.45);
-  faixa.frequency.exponentialRampToValueAtTime(base * 1.4, t + dur);
+  faixa.frequency.exponentialRampToValueAtTime(base * 2.0, t + dur * 0.42);
+  faixa.frequency.exponentialRampToValueAtTime(base * 1.2, t + dur);
 
-  // tira o chiado agudo
+  // corta tudo que é agudo: só fica o ar grave
   const suave = ac.createBiquadFilter();
-  suave.type = "lowpass"; suave.frequency.value = 2800;
+  suave.type = "lowpass"; suave.frequency.value = 700;
 
   // sobe devagar e some devagar
   const env = ac.createGain();
   env.gain.setValueAtTime(0.0001, t);
-  env.gain.exponentialRampToValueAtTime(0.8, t + dur * 0.35);
+  env.gain.exponentialRampToValueAtTime(1.2, t + dur * 0.4);   // sopro: começa devagar, pico suave
   env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 
   src.connect(faixa); faixa.connect(suave); suave.connect(env); env.connect(ac.destination);
